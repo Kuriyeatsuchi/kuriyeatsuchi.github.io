@@ -162,6 +162,12 @@ inside the canvas.** Objects are points and lines built in code (no models).
    your own. A panel beside the eye shows the verdict. Nothing is uploaded.
 8. Later (not started): fly through the pupil onto the retina, Retina → Graph → Network.
 
+**Sounds** (Yousef, 2026-11-25): made in code by `src/lib/sound/sfx.ts` (Web Audio, no files).
+Only on the visitor's own actions, never by themselves: a soft tick for links and buttons, a pop when a
+menu opens or closes, and one sound per project link (retina: heart-monitor beep; Beyond the Streak /
+HCGCC: bird chirp; Mizan: two soft notes). On by default and quiet; the speaker button in the header
+turns it off (saved as 'sound'). Links to another page wait 150 ms so the sound is heard.
+
 **Starfield:** a faint, slowly twinkling field of dots and a few small four-point sparkles
 behind every page (`src/components/StarField.astro`, 2D canvas). It must stay dim: never the focus.
 

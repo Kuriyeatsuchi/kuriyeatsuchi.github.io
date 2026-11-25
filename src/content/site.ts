@@ -299,6 +299,9 @@ export const ui = {
     // PROPOSED (light/dark switch, read by screen readers; theme menu under the moon)
     toLight: 'Switch to light mode',
     toDark: 'Switch to dark mode',
+    // PROPOSED (Claude, 2026-11-25): labels for the sound button.
+    soundOff: 'Turn sound off',
+    soundOn: 'Turn sound on',
     themes: 'Themes',
     themeNames: { default: 'Default', frost: 'Frost' },
     // PROPOSED (screen-reader labels: the moon logo, the main menu, the language switch)

@@ -136,6 +136,9 @@ export const ui: Ui = {
     contact: 'تواصل',
     toLight: 'التبديل إلى الوضع الفاتح',
     toDark: 'التبديل إلى الوضع الداكن',
+    // PROPOSED (Claude, 2026-11-25)
+    soundOff: 'إيقاف الصوت',
+    soundOn: 'تشغيل الصوت',
     themes: 'المظاهر',
     themeNames: { default: 'الافتراضي', frost: 'صقيع' },
     home: 'الصفحة الرئيسية',
