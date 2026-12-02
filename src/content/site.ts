@@ -243,7 +243,7 @@ export const achievements: readonly Achievement[] = [
   {
     date: 'Jan 2026',
     title: 'National Math & Science Olympiad (NSMO) Finalist, Informatics',
-    detail: 'One of 108 finalists nationwide, selected from 85k+ students.',
+    detail: 'One of 108 finalists selected from 85k+ students; reached the final in Riyadh.',
   },
   {
     date: 'Apr 2024',
