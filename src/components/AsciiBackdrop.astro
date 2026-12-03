@@ -12,6 +12,8 @@
  * screen's pixel ratio (up to 2x), sized to cover the window like a background photo. The player pauses
  * when the art is hidden (light mode) and shows one still frame for visitors who prefer reduced
  * motion. Opacity 0.5 keeps the text on top readable.
+ * Computers only (a mouse and at least 768px wide): phones keep the starfield, as Yousef asked
+ * (2026-12-03), and never download the art.
  */
 import { backdrops } from '../content/backdrops';
 
@@ -21,7 +23,9 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
 
 <script is:inline type="module">
   const host = document.querySelector('[data-ascii-backdrop]');
-  const pre = host && host.querySelector('pre');
+  const desk = matchMedia('(hover: hover) and (min-width: 768px)');
+  if (host && !desk.matches) host.remove(); // phones: starfield only
+  const pre = host && host.isConnected && host.querySelector('pre');
   if (pre) {
     // Draw at 1 canvas pixel per CSS pixel and stretch by the screen's pixel ratio: sharp on normal
     // screens, and on high-density screens a quarter of the pixels a full-resolution canvas would need.
@@ -96,12 +100,20 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     transform: translate(-50%, -50%) scale(var(--backdrop-scale, 2));
   }
 
-  /* Dark mode shows the art; light mode keeps the starfield for now. */
+  /* Computers show the art in place of the starfield; phones keep the starfield. */
   :global(:root[data-mode='light']) .ascii-backdrop {
     display: none;
   }
 
-  :global(:root:not([data-mode='light']) .starfield) {
-    display: none;
+  @media (hover: none), (max-width: 767px) {
+    .ascii-backdrop {
+      display: none;
+    }
+  }
+
+  @media (hover: hover) and (min-width: 768px) {
+    :global(:root:not([data-mode='light']) .starfield) {
+      display: none;
+    }
   }
 </style>
