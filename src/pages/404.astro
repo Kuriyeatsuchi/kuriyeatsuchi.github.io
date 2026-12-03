@@ -88,16 +88,8 @@ const fibres = Array.from({ length: 150 }, () => {
           </g>
         </svg>
       </div>
-
-      {/* TEST (2026-12-03): ASCII Magic's "Summit Above Clouds" (MIT, ascii-magic.com), loaded from their
-          server for now. Decoration only: the heading and text above stay real HTML. If Yousef keeps it,
-          self-host the files from their GitHub with their licence notice before publishing. */}
-      <div class="not-found__art wide" aria-hidden="true">
-        <ascii-art piece="summit-cloud-sea" look="dots"></ascii-art>
-      </div>
     </div>
   </section>
-  <script is:inline type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
 </Base>
 
 <script>
@@ -188,19 +180,6 @@ const fibres = Array.from({ length: 150 }, () => {
 
   .not-found__home {
     margin-top: var(--space-6);
-  }
-
-  /* The art keeps its 192 x 108 shape, so the page doesn't jump while it loads. */
-  .not-found__art {
-    margin-top: var(--space-8);
-    aspect-ratio: 192 / 108;
-    max-width: 960px;
-  }
-
-  .not-found__art ascii-art {
-    display: block;
-    width: 100%;
-    height: 100%;
   }
 
   .not-found__eye {
