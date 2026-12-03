@@ -1,0 +1,52 @@
+---
+/*
+ * /soon: Yousef's private "coming soon" list (asked for 2026-12-04).
+ * Only reached through the small "?" at the end of the footer: no menu link, not in the sitemap,
+ * noindex. English only. Yousef tells Claude what to add or remove, and Claude edits `items` below.
+ * All text on this page is PROPOSED until Yousef approves it.
+ */
+import Base from '../layouts/Base.astro';
+import { content } from '../content/i18n';
+
+const { identity } = content('en');
+
+// PROPOSED wording; each line is one of Yousef's plans, in his order.
+const items: string[] = [
+  'Live GitHub activity',
+  'Live Codeforces stats',
+  'A new project from WAICY',
+  'An updated phone version',
+];
+---
+
+<Base title={`Coming soon · ${identity.name}`} description="Coming soon" noindex>
+  <section class="section soon">
+    <div class="container">
+      <h1 class="page-title">Coming soon</h1>
+      <ol class="soon__list">
+        {items.map((item) => <li>{item}</li>)}
+      </ol>
+      <p class="soon__back"><a href="/">Back home</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .soon__list {
+    margin-top: var(--space-6);
+    padding-inline-start: 1.4em;
+    font-size: var(--step-1);
+  }
+
+  .soon__list > li + li {
+    margin-top: var(--space-3);
+  }
+
+  .soon__list > li::marker {
+    color: var(--accent);
+  }
+
+  .soon__back {
+    margin-top: var(--space-7);
+  }
+</style>
