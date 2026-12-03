@@ -19,7 +19,6 @@ export const backdrops: Record<ThemeKey, readonly Backdrop[]> = {
     { slug: 'slot-canyon-light', name: 'Slot Canyon Light' },
     // Unsplash License, not MIT: photo by César Couto (see public/ascii/NOTICE).
     { slug: 'ocean-sunset', name: 'Ocean Sunset' },
-    { slug: 'autumn-forest', name: 'Autumn Forest' },
   ],
   frost: [
     { slug: 'cliff-lighthouse-night', name: 'Cliff Lighthouse Night' },

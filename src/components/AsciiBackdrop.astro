@@ -8,10 +8,10 @@
  * on a canvas, about 15 times a second. Each theme has its own pieces (src/content/backdrops.ts):
  * the one shown is the visitor's pick for the current theme ('art-<theme>' in localStorage), or the
  * theme's first. Picking a theme or a background fires "themechange", and the piece is swapped.
- * To keep it cheap at full screen, the canvas is drawn at half the size and stretched 2x with CSS
- * (a quarter of the pixels), sized to cover the window like a background photo. The player pauses
+ * To keep it cheap at full screen, the canvas is drawn at 1 pixel per CSS pixel and stretched by the
+ * screen's pixel ratio (up to 2x), sized to cover the window like a background photo. The player pauses
  * when the art is hidden (light mode) and shows one still frame for visitors who prefer reduced
- * motion. Small dots and low opacity keep the text on top readable.
+ * motion. Opacity 0.5 keeps the text on top readable.
  */
 import { backdrops } from '../content/backdrops';
 
@@ -23,7 +23,10 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
   const host = document.querySelector('[data-ascii-backdrop]');
   const pre = host && host.querySelector('pre');
   if (pre) {
-    const SCALE = 2; // draw at half size, stretch 2x
+    // Draw at 1 canvas pixel per CSS pixel and stretch by the screen's pixel ratio: sharp on normal
+    // screens, and on high-density screens a quarter of the pixels a full-resolution canvas would need.
+    const SCALE = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    host.style.setProperty('--backdrop-scale', String(SCALE));
     const map = JSON.parse(host.dataset.backdrops);
     const pick = () => {
       const theme = document.documentElement.dataset.theme || 'default';
@@ -58,7 +61,7 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
         cellW = CELL_W;
         meta = piece.meta;
         fit();
-        stop = play(pre, piece, { look: { look: 'dots', size: 0.32 } }); // smaller dots than the default 0.51
+        stop = play(pre, piece, { look: { look: 'dots' } }); // each piece's own dot size
       } catch (e) {
         if (!stop) host.remove(); // nothing has played: the plain background stays
       }
@@ -76,7 +79,7 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    opacity: 0.35; /* dimmed so the text on top stays readable */
+    opacity: 0.5; /* dimmed so the text on top stays readable */
   }
 
   .ascii-backdrop :global(canvas) {
@@ -84,7 +87,7 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     left: 50%;
     top: 50%;
     max-width: none !important;
-    transform: translate(-50%, -50%) scale(2);
+    transform: translate(-50%, -50%) scale(var(--backdrop-scale, 2));
   }
 
   /* Dark mode shows the art; light mode keeps the starfield for now. */
