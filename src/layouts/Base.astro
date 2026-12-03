@@ -297,6 +297,7 @@ const themes = [
     const set = (open: boolean): void => {
       if (open === isOpen()) return;
       themeMenu.toggleAttribute('data-open', open);
+      if (!open) for (const it of themeMenu.querySelectorAll('.theme-menu__item')) it.removeAttribute('data-active');
       themeTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && !still.matches) {
         themeTrigger.classList.remove('is-wiggling');
@@ -326,6 +327,16 @@ const themes = [
         themeTrigger.focus();
       }
     });
+    // One colour's backgrounds at a time: the colour last hovered or tabbed to. (Before, a clicked
+    // preview kept its panel open by holding focus, so two panels could show at once.)
+    const items = Array.from(themeMenu.querySelectorAll<HTMLElement>('.theme-menu__item'));
+    const activate = (item: HTMLElement | null): void => {
+      for (const it of items) it.toggleAttribute('data-active', it === item);
+    };
+    for (const it of items) {
+      it.addEventListener('pointerenter', () => activate(it));
+      it.addEventListener('focusin', () => activate(it));
+    }
     for (const c of choices) c.addEventListener('click', () => apply(c.dataset.themeChoice ?? 'default'));
     for (const a of arts)
       a.addEventListener('click', () => {
@@ -537,8 +548,8 @@ const themes = [
     transform: translateX(6px);
   }
 
-  .theme-menu__item:hover .theme-menu__arts,
-  .theme-menu__item:focus-within .theme-menu__arts {
+  /* Only one colour's backgrounds show at a time: the one marked active by the script. */
+  .theme-menu__item[data-active] .theme-menu__arts {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -617,7 +628,7 @@ const themes = [
     .theme-menu__panel,
     .theme-menu[data-open] .theme-menu__panel,
     .theme-menu__arts,
-    .theme-menu__item:hover .theme-menu__arts {
+    .theme-menu__item[data-active] .theme-menu__arts {
       transition: none;
       transform: none;
     }
