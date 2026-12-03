@@ -300,7 +300,8 @@ export const ui = {
     toLight: 'Switch to light mode',
     toDark: 'Switch to dark mode',
     themes: 'Themes',
-    themeNames: { default: 'Default', frost: 'Frost' },
+    themeNames: { default: 'Default', frost: 'Frost', aurora: 'Aurora', ember: 'Ember' },
+    backgrounds: 'Backgrounds',
     // PROPOSED (screen-reader labels: the moon logo, the main menu, the language switch)
     home: 'home',
     main: 'Main',

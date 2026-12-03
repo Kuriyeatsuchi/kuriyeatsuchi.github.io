@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import StarField from '../components/StarField.astro';
 import AsciiBackdrop from '../components/AsciiBackdrop.astro';
+import { backdrops } from '../content/backdrops';
 import { content, langOf, localize } from '../content/i18n';
 
 const lang = langOf(Astro.url);
@@ -60,6 +61,8 @@ const goatcounter = identity.goatcounterCode;
 const themes = [
   { key: 'default', bg: '#0B0D12', accent: '#F08A4B' },
   { key: 'frost', bg: '#0B0D12', accent: '#38BDF8' },
+  { key: 'aurora', bg: '#0B0D12', accent: '#34D399' },
+  { key: 'ember', bg: '#0B0D12', accent: '#F87171' },
 ] as const;
 ---
 <!doctype html>
@@ -95,9 +98,10 @@ const themes = [
         var theme = localStorage.getItem('theme');
         if (theme === 'light') { mode = 'light'; theme = 'default'; } // older saved choice
         if (mode === 'light') r.dataset.mode = 'light';
-        if (theme === 'frost' && matchMedia('(hover: hover) and (pointer: fine)').matches) r.dataset.theme = 'frost';
+        if ((theme === 'frost' || theme === 'aurora' || theme === 'ember') && matchMedia('(hover: hover) and (pointer: fine)').matches) r.dataset.theme = theme;
         var light = r.dataset.mode === 'light';
-        document.querySelector('[data-theme-color]').content = light ? (r.dataset.theme === 'frost' ? '#F3F6F9' : '#F4F2ED') : '#0B0D12';
+        var paper = { frost: '#F3F6F9', aurora: '#F2F6F3', ember: '#F7F3F2' }[r.dataset.theme] || '#F4F2ED';
+        document.querySelector('[data-theme-color]').content = light ? paper : '#0B0D12';
       } catch (e) {}
     </script>
     <link rel="icon" href="/favicon.ico?v=moon" sizes="48x48" />
@@ -153,11 +157,22 @@ const themes = [
               <ul class="theme-menu__list">
                 {
                   themes.map((t) => (
-                    <li>
+                    <li class="theme-menu__item">
                       <button type="button" class="theme-menu__choice" data-theme-choice={t.key} aria-pressed="false">
                         <span class="theme-menu__swatch" style={`--sw-bg:${t.bg};--sw-accent:${t.accent}`} aria-hidden="true"></span>
                         {ui.nav.themeNames[t.key]}
                       </button>
+                      {/* Hovering (or tabbing to) a colour shows its backgrounds beside it; picking one sets both. */}
+                      <div class="theme-menu__arts" role="group" aria-label={`${ui.nav.themeNames[t.key]}: ${ui.nav.backgrounds}`}>
+                        <div class="theme-menu__arts-box">
+                          {backdrops[t.key].map((b) => (
+                            <button type="button" class="theme-menu__art" data-art-choice={b.slug} data-art-theme={t.key} aria-pressed="false">
+                              <img src={`/ascii/thumbs/${b.slug}.webp`} width="160" height="90" alt="" loading="lazy" decoding="async" />
+                              <span>{b.name}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     </li>
                   ))
                 }
@@ -236,7 +251,8 @@ const themes = [
   const syncMetaColor = (): void => {
     const r = document.documentElement;
     const light = r.dataset.mode === 'light';
-    const color = light ? (r.dataset.theme === 'frost' ? '#F3F6F9' : '#F4F2ED') : '#0B0D12';
+    const paper: Record<string, string> = { frost: '#F3F6F9', aurora: '#F2F6F3', ember: '#F7F3F2' };
+    const color = light ? (paper[r.dataset.theme ?? ''] ?? '#F4F2ED') : '#0B0D12';
     document.querySelector<HTMLMetaElement>('[data-theme-color]')?.setAttribute('content', color);
   };
 
@@ -277,8 +293,23 @@ const themes = [
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const choices = Array.from(themeMenu.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
     const current = (): string => root.dataset.theme ?? 'default';
+    const arts = Array.from(themeMenu.querySelectorAll<HTMLButtonElement>('[data-art-choice]'));
+    // The background picked for a theme ('art-<theme>' in localStorage); the theme's first one otherwise.
+    const savedArt = (theme: string): string | null => {
+      try {
+        return localStorage.getItem(`art-${theme}`);
+      } catch {
+        return null;
+      }
+    };
     const mark = (): void => {
       for (const c of choices) c.setAttribute('aria-pressed', c.dataset.themeChoice === current() ? 'true' : 'false');
+      for (const a of arts) {
+        const theme = a.dataset.artTheme ?? 'default';
+        const first = themeMenu.querySelector<HTMLButtonElement>(`[data-art-theme="${theme}"]`)?.dataset.artChoice;
+        const picked = savedArt(theme) ?? first;
+        a.setAttribute('aria-pressed', theme === current() && a.dataset.artChoice === picked ? 'true' : 'false');
+      }
     };
     const apply = (key: string): void => {
       if (key === 'default') delete root.dataset.theme;
@@ -329,6 +360,15 @@ const themes = [
       }
     });
     for (const c of choices) c.addEventListener('click', () => apply(c.dataset.themeChoice ?? 'default'));
+    for (const a of arts)
+      a.addEventListener('click', () => {
+        try {
+          localStorage.setItem(`art-${a.dataset.artTheme}`, a.dataset.artChoice ?? '');
+        } catch {
+          /* private browsing */
+        }
+        apply(a.dataset.artTheme ?? 'default'); // fires "themechange": the background follows
+      });
   }
 
   // Projects menu: opens on hover (with a short close delay), on keyboard focus, and on
@@ -536,6 +576,77 @@ const themes = [
     cursor: pointer;
   }
 
+  .theme-menu__item {
+    position: relative;
+  }
+
+  /* Backgrounds for a colour: a column of small previews beside the menu. */
+  .theme-menu__arts {
+    position: absolute;
+    top: calc(-1 * var(--space-3) - 1px);
+    inset-inline-start: 100%;
+    padding-inline-start: calc(var(--space-3) + var(--space-2)); /* a bridge, so moving across keeps it open */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-6px);
+    transition: opacity 140ms ease, transform 180ms ease, visibility 0s linear 180ms;
+  }
+
+  :global([dir='rtl']) .theme-menu__arts {
+    transform: translateX(6px);
+  }
+
+  .theme-menu__item:hover .theme-menu__arts,
+  .theme-menu__item:focus-within .theme-menu__arts {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 140ms ease, transform 180ms ease, visibility 0s;
+  }
+
+  .theme-menu__arts-box {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px var(--shadow);
+  }
+
+  .theme-menu__art {
+    display: grid;
+    gap: var(--space-1);
+    width: 176px;
+    padding: var(--space-1);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .theme-menu__art img {
+    display: block;
+    width: 160px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .theme-menu__art:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .theme-menu__art[aria-pressed='true'] {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
   .theme-menu__choice:hover,
   .theme-menu__choice[aria-pressed='true'] {
     background: var(--surface);
@@ -563,8 +674,11 @@ const themes = [
 
   @media (prefers-reduced-motion: reduce) {
     .theme-menu__panel,
-    .theme-menu[data-open] .theme-menu__panel {
+    .theme-menu[data-open] .theme-menu__panel,
+    .theme-menu__arts,
+    .theme-menu__item:hover .theme-menu__arts {
       transition: none;
+      transform: none;
     }
   }
 

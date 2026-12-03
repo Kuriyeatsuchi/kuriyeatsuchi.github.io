@@ -81,10 +81,13 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
 
 - **Light/dark and themes** (Yousef, 2026-11-24) are separate. The half-circle button in the header
   sets `data-mode='light'` (every device). The moon's hover menu "Themes" (computers only for now)
-  sets `data-theme`: Default (the palette above, always first) or Frost. `tokens.css` has a block for
-  each combination: light (bg `#F4F2ED`, accent `#A84C17`), Frost dark (accent `#38BDF8`, cool
-  white text, faint ice-tinted borders, no blur or glow) and Frost light (bg `#F3F6F9`, accent
-  `#0369A1`). Both choices are saved in localStorage ('mode', 'theme') and fire `themechange`.
+  sets `data-theme`: Default (the palette above, always first), Frost, Aurora or Ember (the last two
+  added 2026-12-03). `tokens.css` has a block for each combination: light (bg `#F4F2ED`, accent
+  `#A84C17`), Frost dark (accent `#38BDF8`, cool white text, faint ice-tinted borders, no blur or glow),
+  Frost light (bg `#F3F6F9`, accent `#0369A1`), Aurora dark (accent `#34D399`) and light (bg `#F2F6F3`,
+  accent `#065F46`), Ember dark (accent `#F87171`) and light (bg `#F7F3F2`, accent `#B91C1C`).
+  Hovering a colour in the menu shows its backgrounds as small previews beside it (see the ASCII art
+  background below); picking one sets the theme and the background. Both choices are saved in localStorage ('mode', 'theme') and fire `themechange`.
   Never hard-code a colour in a page: use a token, and anything drawn in canvas or WebGL must redraw
   on `themechange` (the 3D objects recolour through `setSceneTheme`).
 
@@ -165,12 +168,13 @@ inside the canvas.** Objects are points and lines built in code (no models).
 **Starfield:** a faint, slowly twinkling field of dots and a few small four-point sparkles
 behind every page (`src/components/StarField.astro`, 2D canvas). It must stay dim: never the focus.
 
-**ASCII art background (testing, Yousef 2026-12-03):** in dark mode the whole page background is
-ASCII Magic's animated "Summit Above Clouds" (MIT; `public/ascii/LICENSE` must stay) instead of
-the starfield, which now shows only in light mode. `src/components/AsciiBackdrop.astro` plays it with
+**ASCII art background (Yousef 2026-12-03):** in dark mode the whole page background is an animated
+ASCII Magic piece (MIT; `public/ascii/LICENSE` must stay) instead of the starfield, which now shows only
+in light mode. Three pieces per theme, listed in `src/content/backdrops.ts` (first = default; the
+visitor's pick is saved as 'art-<theme>'), with still previews in `public/ascii/thumbs/`. `src/components/AsciiBackdrop.astro` plays it with
 their own player, self-hosted in `public/ascii/` (never load their script from ascii-magic.com).
 Drawn at half size and stretched 2x for speed; small dots (size 0.32) and opacity 0.35 keep text readable.
-Plan: a different piece per theme. Their source repo: github.com/kailashsr38/ascii-magic-art
+Their source repo: github.com/kailashsr38/ascii-magic-art
 (note: pieces/ocean-sunset.js and starry-ridge.js are under the Unsplash License, not MIT).
 
 ## Performance and accessibility budgets

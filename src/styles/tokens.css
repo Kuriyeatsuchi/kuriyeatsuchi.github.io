@@ -101,6 +101,66 @@
   color-scheme: light;
 }
 
+/* Aurora: the dark page with northern-lights green (Yousef, 2026-12-03). Text 16.6:1,
+   secondary 7.5:1, links 10.1:1. Light mode: a pale green-white page, links 7.0:1 (6.3:1 on surface). */
+:root[data-theme='aurora']:not([data-mode='light']) {
+  --text: #e6efe9;
+  --text-dim: #93a59b;
+  --accent: #34d399;
+  --border: rgba(167, 243, 208, 0.13);
+  --border-strong: rgba(167, 243, 208, 0.26);
+  --shade-2: #9fc2b0;
+  --shade-3: #5f8572;
+  --eye-sclera: #6e7a74;
+}
+
+:root[data-theme='aurora'][data-mode='light'] {
+  --bg: #f2f6f3;
+  --surface: #e3ebe6;
+  --text: #111a15;
+  --text-dim: #4f6358;
+  --accent: #065f46;
+  --border: rgba(6, 95, 70, 0.14);
+  --border-strong: rgba(6, 95, 70, 0.3);
+  --shade-2: #5f8572;
+  --shade-3: #9fc2b0;
+  --eye-sclera: #9aaba2;
+  --scrim: rgba(242, 246, 243, 0.96);
+  --shadow: rgba(17, 26, 21, 0.14);
+
+  color-scheme: light;
+}
+
+/* Ember: the dark page with a deep ember red (Yousef, 2026-12-03). Text 16.0:1, secondary 7.1:1,
+   links 7.0:1. Light mode: a warm white page, links 5.9:1 (5.2:1 on surface). */
+:root[data-theme='ember']:not([data-mode='light']) {
+  --text: #f0e7e6;
+  --text-dim: #a8999a;
+  --accent: #f87171;
+  --border: rgba(254, 202, 202, 0.13);
+  --border-strong: rgba(254, 202, 202, 0.26);
+  --shade-2: #c9a9a7;
+  --shade-3: #8f6a68;
+  --eye-sclera: #7a6f6f;
+}
+
+:root[data-theme='ember'][data-mode='light'] {
+  --bg: #f7f3f2;
+  --surface: #ede4e2;
+  --text: #1c1212;
+  --text-dim: #6b5554;
+  --accent: #b91c1c;
+  --border: rgba(185, 28, 28, 0.14);
+  --border-strong: rgba(185, 28, 28, 0.3);
+  --shade-2: #8f6a68;
+  --shade-3: #c9a9a7;
+  --eye-sclera: #ab9f9e;
+  --scrim: rgba(247, 243, 242, 0.96);
+  --shadow: rgba(28, 18, 18, 0.14);
+
+  color-scheme: light;
+}
+
 /* Arabic pages: Arabic system fonts (Instrument Sans and IBM Plex have no Arabic letters).
    Latin words inside Arabic text still use the site fonts. */
 :root[lang='ar'] {
