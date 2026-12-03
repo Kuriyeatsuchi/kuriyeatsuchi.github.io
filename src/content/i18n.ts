@@ -40,10 +40,23 @@ export function pageLang(): Lang {
   return document.documentElement.lang === 'ar' ? 'ar' : 'en';
 }
 
+/**
+ * Pages are built as folders (/mizan/index.html), and GitHub Pages redirects /mizan to /mizan/.
+ * Every page link, canonical and hreflang URL ends in "/" so Google sees one URL per page.
+ * Files (cv.pdf, images) and "/" itself are left as they are.
+ */
+function withSlash(path: string): string {
+  const cut = path.search(/[?#]/);
+  const pathname = cut === -1 ? path : path.slice(0, cut);
+  const rest = cut === -1 ? '' : path.slice(cut);
+  if (pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(pathname)) return path;
+  return `${pathname}/${rest}`;
+}
+
 /** A site path ("/retina", "/#projects", "/") in the given language. External links pass through. */
 export function localize(path: string, lang: Lang): string {
   if (!path.startsWith('/') || path.startsWith('//')) return path;
-  const bare = path === '/ar' ? '/' : path.startsWith('/ar/') ? path.slice(3) : path;
+  const bare = withSlash(path === '/ar' ? '/' : path.startsWith('/ar/') ? path.slice(3) : path);
   if (lang === 'en') return bare;
   // Files (CV, deck, images) are shared by both languages.
   if (/\.[a-z0-9]+($|[?#])/i.test(bare)) return bare;
