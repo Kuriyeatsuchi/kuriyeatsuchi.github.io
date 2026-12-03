@@ -176,7 +176,8 @@ visitor's pick is saved as 'art-<theme>'), with still previews in `public/ascii/
 their own player, self-hosted in `public/ascii/` (never load their script from ascii-magic.com).
 Drawn at half size and stretched 2x for speed; small dots (size 0.32) and opacity 0.35 keep text readable.
 Their source repo: github.com/kailashsr38/ascii-magic-art
-(note: pieces/ocean-sunset.js and starry-ridge.js are under the Unsplash License, not MIT).
+(note: pieces/ocean-sunset.js and starry-ridge.js are under the Unsplash License, not MIT; Ocean
+Sunset is used, so `public/ascii/NOTICE` with its photo credit must stay).
 
 ## Performance and accessibility budgets
 
