@@ -61,7 +61,9 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
         cellW = CELL_W;
         meta = piece.meta;
         fit();
-        stop = play(pre, piece, { look: { look: 'dots' } }); // each piece's own dot size
+        // levels: hold the tone range from the first frame (see public/ascii/runtime/canvas.js), so the
+        // dots don't grow and shrink across the whole picture as the scene moves.
+        stop = play(pre, piece, { look: { look: 'dots', levels: {} } }); // each piece's own dot size
       } catch (e) {
         if (!stop) host.remove(); // nothing has played: the plain background stays
       }

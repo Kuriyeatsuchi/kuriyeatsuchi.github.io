@@ -184,7 +184,12 @@ function paintTone(ctx, frame, palette, opts) {
   const HB = 512, hist = new Uint32Array(HB);
   for (let i = 0; i < vals.length; i++) if (vals[i] >= 0) { hist[Math.min(HB - 1, Math.floor((vals[i] / (vmax || 1)) * HB))]++; n++; }
   const P = (q) => { let acc = 0; const want = q * n; for (let k = 0; k < HB; k++) { acc += hist[k]; if (acc >= want) return ((k + 0.5) / HB) * vmax; } return vmax; };
-  const a = P(lo), b = Math.max(P(hi), a + 1e-4);
+  // yousefalsharif.me change: with opts.levels (an object kept across frames), the tone range is
+  // measured on the first frame and then held, so the whole picture doesn't swell and shrink as
+  // bright parts (snow, smoke, aurora) come and go. Without it, behaviour is ASCII Magic's original.
+  const keep = opts.levels;
+  const a = keep && keep.a !== undefined ? keep.a : P(lo), b = keep && keep.b !== undefined ? keep.b : Math.max(P(hi), a + 1e-4);
+  if (keep && keep.a === undefined) { keep.a = a; keep.b = b; }
   const SIZES = tone.sizes || [0.2, 0.5, 0.85, 1.32];
   const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   // the dot grid: square spacing set by density, sampled from the source cells
