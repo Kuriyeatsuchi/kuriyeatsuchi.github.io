@@ -175,6 +175,8 @@ in light mode. Three pieces per theme, listed in `src/content/backdrops.ts` (fir
 visitor's pick is saved as 'art-<theme>'), with still previews in `public/ascii/thumbs/`. `src/components/AsciiBackdrop.astro` plays it with
 their own player, self-hosted in `public/ascii/` (never load their script from ascii-magic.com).
 Drawn at 1 canvas pixel per CSS pixel, stretched by the pixel ratio (max 2x); each piece's own dot size at opacity 0.5.
+`public/ascii/runtime/canvas.js` has one marked change (`opts.levels`): the tone range is measured on the
+first frame and held, so the dots don't swell and shrink as the scene changes. Keep it when updating their files.
 Their source repo: github.com/kailashsr38/ascii-magic-art
 (note: pieces/ocean-sunset.js and starry-ridge.js are under the Unsplash License, not MIT; Ocean
 Sunset is used, so `public/ascii/NOTICE` with its photo credit must stay).
