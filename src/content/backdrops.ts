@@ -25,7 +25,7 @@ export const backdrops: Record<ThemeKey, readonly Backdrop[]> = {
   ],
   aurora: [
     { slug: 'aurora-cabin-snowfall', name: 'Aurora Cabin Snowfall' },
-    { slug: 'northern-lights', name: 'Northern Lights' },
+    { slug: 'rainforest-falls-mist', name: 'Rainforest Falls Mist' },
     { slug: 'redwood-forest-light', name: 'Redwood Forest Light' },
   ],
   ember: [
