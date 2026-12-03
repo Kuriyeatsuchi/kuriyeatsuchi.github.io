@@ -205,9 +205,9 @@ strong {
 }
 
 /* Sections */
+/* No full-width lines between sections: the background art runs through the page (Yousef, 2026-12-03). */
 .section {
   padding-block: var(--section-space);
-  border-top: 1px solid var(--border);
   scroll-margin-top: var(--space-4);
 }
 
