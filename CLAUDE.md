@@ -165,6 +165,14 @@ inside the canvas.** Objects are points and lines built in code (no models).
 **Starfield:** a faint, slowly twinkling field of dots and a few small four-point sparkles
 behind every page (`src/components/StarField.astro`, 2D canvas). It must stay dim: never the focus.
 
+**ASCII art background (testing, Yousef 2026-12-03):** in dark mode the whole page background is
+ASCII Magic's animated "Summit Above Clouds" (MIT; `public/ascii/LICENSE` must stay) instead of
+the starfield, which now shows only in light mode. `src/components/AsciiBackdrop.astro` plays it with
+their own player, self-hosted in `public/ascii/` (never load their script from ascii-magic.com).
+Drawn at half size and stretched 2x for speed, dimmed (opacity 0.55) so text stays readable.
+Plan: a different piece per theme. Their source repo: github.com/kailashsr38/ascii-magic-art
+(note: pieces/ocean-sunset.js and starry-ridge.js are under the Unsplash License, not MIT).
+
 ## Performance and accessibility budgets
 
 - HTML text renders first; the 3D island loads after first paint.
