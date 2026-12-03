@@ -79,8 +79,9 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
 --glow:      #5CC8FF   cyan, used ONLY for vessels / graph edges inside the 3D scene
 ```
 
-- **Light/dark and themes** (Yousef, 2026-11-24) are separate. The half-circle button in the header
-  sets `data-mode='light'` (every device). The moon's hover menu "Themes" (computers only for now)
+- **Always dark** (Yousef, 2026-12-03): the light/dark button was removed; light mode looked wrong with
+  the ASCII art background. The light-mode token blocks in `tokens.css` are unused leftovers.
+- **Themes** (Yousef, 2026-11-24): the moon's hover menu "Themes" (computers only for now)
   sets `data-theme`: Default (the palette above, always first), Frost, Aurora or Ember (the last two
   added 2026-12-03). `tokens.css` has a block for each combination: light (bg `#F4F2ED`, accent
   `#A84C17`), Frost dark (accent `#38BDF8`, cool white text, faint ice-tinted borders, no blur or glow),
