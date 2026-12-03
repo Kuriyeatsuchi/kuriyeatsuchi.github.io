@@ -63,7 +63,11 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
         fit();
         // levels: hold the tone range from the first frame (see public/ascii/runtime/canvas.js), so the
         // dots don't grow and shrink across the whole picture as the scene moves.
-        stop = play(pre, piece, { look: { look: 'dots', levels: {} } }); // each piece's own dot size
+        // sizes: 8 dot sizes instead of the player's 4 (same smallest and largest), so shading blends
+        // instead of jumping a whole size at a slight change (it drew a hard line across lit and shaded
+        // snow). The piece's own tone settings are kept.
+        const tone = { ...((piece.meta.dots && piece.meta.dots.tone) || {}), sizes: [0.2, 0.36, 0.52, 0.68, 0.84, 1, 1.16, 1.32] };
+        stop = play(pre, piece, { look: { look: 'dots', levels: {}, tone } }); // each piece's own dot size
       } catch (e) {
         if (!stop) host.remove(); // nothing has played: the plain background stays
       }
