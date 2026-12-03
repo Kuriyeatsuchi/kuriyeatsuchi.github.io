@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import StarField from '../components/StarField.astro';
+import AsciiBackdrop from '../components/AsciiBackdrop.astro';
 import { content, langOf, localize } from '../content/i18n';
 
 const lang = langOf(Astro.url);
@@ -134,6 +135,7 @@ const themes = [
   </head>
   <body>
     <StarField />
+    <AsciiBackdrop />
     <a class="skip-link" href="#main">{ui.skipLink}</a>
 
     <header class="site-header">
