@@ -99,7 +99,7 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
 
 **Banned:** gradients on text or backgrounds, glassmorphism/frosted cards, glowing card borders,
 emoji in headings, custom cursors, cursor trails, typewriter effects, preloaders longer than 1s,
-scroll-jacking, skill bars/percentages, auto-playing audio, "Coming soon" sections (one exception,
+scroll-jacking, skill bars/percentages, "Coming soon" sections (one exception,
 Yousef 2026-12-04: the private `/soon/` page behind the footer "?"; English only, noindex, not in the
 sitemap or menus; its list is in `src/pages/soon.astro`),
 stock 3D models, parallax on body text.
@@ -140,8 +140,8 @@ Demos run only when the visitor acts (press, drag, toggle); nothing on them anim
   rating, max, contests, rating sparkline, last contest (place, change, problems solved, linking to
   the submissions, i.e. the code), latest 5 submissions. Two layouts to compare (Board / Cards
   buttons, ?layout=cards): Board = status summary + 60-day activity strips + sections split by
-  hairlines; Cards = Yousef's two rectangular cards, a dot skeleton for 5 s, then the dots dissolve
-  and numbers flicker into place. **Cards and the 5 s skeleton break the Banned list (cards,
+  hairlines; Cards = Yousef's two rectangular cards, a dot skeleton for 3 s, then the dots dissolve
+  and numbers flicker into place. **Cards and the 3 s skeleton break the Banned list (cards,
   preloaders over 1s); Yousef asked for them to compare.** Once he picks, delete the other layout.
   Labels PROPOSED. "Next repos I'm aiming for": not added (needs Yousef's list).
 - `/verisight` (added 2026-12-04, WAICY 2026, team: Hassan Sultan and Yousef): one line, the

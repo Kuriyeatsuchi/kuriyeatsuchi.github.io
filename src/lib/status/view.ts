@@ -5,7 +5,7 @@
  *   60-day activity strip per site, then a GitHub section and a Codeforces section, split by
  *   hairlines.
  * - Cards (Yousef's idea): two rectangular cards side by side. They sit as a dot skeleton for
- *   5 seconds, then the dots dissolve and the numbers flicker into place.
+ *   3 seconds, then the dots dissolve and the numbers flicker into place.
  *
  * The layout is picked with the Board / Cards buttons (kept in ?layout=). Each region starts as
  * dots in the shape of its content (the <template data-skel> in the page) and dissolves into the
@@ -20,7 +20,7 @@ type Labels = Ui['status'];
 type Kid = Node | string | null | false | undefined;
 
 const DAYS = 60;
-const CARDS_DELAY = 5000; // Yousef: "delayed by like five seconds"
+const CARDS_DELAY = 3000; // Yousef: 3 seconds (was 5)
 const ACTIVE_WITHIN = 7 * 86400e3;
 const DAY = 86400e3;
 
@@ -383,9 +383,9 @@ export function startStatus(): void {
   const cfNode = (render: (c: CodeforcesData) => Node): Promise<Node> =>
     cf.then((c) => (c ? render(c.data) : failed(S.codeforces)));
 
-  function showUpdated(): void {
+  function showUpdated(loading = true): void {
     if (!updatedLine) return;
-    updatedLine.textContent = S.loading;
+    if (loading) updatedLine.textContent = S.loading;
     void Promise.all([gh, cf]).then(([g, c]) => {
       const got = [g, c].filter((x): x is Loaded<GithubData> | Loaded<CodeforcesData> => x !== null);
       if (!got.length) {
@@ -448,4 +448,5 @@ export function startStatus(): void {
   cf = loadCodeforces(cfHandle);
   showUpdated();
   showLayout();
+  setInterval(() => showUpdated(false), 30000); // keep "updated x ago" true while the page is open
 }

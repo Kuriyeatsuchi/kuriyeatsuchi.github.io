@@ -535,10 +535,10 @@ export const ui = {
   // PROPOSED (2026-12-04): the live Status page (/status). Data comes live from GitHub and Codeforces.
   status: {
     heading: 'Status',
-    intro: 'What I am working on right now, live from GitHub and Codeforces.',
-    loading: 'Loading…',
-    updated: 'Updated {t}',
-    stale: 'Showing a saved copy from {t}',
+    description: "Yousef Alsharif's live stats from GitHub and Codeforces.",
+    loading: 'Live stats (loading…)',
+    updated: 'Live stats (updated {t})', // Yousef's wording, 2026-12-04
+    stale: 'Live stats (saved copy from {t})',
     failed: "Couldn't reach {site} just now.",
     retry: 'Try again',
     refresh: 'Refresh',
