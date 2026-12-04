@@ -265,7 +265,7 @@ export interface CompetitiveProgramming {
 }
 
 export const competitiveProgramming: CompetitiveProgramming = {
-  codeforcesHandle: null, // TODO(content): Codeforces handle
+  codeforcesHandle: 'Kuriyeatsuchi', // Yousef, 2026-12-04
   usacoDivision: null, // TODO(content): USACO division
   problems: [], // TODO(content): 2–3 favorite problems (name + link, key insight, complexity)
 };
@@ -338,6 +338,7 @@ export const ui = {
   nav: {
     projects: 'Projects',
     library: 'Library',
+    status: 'Status', // PROPOSED (2026-12-04)
     achievements: 'Achievements',
     contact: 'Contact',
     // PROPOSED (light/dark switch, read by screen readers; theme menu under the moon)
@@ -530,6 +531,75 @@ export const ui = {
     on: 'On',
     off: 'Off',
     totalLabel: 'of +$120M a year by FY2029 (modeled)',
+  },
+  // PROPOSED (2026-12-04): the live Status page (/status). Data comes live from GitHub and Codeforces.
+  status: {
+    heading: 'Status',
+    intro: 'What I am working on right now, live from GitHub and Codeforces.',
+    loading: 'Loading…',
+    updated: 'Updated {t}',
+    stale: 'Showing a saved copy from {t}',
+    failed: "Couldn't reach {site} just now.",
+    retry: 'Try again',
+    refresh: 'Refresh',
+    layout: 'Layout',
+    layoutBoard: 'Board',
+    layoutCards: 'Cards',
+    active: 'Active',
+    quiet: 'Quiet',
+    lastGithub: 'last GitHub activity {t}',
+    lastCodeforces: 'last Codeforces submission {t}',
+    activity: 'Activity, last {n} days',
+    daysAgo: '{n} days ago',
+    today: 'Today',
+    github: 'GitHub',
+    codeforces: 'Codeforces',
+    openPrs: 'Open pull requests',
+    mergedPrs: 'Merged pull requests',
+    mergedSummary: '{n} merged in {r} repos',
+    mergedInto: 'Merged into',
+    latestMerged: 'Latest merged',
+    opened: 'opened {t}',
+    merged: 'merged {t}',
+    draft: 'draft',
+    none: 'None right now.',
+    repos: 'Repos',
+    open: 'Open',
+    rating: 'Rating',
+    maxRating: 'Max',
+    contests: 'Contests',
+    unrated: 'Unrated',
+    lastContest: 'Last contest',
+    place: 'place {n}',
+    solvedIn: 'Solved in the contest',
+    noneSolved: 'No problems solved in the contest.',
+    latestSubmissions: 'Latest submissions',
+    ranks: {
+      newbie: 'Newbie',
+      pupil: 'Pupil',
+      specialist: 'Specialist',
+      expert: 'Expert',
+      'candidate master': 'Candidate master',
+      master: 'Master',
+      'international master': 'International master',
+      grandmaster: 'Grandmaster',
+      'international grandmaster': 'International grandmaster',
+      'legendary grandmaster': 'Legendary grandmaster',
+    },
+    verdicts: {
+      OK: 'Accepted',
+      WRONG_ANSWER: 'Wrong answer',
+      TIME_LIMIT_EXCEEDED: 'Time limit exceeded',
+      MEMORY_LIMIT_EXCEEDED: 'Memory limit exceeded',
+      RUNTIME_ERROR: 'Runtime error',
+      COMPILATION_ERROR: 'Compilation error',
+      IDLENESS_LIMIT_EXCEEDED: 'Idleness limit exceeded',
+      PARTIAL: 'Partial',
+      SKIPPED: 'Skipped',
+      CHALLENGED: 'Hacked',
+      TESTING: 'Testing',
+    },
+    noscript: 'This page needs JavaScript to load the live data. My profiles:',
   },
 } as const;
 
