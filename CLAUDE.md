@@ -164,7 +164,7 @@ inside the canvas.** Objects are points and lines built in code (no models).
    **Objects never overlap**; the eye never gets pushed, the others move out of its way.
 6. **After the project list** the objects follow the visitor: each glides to a random spot
    with no text under it. There Mizan and Beyond the Streak glitch into another design every
-   10–15 s (Mizan: trend lines / globe / 5%-false-alarm grid; Streak: bars / stacked $81M-$16M-$23M
+   10–15 s (Mizan: trend lines / step-vs-trend at 2001 (replaced the globe, 2026-12-04) / 5%-false-alarm grid; Streak: bars / stacked $81M-$16M-$23M
    column / users-vs-bookings lines). The eye never changes.
 7. **Idle:** after a few seconds without input, objects drift and turn very slowly.
    The eye always follows the cursor, across the whole screen. It never changes shape (no
