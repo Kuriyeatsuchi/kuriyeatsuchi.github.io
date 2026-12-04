@@ -220,23 +220,23 @@ export function startStatus(): void {
     const fresh = p !== null && Date.now() - p.data.seen < ONLINE_WITHIN;
     const state: 'online' | 'away' | 'offline' | null = !p ? null : !fresh ? 'offline' : p.data.idle >= AWAY_AFTER ? 'away' : 'online';
     const lastInput = p ? p.data.seen - p.data.idle * 1000 : 0;
-    const parts: Kid[] = [];
-    if (state === 'online') parts.push(S.onLaptop);
-    else if (state) parts.push(fill(S.laptopSeen, { t: ago(lastInput) }));
-    if (lastG) parts.push(fill(S.lastGithub, { t: ago(lastG) }));
-    if (lastC) parts.push(fill(S.lastCodeforces, { t: ago(lastC) }));
+    // Two lines, no separator dots: the status ("Online on my laptop now"), then the last times.
+    const where = state === 'online' ? S.onLaptop : state ? fill(S.laptopSeen, { t: ago(lastInput) }) : '';
+    const lasts: string[] = [];
+    if (lastG) lasts.push(fill(S.lastGithub, { t: ago(lastG) }));
+    if (lastC) lasts.push(fill(S.lastCodeforces, { t: ago(lastC) }));
     const frag = document.createDocumentFragment();
     frag.append(
-      h(
-        'p',
-        { class: 'st-summary' },
-        state ? h('span', { class: 'st-dot', 'data-state': state, 'aria-hidden': 'true' }) : '',
-        state ? h('strong', {}, state === 'online' ? S.online : state === 'away' ? S.away : S.offline) : '',
-        ...parts.flatMap((x, i) => [
-          i || state ? h('span', { class: 'dim', 'aria-hidden': 'true' }, '·') : '',
-          h('span', {}, x as string),
-        ]),
-      ),
+      state
+        ? h(
+            'p',
+            { class: 'st-summary' },
+            h('span', { class: 'st-dot', 'data-state': state, 'aria-hidden': 'true' }),
+            h('strong', {}, state === 'online' ? S.online : state === 'away' ? S.away : S.offline),
+            h('span', { class: 'dim' }, where),
+          )
+        : '',
+      lasts.length ? h('p', { class: 'st-lasts small dim' }, ...lasts.map((x) => h('span', {}, x))) : '',
       h(
         'div',
         { class: 'st-activity' },
