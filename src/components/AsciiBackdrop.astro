@@ -13,8 +13,9 @@
  * when the art is hidden and shows one still frame for visitors who prefer reduced
  * motion. Opacity 0.5 keeps the text on top readable; brighter pieces are dimmed further (see `even`
  * below) so every piece sits at about the same darkness behind the text.
- * Computers only (a mouse and at least 768px wide): phones keep the starfield, as Yousef asked
- * (2026-12-03), and never download the art.
+ * On every screen since 2026-12-04 (phones had only the starfield before). On touch screens the art
+ * re-fits only when the width changes, so the address bar sliding away while scrolling doesn't
+ * zoom it. If no piece can play, the element is removed and "backdropgone" lets the starfield start.
  */
 import { backdrops } from '../content/backdrops';
 
@@ -24,9 +25,7 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
 
 <script is:inline type="module">
   const host = document.querySelector('[data-ascii-backdrop]');
-  const desk = matchMedia('(hover: hover) and (min-width: 768px)');
-  if (host && !desk.matches) host.remove(); // phones: starfield only
-  const pre = host && host.isConnected && host.querySelector('pre');
+  const pre = host && host.querySelector('pre');
   if (pre) {
     // Draw at 1 canvas pixel per CSS pixel and stretch by the screen's pixel ratio: sharp on normal
     // screens, and on high-density screens a quarter of the pixels a full-resolution canvas would need.
@@ -74,7 +73,10 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
         const tone = { ...((piece.meta.dots && piece.meta.dots.tone) || {}), sizes: [0.2, 0.36, 0.52, 0.68, 0.84, 1, 1.16, 1.32] };
         stop = play(pre, piece, { look: { look: 'dots', levels: {}, tone } }); // each piece's own dot size
       } catch (e) {
-        if (!stop) host.remove(); // nothing has played: the plain background stays
+        if (!stop) {
+          host.remove(); // nothing has played: the starfield takes over
+          document.dispatchEvent(new Event('backdropgone'));
+        }
       }
     };
     // Even brightness: some pieces (snow, bright forest) are far brighter than others, and text on
@@ -114,7 +116,15 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
       evenTimers.forEach(clearTimeout);
       evenTimers = [600, 2500].map((ms) => setTimeout(even, ms));
     };
-    addEventListener('resize', fit);
+    // Touch screens: the window gets taller and shorter as the address bar slides while
+    // scrolling; re-fit only when the width changes so the art doesn't zoom in and out.
+    const touch = matchMedia('(hover: none)').matches;
+    let fitWidth = innerWidth;
+    addEventListener('resize', () => {
+      if (touch && innerWidth === fitWidth) return;
+      fitWidth = innerWidth;
+      fit();
+    });
     document.addEventListener('themechange', () => {
       show();
       evenSoon();
@@ -143,16 +153,8 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     transform: translate(-50%, -50%) scale(var(--backdrop-scale, 2));
   }
 
-  /* Computers show the art in place of the starfield; phones keep the starfield. */
-  @media (hover: none), (max-width: 767px) {
-    .ascii-backdrop {
-      display: none;
-    }
-  }
-
-  @media (hover: hover) and (min-width: 768px) {
-    :global(:root:not([data-mode='light']) .starfield) {
-      display: none;
-    }
+  /* The art takes the starfield's place while it is on the page. */
+  :global(body:has([data-ascii-backdrop]) .starfield) {
+    display: none;
   }
 </style>
