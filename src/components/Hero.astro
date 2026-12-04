@@ -69,15 +69,16 @@ const { identity, proofChips, ui } = content(lang);
         </div>
       </div>
 
-      <!-- Empty slots; the project objects are drawn over them by ProjectScene (VeriSight: computers only). -->
+      <!-- Empty slots; the project objects are drawn over them by ProjectScene. -->
       <div class="hero__slots" aria-hidden="true">
         <span class="slot slot--mizan" data-slot="hero-mizan"></span>
         <span class="slot slot--retina" data-slot="hero-retina"></span>
         <span class="slot slot--hcgcc" data-slot="hero-hcgcc"></span>
         <span class="slot slot--verisight" data-slot="hero-verisight"></span>
-        <!-- Phones: one shape in the middle, the other two in the top corners (tap to swap). -->
+        <!-- Phones: one shape in the middle, the other three small along the top (tap to swap). -->
         <span class="mslot mslot--main" data-mslot="main"></span>
         <span class="mslot mslot--left" data-mslot="left"></span>
+        <span class="mslot mslot--center" data-mslot="center"></span>
         <span class="mslot mslot--right" data-mslot="right"></span>
       </div>
       <p class="hero__shapes-hint">{ui.eyeGate.shapesHint}</p>
@@ -162,7 +163,7 @@ const { identity, proofChips, ui } = content(lang);
     display: none;
   }
 
-  /* Phones: the eye in the middle and the other two shapes in the top corners. */
+  /* Phones: the eye in the middle and the other three shapes small along the top. */
   @media (max-width: 767px) {
     .hero__slots {
       height: 420px;
@@ -186,9 +187,15 @@ const { identity, proofChips, ui } = content(lang);
     }
 
     .mslot--left,
+    .mslot--center,
     .mslot--right {
       top: 0;
       width: 26%;
+    }
+
+    .mslot--center {
+      left: 50%;
+      transform: translateX(-50%);
     }
 
     .mslot--left {

@@ -1,6 +1,5 @@
 /**
- * One WebGL canvas fixed behind the home page that places the project objects (four on
- * computers; phones keep their three: Mizan, the eye and Beyond the Streak).
+ * One WebGL canvas fixed behind the home page that places the four project objects.
  *
  * How it works, in plain English:
  * - The camera is set so one unit in the scene equals one CSS pixel on the plane z = 0,
@@ -32,7 +31,7 @@
  *   A visitor's own photo can be dropped on the eye too. Nothing is uploaded.
  *   The pupil widens for a gradeable photo and narrows for a bad one.
  * - Phones (below 768px): the eye sits in the middle of the space under the hero buttons and
- *   the other two shapes sit small in its top corners. Tapping a corner shape swaps it into
+ *   the other three sit small in a row along the top. Tapping a small shape swaps it into
  *   the middle. Tapping the middle shape enters focus mode: the rest of the page fades back,
  *   dragging spins the shape (the eye too, while it keeps watching the finger), and tapping
  *   it plays its effect (Mizan's lines straighten or scatter, Beyond the Streak shows its next
@@ -181,9 +180,9 @@ export function mount(canvas: HTMLCanvasElement): void {
   });
   const shapeArea = document.querySelector<HTMLElement>('.hero__slots');
   const mslot = (role: string): HTMLElement | null => document.querySelector<HTMLElement>(`[data-mslot="${role}"]`);
-  // Phones: which shape is in the middle and which corner each of the others has. VeriSight has
-  // no place on phones: its hero and row slots are hidden there, so it never shows.
-  const role: Partial<Record<Key, 'main' | 'left' | 'right'>> = { retina: 'main', mizan: 'left', hcgcc: 'right' };
+  // Phones: which shape is in the middle; the other three sit small in a row along the top
+  // (left corner, top middle, right corner). Tapping a small one swaps it with the middle one.
+  const role: Record<Key, 'main' | 'left' | 'center' | 'right'> = { retina: 'main', mizan: 'left', verisight: 'center', hcgcc: 'right' };
   const mainKey = (): Key => KEYS.find((k) => role[k] === 'main') ?? 'retina';
   let focus = false;
   let focusKey: Key | null = null; // computers: the object in focus mode (phones use the middle one)
@@ -297,7 +296,6 @@ export function mount(canvas: HTMLCanvasElement): void {
     const was = mainKey();
     if (was === key) return;
     const corner = role[key];
-    if (!corner) return;
     role[key] = 'main';
     role[was] = corner;
     const old = bodies.find((b) => b.key === was) as Body;
