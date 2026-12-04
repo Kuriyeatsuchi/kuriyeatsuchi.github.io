@@ -60,4 +60,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/library/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/library/" />
   </url>
+  <url>
+    <loc>https://yousefalsharif.me/status/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/status/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/status/" />
+  </url>
+  <url>
+    <loc>https://yousefalsharif.me/ar/status/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/status/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/status/" />
+  </url>
 </urlset>

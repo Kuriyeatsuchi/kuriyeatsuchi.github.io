@@ -133,6 +133,17 @@ Demos run only when the visitor acts (press, drag, toggle); nothing on them anim
   autocorrelation-corrected Mann-Kendall, simulated in the browser (`src/lib/mizan/`).
 - `/hcgcc`: the case, the plan, the 3 headline numbers, team credit, deck + a plan builder
   (switch the three parts on to build the modeled FY2029 revenue).
+- `/status` (added 2026-12-04, prototype, computers only: the menu link is hidden under 768px):
+  Yousef's live GitHub and Codeforces activity, fetched in the visitor's browser from the public
+  APIs (src/lib/status/; no keys, 5-minute localStorage cache, saved copy shown if a fetch fails).
+  GitHub: open PRs, merged PRs and the repos they went into (his own repos left out). Codeforces:
+  rating, max, contests, rating sparkline, last contest (place, change, problems solved, linking to
+  the submissions, i.e. the code), latest 5 submissions. Two layouts to compare (Board / Cards
+  buttons, ?layout=cards): Board = status summary + 60-day activity strips + sections split by
+  hairlines; Cards = Yousef's two rectangular cards, a dot skeleton for 5 s, then the dots dissolve
+  and numbers flicker into place. **Cards and the 5 s skeleton break the Banned list (cards,
+  preloaders over 1s); Yousef asked for them to compare.** Once he picks, delete the other layout.
+  Labels PROPOSED. "Next repos I'm aiming for": not added (needs Yousef's list).
 - `/verisight` (added 2026-12-04, WAICY 2026, team: Hassan Sultan and Yousef): one line, the
   Predict / Challenge / Correct bullets, stack, the note that the live workstation runs untrained
   weights, links. **No performance numbers** until Yousef confirms them: the repo marks the report's

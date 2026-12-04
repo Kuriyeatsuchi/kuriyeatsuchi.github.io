@@ -1,0 +1,493 @@
+---
+/*
+ * /status (added 2026-12-04, prototype): Yousef's live activity on GitHub and Codeforces.
+ * The data is fetched in the browser (src/lib/status/), so it is live with no server. Two layouts
+ * to compare, picked with the Board / Cards buttons: Board (Claude's status-page idea) and Cards
+ * (Yousef's two rectangular cards with a 5-second dot skeleton). Computers only for now: the menu
+ * link is hidden on phones. Labels are PROPOSED (ui.status in site.ts / site.ar.ts).
+ * Each <template data-skel> is the shape the dots take while that part loads.
+ */
+import Base from '../layouts/Base.astro';
+import { content, langOf } from '../content/i18n';
+
+const lang = langOf(Astro.url);
+const { ui, identity, competitiveProgramming } = content(lang);
+const S = ui.status;
+const github = identity.githubUrl.replace(/\/+$/, '').split('/').pop() ?? '';
+const codeforces = competitiveProgramming.codeforcesHandle ?? '';
+
+// Placeholder rows: [width %, height px].
+type Row = [number, number];
+const listRows: Row[] = [[78, 14], [94, 12], [40, 10], [70, 14], [88, 12], [36, 10], [74, 14], [90, 12], [44, 10]];
+const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hgt}px` }));
+---
+<Base title={`${S.heading} · ${ui.meta.title}`} description={S.intro} canonicalPath="/status">
+  <header class="page-head">
+    <div class="container">
+      <h1 class="page-title">{S.heading}</h1>
+      <p class="intro">{S.intro}</p>
+      <div class="st-tools">
+        <p class="small dim st-updated" aria-live="polite" data-st-updated>{S.loading}</p>
+        <button type="button" class="st-btn" data-st-refresh>{S.refresh}</button>
+        <div class="st-layout" role="group" aria-label={S.layout}>
+          <button type="button" class="st-btn" aria-pressed="true" data-layout-btn="board">{S.layoutBoard}</button>
+          <button type="button" class="st-btn" aria-pressed="false" data-layout-btn="cards">{S.layoutCards}</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="st section" data-status data-lang={lang} data-labels={JSON.stringify(S)} data-github={github} data-codeforces={codeforces}>
+    <div class="container">
+      <noscript>
+        <p class="dim">
+          {S.noscript} <a href={identity.githubUrl}>GitHub</a> · <a href={`https://codeforces.com/profile/${codeforces}`}>Codeforces</a>
+        </p>
+      </noscript>
+
+      <div class="wide" data-layout="board">
+        <div class="st-region st-block" data-region="board-overview">
+          <template data-skel>
+            <div data-sk style="--w:58%;--h:22px"></div>
+            <div data-sk style="--w:22%;--h:10px;margin-top:28px"></div>
+            <div data-sk style="--w:100%;--h:22px"></div>
+            <div data-sk style="--w:100%;--h:22px"></div>
+          </template>
+          <div data-body></div>
+        </div>
+
+        <div class="st-region st-block" data-region="board-github">
+          <template data-skel>
+            <div data-sk style="--w:24%;--h:24px"></div>
+            <div class="st-cols">
+              <div>{sk(listRows).map((r) => <div data-sk style={r.style}></div>)}</div>
+              <div>{sk(listRows).map((r) => <div data-sk style={r.style}></div>)}</div>
+            </div>
+          </template>
+          <div data-body></div>
+        </div>
+
+        <div class="st-region st-block" data-region="board-codeforces">
+          <template data-skel>
+            <div data-sk style="--w:28%;--h:24px"></div>
+            <div data-sk style="--w:22%;--h:56px;margin-top:20px"></div>
+            <div class="st-cols">
+              <div>{sk(listRows.slice(0, 6)).map((r) => <div data-sk style={r.style}></div>)}</div>
+              <div>{sk(listRows).map((r) => <div data-sk style={r.style}></div>)}</div>
+            </div>
+          </template>
+          <div data-body></div>
+        </div>
+      </div>
+
+      <div class="wide st-cards" data-layout="cards" hidden>
+        {
+          ['card-github', 'card-codeforces'].map((name) => (
+            <div class="st-card st-region" data-region={name}>
+              <template data-skel>
+                <div data-sk style="--w:40%;--h:24px" />
+                <div class="st-figs">
+                  <div data-sk style="--w:80%;--h:44px" />
+                  <div data-sk style="--w:80%;--h:44px" />
+                  <div data-sk style="--w:80%;--h:44px" />
+                </div>
+                {sk([...listRows, [30, 14], [86, 12], [60, 12]]).map((r) => <div data-sk style={r.style} />)}
+              </template>
+              <div data-body />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { startStatus } from '../lib/status/view';
+  startStatus();
+</script>
+
+<style is:global>
+  .st-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .st-updated {
+    min-width: 12em;
+  }
+
+  .st-layout {
+    display: flex;
+    gap: var(--space-2);
+    margin-inline-start: auto;
+  }
+
+  .st-btn {
+    font: inherit;
+    font-size: var(--step--1);
+    color: var(--text-dim);
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 6px 14px;
+    cursor: pointer;
+  }
+
+  .st-btn:hover,
+  .st-btn[aria-pressed='true'] {
+    color: var(--text);
+    border-color: var(--text-dim);
+  }
+
+  .st.section {
+    padding-top: var(--space-6);
+  }
+
+  .st-region {
+    position: relative;
+  }
+
+  .st-skeleton {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  [data-sk] {
+    display: block;
+    width: var(--w, 100%);
+    height: var(--h, 14px);
+    margin-block: 10px;
+  }
+
+  /* Content steps in, part by part, while the dots dissolve over it. */
+  .st-in > * {
+    animation: st-in 480ms steps(4, end) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  @keyframes st-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-in > * {
+      animation: none;
+    }
+  }
+
+  .st-block + .st-block {
+    margin-top: var(--space-8);
+  }
+
+  /* ---------- Board ---------- */
+  .st-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--step-1);
+  }
+
+  .st-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 1px;
+    background: var(--border-strong);
+  }
+
+  .st-dot[data-on='true'] {
+    background: var(--text);
+    animation: st-blink 2.4s steps(1, end) infinite;
+  }
+
+  @keyframes st-blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-dot[data-on='true'] {
+      animation: none;
+    }
+  }
+
+  .st-activity {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .st-activity-title {
+    grid-column: 1 / -1;
+  }
+
+  .st-row-label {
+    color: var(--text-dim);
+  }
+
+  .st-strip {
+    display: grid;
+    grid-template-columns: repeat(60, 1fr);
+    gap: 3px;
+  }
+
+  .st-day {
+    height: 22px;
+    border-radius: 1px;
+    background: var(--border);
+  }
+
+  .st-day[data-l='1'] {
+    background: var(--shade-3);
+  }
+
+  .st-day[data-l='2'] {
+    background: var(--shade-2);
+  }
+
+  .st-day[data-l='3'] {
+    background: var(--text);
+  }
+
+  .st-day[data-l='x'] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+
+  .st-axis {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .st-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .st-handle {
+    font-size: var(--step--1);
+  }
+
+  .st-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+    margin-top: var(--space-5);
+  }
+
+  @media (max-width: 860px) {
+    .st-cols {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+
+  .st-h3 {
+    font-size: var(--step-0);
+    font-weight: 600;
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-2);
+  }
+
+  .st-cols > div > .st-h3:first-child {
+    margin-top: 0;
+  }
+
+  .st-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .st-list li {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .st-list li:first-child {
+    border-top: 0;
+    padding-top: var(--space-1);
+  }
+
+  .st-pr-link {
+    text-decoration: none;
+  }
+
+  .st-dimlink {
+    color: var(--text-dim);
+  }
+
+  .st-title {
+    color: var(--text);
+  }
+
+  .st-ok {
+    color: var(--text);
+  }
+
+  .st-repos {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .st-cf-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+
+  .st-rating {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .st-big {
+    font-size: var(--step-4);
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .st-spark {
+    width: 240px;
+    height: 64px;
+  }
+
+  .st-spark polyline {
+    fill: none;
+    stroke: var(--shade-3);
+    stroke-width: 1.5;
+  }
+
+  .st-spark circle {
+    fill: var(--shade-2);
+  }
+
+  .st-spark .st-spark-last {
+    fill: var(--text);
+  }
+
+  .st-contest-meta {
+    margin-top: var(--space-1);
+  }
+
+  .st-delta {
+    color: var(--text);
+  }
+
+  .st-solved-label {
+    margin-top: var(--space-4);
+  }
+
+  .st-solved {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+  }
+
+  .st-solved a {
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding-inline: var(--space-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+
+  .st-failed {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+  }
+
+  /* ---------- Cards (Yousef's layout) ---------- */
+  .st-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .st-cards[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .st-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .st-card {
+    min-height: 560px;
+    padding: var(--space-5);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .st-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .st-card-title {
+    font-size: var(--step-2);
+  }
+
+  .st-figs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-block: var(--space-5) var(--space-2);
+  }
+
+  .st-fig {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .st-fig-n {
+    font-size: var(--step-3);
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .st-repo-line {
+    line-height: 1.9;
+  }
+</style>
