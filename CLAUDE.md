@@ -102,7 +102,8 @@ Rules (Yousef 2026-12-04: "so it doesn't grow out of control"):
 ```
 
 - **Always dark** (Yousef, 2026-12-03). Light mode was removed; an old saved 'mode' is cleared on load.
-- **Themes** (computers only for now): the moon's hover menu "Themes" sets `data-theme`: Default
+- **Themes**: the moon's menu "Themes" (hover on computers; on touch screens the first tap opens it,
+  backgrounds show as previews under the tapped colour) sets `data-theme`: Default
   (the palette above, always first), Frost (accent `#38BDF8`, cool white text, faint ice-tinted
   borders, no blur or glow), Aurora (`#34D399`) or Ember (`#F87171`); one block each in `tokens.css`.
   Hovering a theme previews its backgrounds; picking one sets theme and background. Saved in
@@ -174,8 +175,8 @@ One WebGL canvas fixed behind the home page. **All text stays real HTML; never r
 inside the canvas.** Objects are points and lines built in code (no models).
 
 1. **Hero:** the objects sit in empty slots beside the name and turn slowly: Mizan's rising trend
-   lines, the eye, the Beyond the Streak bars (+23% vs +8%) and, on computers only, VeriSight's
-   dotted ribcage. Phones keep exactly three shapes. The eye turns toward the cursor.
+   lines, the eye, the Beyond the Streak bars (+23% vs +8%) and VeriSight's dotted ribcage.
+   The eye turns toward the cursor.
 2. **Scroll:** each project row has an empty slot; as a row comes up, its object slides from the
    hero into it. Native scroll only; the page is never moved by script.
 3. **Hover/focus a row:** Mizan's lines straighten, the pupil widens, the bars rise, the ribcage breathes.
@@ -200,19 +201,22 @@ inside the canvas.** Objects are points and lines built in code (no models).
    pupil). Click elsewhere, scroll or Esc to leave.
 9. Later (not started): fly through the pupil onto the retina, Retina → Graph → Network.
 
-**Phones (<768px)** (Yousef's design, 2026-11-24): under the hero buttons the eye sits in the middle,
-Mizan and Beyond the Streak small in the top corners. Tap a corner shape to swap it in. Tap the middle
+**Phones (<768px)** (Yousef's design, 2026-11-24; fourth shape 2026-12-04): under the hero buttons the
+eye sits in the middle; Mizan, VeriSight and Beyond the Streak sit small in a row along the top (left
+corner, top middle, right corner). Tap a small shape to swap it in. Tap the middle
 shape for focus mode: the page fades back, dragging spins it (the eye too, here only), tapping plays
 its effect; leave by tapping elsewhere, Done, or scrolling off. Shapes never block scrolling outside
 focus mode and stay in the hero. **Don't change the phone version unless Yousef asks.**
 
-**Backgrounds.** Phones: a faint twinkling starfield (`StarField.astro`, 2D canvas), always dim.
-Computers (mouse, ≥768px): an animated ASCII Magic piece (MIT; `public/ascii/LICENSE` must stay),
+**Backgrounds** (every screen since 2026-12-04; phones had the starfield before): an animated ASCII
+Magic piece (MIT; `public/ascii/LICENSE` must stay),
 three per theme in `src/content/backdrops.ts` (first = default), stills in `public/ascii/thumbs/`,
 played by their own player self-hosted in `public/ascii/` (never load it from ascii-magic.com).
 1 canvas pixel per CSS pixel, stretched by the pixel ratio (max 2x); opacity 0.5, lowered to as little
 as 0.2 for bright pieces so all sit at about the same darkness. No solid strip behind the menu
-(tried and disliked, 2026-12-04). `public/ascii/runtime/canvas.js` has one marked change
+(tried and disliked, 2026-12-04). On touch screens it re-fits only when the width changes. The
+faint starfield (`StarField.astro`) is the fallback: hidden and not running while the art is on the
+page; it starts if no piece can play ("backdropgone"). `public/ascii/runtime/canvas.js` has one marked change
 (`opts.levels`: tone range held from the first frame); keep it when updating their files. Source:
 github.com/kailashsr38/ascii-magic-art. `ocean-sunset.js` is under the Unsplash License, so
 `public/ascii/NOTICE` with its photo credit must stay.

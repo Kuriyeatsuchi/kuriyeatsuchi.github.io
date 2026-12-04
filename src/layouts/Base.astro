@@ -94,15 +94,14 @@ const themes = [
     <meta name="theme-color" content="#0B0D12" data-theme-color />
     {/* The theme, before first paint so the page never flashes. The site is always dark. */}
     <script is:inline>
-      // Theme (computers only for now: phones have no theme menu yet), before first paint so the
-      // page never flashes. Default unless chosen.
+      // Theme, before first paint so the page never flashes. Default unless chosen.
       try {
         var r = document.documentElement;
         var mode = localStorage.getItem('mode');
         var theme = localStorage.getItem('theme');
         // Always dark (Yousef, 2026-12-03: light mode removed); forget an older saved choice.
         if (mode || theme === 'light') { localStorage.removeItem('mode'); if (theme === 'light') theme = 'default'; }
-        if ((theme === 'frost' || theme === 'aurora' || theme === 'ember') && matchMedia('(hover: hover) and (pointer: fine)').matches) r.dataset.theme = theme;
+        if (theme === 'frost' || theme === 'aurora' || theme === 'ember') r.dataset.theme = theme;
       } catch (e) {}
     </script>
     <link rel="icon" href="/favicon.ico?v=moon" sizes="48x48" />
@@ -326,6 +325,17 @@ const themes = [
         themeTrigger.focus();
       }
     });
+    // Touch screens (no hover): the first tap on the moon opens the menu, the next one goes home.
+    // A tap anywhere outside closes it. Tapping a colour applies it and shows its backgrounds.
+    themeTrigger.addEventListener('click', (e) => {
+      if (!canHover.matches && !isOpen()) {
+        e.preventDefault();
+        set(true);
+      }
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!canHover.matches && isOpen() && !themeMenu.contains(e.target as Node)) set(false);
+    });
     // One colour's backgrounds at a time: the colour last hovered or tabbed to. (Before, a clicked
     // preview kept its panel open by holding focus, so two panels could show at once.)
     const items = Array.from(themeMenu.querySelectorAll<HTMLElement>('.theme-menu__item'));
@@ -459,7 +469,7 @@ const themes = [
     }
   }
 
-  /* ---------- Theme menu (computers only for now) ---------- */
+  /* ---------- Theme menu (hover on computers, tap on touch screens) ---------- */
   .theme-menu {
     position: relative;
   }
@@ -484,11 +494,6 @@ const themes = [
     transition: opacity 160ms ease, transform 200ms ease, visibility 0s;
   }
 
-  @media (hover: none), (pointer: coarse) {
-    .theme-menu__panel {
-      display: none;
-    }
-  }
 
   .theme-menu__box {
     padding: var(--space-3);
@@ -621,6 +626,50 @@ const themes = [
     inset: 5px;
     border-radius: 50%;
     background: var(--sw-accent);
+  }
+
+  /* Touch screens: no room beside the menu, so a colour's backgrounds open under it as a row of
+     small previews (only the colour last tapped). */
+  @media (hover: none) {
+    .theme-menu__panel {
+      min-width: min(320px, calc(100vw - 2 * var(--gutter)));
+    }
+
+    .theme-menu__arts {
+      position: static;
+      display: none;
+      padding: var(--space-2) 0 var(--space-1);
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: none;
+    }
+
+    :global([dir='rtl']) .theme-menu__arts {
+      transform: none;
+    }
+
+    .theme-menu__item[data-active] .theme-menu__arts {
+      display: block;
+    }
+
+    .theme-menu__arts-box {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .theme-menu__art {
+      width: auto;
+    }
+
+    .theme-menu__art img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
