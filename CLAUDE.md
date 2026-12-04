@@ -88,7 +88,7 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
   Frost light (bg `#F3F6F9`, accent `#0369A1`), Aurora dark (accent `#34D399`) and light (bg `#F2F6F3`,
   accent `#065F46`), Ember dark (accent `#F87171`) and light (bg `#F7F3F2`, accent `#B91C1C`).
   Hovering a colour in the menu shows its backgrounds as small previews beside it (see the ASCII art
-  background below); picking one sets the theme and the background. Both choices are saved in localStorage ('mode', 'theme') and fire `themechange`.
+  background below); picking one sets the theme and the background. Both choices are saved in localStorage ('theme', and 'art-<theme>' for the background) and fire `themechange`. An old saved 'mode' is cleared on load.
   Never hard-code a colour in a page: use a token, and anything drawn in canvas or WebGL must redraw
   on `themechange` (the 3D objects recolour through `setSceneTheme`).
 
@@ -99,7 +99,9 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
 
 **Banned:** gradients on text or backgrounds, glassmorphism/frosted cards, glowing card borders,
 emoji in headings, custom cursors, cursor trails, typewriter effects, preloaders longer than 1s,
-scroll-jacking, skill bars/percentages, auto-playing audio, "Coming soon" sections,
+scroll-jacking, skill bars/percentages, auto-playing audio, "Coming soon" sections (one exception,
+Yousef 2026-12-04: the private `/soon/` page behind the footer "?"; English only, noindex, not in the
+sitemap or menus; its list is in `src/pages/soon.astro`),
 stock 3D models, parallax on body text.
 Also banned everywhere: purple or any other gradients, gradient text, glow, glossy blobs, emoji,
 a pill/badge or label above the headline, hype words, centered layouts, fake reviews/testimonials,
@@ -167,11 +169,12 @@ inside the canvas.** Objects are points and lines built in code (no models).
 8. Later (not started): fly through the pupil onto the retina, Retina → Graph → Network.
 
 **Starfield:** a faint, slowly twinkling field of dots and a few small four-point sparkles
-behind every page (`src/components/StarField.astro`, 2D canvas). It must stay dim: never the focus.
+(`src/components/StarField.astro`, 2D canvas). Phones only now: computers get the ASCII art background
+below. It must stay dim: never the focus.
 
-**ASCII art background (Yousef 2026-12-03):** in dark mode the whole page background is an animated
-ASCII Magic piece (MIT; `public/ascii/LICENSE` must stay) instead of the starfield, which now shows only
-in light mode. Three pieces per theme, listed in `src/content/backdrops.ts` (first = default; the
+**ASCII art background (Yousef 2026-12-03):** on computers (a mouse and at least 768px wide) the whole
+page background is an animated ASCII Magic piece (MIT; `public/ascii/LICENSE` must stay). Phones keep the
+starfield (Yousef 2026-12-03). The site is always dark. Three pieces per theme, listed in `src/content/backdrops.ts` (first = default; the
 visitor's pick is saved as 'art-<theme>'), with still previews in `public/ascii/thumbs/`. `src/components/AsciiBackdrop.astro` plays it with
 their own player, self-hosted in `public/ascii/` (never load their script from ascii-magic.com).
 Drawn at 1 canvas pixel per CSS pixel, stretched by the pixel ratio (max 2x); each piece's own dot size at opacity 0.5.
