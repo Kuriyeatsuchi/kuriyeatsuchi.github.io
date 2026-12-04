@@ -13,7 +13,7 @@
  * as HTML.
  */
 import type { Ui } from '../../content/site';
-import { loadCodeforces, loadGithub, type CodeforcesData, type GithubData, type Loaded, type Pr } from './data';
+import { loadCodeforces, loadGithub, loadPresence, type CodeforcesData, type GithubData, type Loaded, type Pr, type Presence } from './data';
 import { DotSkeleton, scramble } from './reveal';
 
 type Labels = Ui['status'];
@@ -21,7 +21,8 @@ type Kid = Node | string | null | false | undefined;
 
 const DAYS = 30; // was 60; the first 30 were empty (Yousef, 2026-12-04)
 const CARDS_DELAY = 2000; // Yousef: 2 seconds (was 5, then 3)
-const ONLINE_WITHIN = 5 * 60 * 1000; // Codeforces seen him within 5 minutes = online now
+const ONLINE_WITHIN = 9.5 * 60 * 1000; // the laptop checks in every 7 minutes; a little slack
+const AWAY_AFTER = 10 * 60; // seconds without keyboard or mouse input
 const DAY = 86400e3;
 
 function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, ...kids: Kid[]): HTMLElementTagNameMap[K] {
@@ -212,22 +213,29 @@ export function startStatus(): void {
 
   /* --------------------------------- Board --------------------------------- */
 
-  const boardOverview = (g: Loaded<GithubData> | null, c: Loaded<CodeforcesData> | null): Node => {
+  const boardOverview = (g: Loaded<GithubData> | null, c: Loaded<CodeforcesData> | null, p: Loaded<Presence> | null): Node => {
     const lastG = g?.data.lastActive ?? null;
-    const seen = c?.data.lastOnline ?? null;
-    // Online only when Codeforces saw him in the last few minutes; GitHub has no online status.
-    const on = seen !== null && Date.now() - seen < ONLINE_WITHIN;
+    const lastC = c?.data.times[0] ?? null;
+    // Online / Away / Offline comes from the laptop's check-ins (GitHub and Codeforces can't say).
+    const fresh = p !== null && Date.now() - p.data.seen < ONLINE_WITHIN;
+    const state: 'online' | 'away' | 'offline' | null = !p ? null : !fresh ? 'offline' : p.data.idle >= AWAY_AFTER ? 'away' : 'online';
+    const lastInput = p ? p.data.seen - p.data.idle * 1000 : 0;
     const parts: Kid[] = [];
+    if (state === 'online') parts.push(S.onLaptop);
+    else if (state) parts.push(fill(S.laptopSeen, { t: ago(lastInput) }));
     if (lastG) parts.push(fill(S.lastGithub, { t: ago(lastG) }));
-    if (seen !== null) parts.push(on ? S.cfOnline : fill(S.cfLastOnline, { t: ago(seen) }));
+    if (lastC) parts.push(fill(S.lastCodeforces, { t: ago(lastC) }));
     const frag = document.createDocumentFragment();
     frag.append(
       h(
         'p',
         { class: 'st-summary' },
-        h('span', { class: 'st-dot', 'data-on': on ? 'true' : 'false', 'aria-hidden': 'true' }),
-        h('strong', {}, on ? S.online : S.offline),
-        ...parts.flatMap((p) => [h('span', { class: 'dim', 'aria-hidden': 'true' }, '·'), h('span', {}, p as string)]),
+        state ? h('span', { class: 'st-dot', 'data-state': state, 'aria-hidden': 'true' }) : '',
+        state ? h('strong', {}, state === 'online' ? S.online : state === 'away' ? S.away : S.offline) : '',
+        ...parts.flatMap((x, i) => [
+          i || state ? h('span', { class: 'dim', 'aria-hidden': 'true' }, '·') : '',
+          h('span', {}, x as string),
+        ]),
       ),
       h(
         'div',
@@ -332,15 +340,6 @@ export function startStatus(): void {
     const frag = document.createDocumentFragment();
     frag.append(
       h('div', { class: 'st-card-head' }, h('h2', { class: 'st-card-title' }, S.codeforces), handleLink(`https://codeforces.com/profile/${c.handle}`, `@${c.handle}`)),
-      c.lastOnline !== null
-        ? h(
-            'p',
-            { class: 'small dim st-seen' },
-            Date.now() - c.lastOnline < ONLINE_WITHIN
-              ? h('span', { class: 'st-online' }, h('span', { class: 'st-dot', 'data-on': 'true', 'aria-hidden': 'true' }), S.onlineNow)
-              : fill(S.lastOnline, { t: ago(c.lastOnline) }),
-          )
-        : '',
       h(
         'div',
         { class: 'st-figs' },
@@ -388,6 +387,8 @@ export function startStatus(): void {
 
   let gh: Promise<Loaded<GithubData> | null> = Promise.resolve(null);
   let cf: Promise<Loaded<CodeforcesData> | null> = Promise.resolve(null);
+  let presence: Promise<Loaded<Presence> | null> = Promise.resolve(null);
+  const gist = root.dataset.presence ?? '';
 
   const region = (name: string): HTMLElement | null => root.querySelector<HTMLElement>(`[data-region="${name}"]`);
 
@@ -416,7 +417,7 @@ export function startStatus(): void {
       const o = region('board-overview');
       const g = region('board-github');
       const c = region('board-codeforces');
-      if (o) void play(o, Promise.all([gh, cf]).then(([a, b]) => boardOverview(a, b)), 0);
+      if (o) void play(o, Promise.all([gh, cf, presence]).then(([a, b, p]) => boardOverview(a, b, p)), 0);
       if (g) void play(g, ghNode(boardGithub), 0);
       if (c) void play(c, cfNode(boardCodeforces), 0);
     } else {
@@ -441,6 +442,7 @@ export function startStatus(): void {
   function refresh(force: boolean): void {
     gh = loadGithub(ghUser, force);
     cf = loadCodeforces(cfHandle, force);
+    presence = gist ? loadPresence(gist, force) : Promise.resolve(null);
     showUpdated();
     playLayout();
   }
@@ -460,6 +462,7 @@ export function startStatus(): void {
 
   gh = loadGithub(ghUser);
   cf = loadCodeforces(cfHandle);
+  presence = gist ? loadPresence(gist) : Promise.resolve(null);
   showUpdated();
   showLayout();
   setInterval(() => showUpdated(false), 30000); // keep "updated x ago" true while the page is open
