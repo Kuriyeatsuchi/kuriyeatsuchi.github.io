@@ -556,6 +556,7 @@ export const ui = {
     codeforces: 'Codeforces',
     openPrs: 'Open pull requests',
     mergedPrs: 'Merged pull requests',
+    mergedSummary: '{n} merged in {r} repos',
     mergedInto: 'Merged into',
     latestMerged: 'Latest merged',
     opened: 'opened {t}',
