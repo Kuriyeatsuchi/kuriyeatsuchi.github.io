@@ -9,15 +9,13 @@
  *   across the 0.24 to 0.49 °C per decade range in CONTENT.md, order illustrative), a globe
  *   of points, and a 20 x 20 grid of tests where 5% light up (a fair test's false alarms).
  *   Hovering its project row straightens the trend lines.
- * - The eye: an even shell of points (the white of the eye) around a hidden solid ball, so only
- *   the near side shows, never the back through the front. The shell is lit by a fixed light
- *   from the upper left: each frame, every point's brightness follows how directly it faces
- *   that light, so the eye reads as a ball and its shading shifts as it turns. A darker ring
- *   of denser points circles the iris (the limbus), and faint veins in the vessel cyan run in
- *   from the sides toward the iris, grown as short random walks that sometimes branch. The iris is made of fine radial
- *   fibres with a crisp pupil edge and a ring at its rim, recomputed from the pupil size, so
- *   the pupil can widen or narrow a little (about ±30%). A small light reflection sits on the
- *   iris. The scene sets where it looks; the eye's shape never changes.
+ * - The eye is a close-up iris made only of dots: about 200 wavy radial fibres of mixed
+ *   brightness (a few dark ones read as crypts), a crisp pupil edge, a zigzag collarette a little
+ *   way out, faint broken furrows near the rim and a dark rim with a light outer edge. A disc in
+ *   the page colour sits behind it so the background never shows through. Inner parts sit a little
+ *   forward, so the layers shift against each other as it tilts toward the cursor. The pupil can
+ *   widen or narrow (about ±30%): every dot is laid out again from the new pupil size. Two small
+ *   reflections sit on top. The scene sets where it looks; the eye's shape never changes.
  * - Beyond the Streak has three designs: two bars (users +23%, bookings +8%), a stacked
  *   column of the three plan parts ($81M, $16M, $23M), and two lines that drift apart
  *   (+23% vs +8%). Hovering its row raises the bars.
@@ -35,11 +33,7 @@
  */
 
 import {
-  CanvasTexture,
   CircleGeometry,
-  RepeatWrapping,
-  SRGBColorSpace,
-  Vector3,
   BufferAttribute,
   BufferGeometry,
   Color,
@@ -52,8 +46,6 @@ import {
   Mesh,
   MeshBasicMaterial,
   PointsMaterial,
-  Quaternion,
-  SphereGeometry,
 } from 'three';
 
 export interface SceneObject {
@@ -305,207 +297,131 @@ export function makeTrend(pointSize: number): SceneObject {
 /* Eye                                                                 */
 /* ------------------------------------------------------------------ */
 
-const IRIS = 0.42;
-const PUPIL = 0.14;
-const SCLERA = new Color('#8E8F95'); // fully lit; the light below shades it down
-const GLOW = new Color('#5CC8FF'); // the scene's vessel colour
-const LIGHT_DIR = new Vector3(-0.45, 0.55, 0.7).normalize(); // fixed, in view space
+const P_REST = 0.3; // pupil radius at rest (the iris disc has radius 1)
+const R_FIBRE = 0.9; // fibres end here; the rim runs from here to 1
 
-/**
- * Points on the white of the eye: an even Fibonacci shell open where the iris sits (+z), a
- * denser, darker ring around the iris (the limbus), and veins that start near the sides and
- * wander in toward the iris, branching now and then. Returns unit positions and base colours.
- */
-function scleraPoints(r: () => number): { positions: number[]; colors: number[] } {
-  const positions: number[] = [];
-  const colors: number[] = [];
-  const add = (x: number, y: number, z: number, c: Color): void => {
-    positions.push(x, y, z);
-    colors.push(c.r, c.g, c.b);
-  };
-  const onSphere = (theta: number, phi: number, c: Color): void =>
-    add(Math.sin(theta) * Math.cos(phi), Math.sin(theta) * Math.sin(phi), Math.cos(theta), c);
-
-  // The even shell.
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const N = 2600;
-  for (let i = 0; i < N; i++) {
-    const y = 1 - ((i + 0.5) / N) * 2;
-    const rr = Math.sqrt(1 - y * y);
-    const x = Math.cos(i * golden) * rr;
-    const z = Math.sin(i * golden) * rr;
-    if (Math.acos(z) < IRIS + 0.03) continue;
-    add(x, y, z, SCLERA);
-  }
-
-  // The limbus: a narrow, darker band just outside the iris.
-  const limbus = SCLERA.clone().multiplyScalar(0.55);
-  for (let i = 0; i < 320; i++) {
-    const t = r();
-    onSphere(IRIS + 0.025 + t * t * 0.07, r() * Math.PI * 2, limbus);
-  }
-
-  // Veins: random walks toward the iris (theta falls), drifting sideways a little.
-  const vein = (theta: number, phi: number, steps: number, depth: number): void => {
-    let drift = (r() - 0.5) * 0.02;
-    for (let s = 0; s < steps; s++) {
-      theta -= 0.02 * (0.7 + r() * 0.6);
-      drift += (r() - 0.5) * 0.008;
-      phi += drift / Math.max(0.3, Math.sin(theta));
-      if (theta < IRIS + 0.12) return;
-      const fade = Math.min(1, (theta - IRIS - 0.12) / 0.35); // fainter near the iris
-      onSphere(theta, phi, SCLERA.clone().lerp(GLOW, (0.18 + 0.22 * fade) / (1 + depth * 0.5)));
-      if (depth < 2 && r() < 0.06) vein(theta, phi, Math.floor(steps * 0.5), depth + 1);
-    }
-  };
-  // Mostly from the left and right sides, as in a real eye, and a few from above and below.
-  const starts = [0, 0.35, -0.4, Math.PI, Math.PI + 0.4, Math.PI - 0.35, Math.PI / 2 + 0.3, -Math.PI / 2 - 0.25];
-  for (const phi of starts) vein(1.25 + r() * 0.25, phi + (r() - 0.5) * 0.3, 28 + Math.floor(r() * 18), 0);
-
-  return { positions, colors };
-}
-
-/** The iris as a texture: x is the angle around the eye, y runs from the centre (top) to the rim. */
-function irisTexture(r: () => number): { texture: CanvasTexture; paint: (pupilFraction: number) => void } {
-  const W = 1024;
-  const H = 256;
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
-  const fibres = Array.from({ length: 640 }, () => ({
-    x: r() * W,
-    width: 0.8 + r() * 2.4,
-    alpha: 0.12 + r() * 0.32,
-    start: r() * 0.3,
-    end: 0.6 + r() * 0.4,
-    light: r() < 0.62,
-  }));
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  texture.wrapS = RepeatWrapping;
-  texture.anisotropy = 4;
-  const paint = (pupilFraction: number): void => {
-    const top = Math.round(pupilFraction * H);
-    const span = H - top;
-    ctx.fillStyle = '#050608';
-    ctx.fillRect(0, 0, W, H);
-    const base = ctx.createLinearGradient(0, top, 0, H);
-    base.addColorStop(0, '#B4B2AC');
-    base.addColorStop(0.65, '#86857F');
-    base.addColorStop(1, '#5E5E5B');
-    ctx.fillStyle = base;
-    ctx.fillRect(0, top, W, span);
-    ctx.lineCap = 'round';
-    for (const f of fibres) {
-      ctx.strokeStyle = f.light ? `rgba(226,224,218,${f.alpha})` : `rgba(28,29,33,${f.alpha * 0.45})`;
-      ctx.lineWidth = f.width;
-      for (const dx of [0, W, -W]) {
-        ctx.beginPath();
-        ctx.moveTo(f.x + dx, top + f.start * span);
-        ctx.lineTo(f.x + dx, top + f.end * span);
-        ctx.stroke();
-      }
-    }
-    ctx.fillStyle = '#E8E6E1'; // pupil edge
-    ctx.fillRect(0, top, W, 3);
-    ctx.fillStyle = '#3C3D42'; // darker rim
-    ctx.fillRect(0, H - 16, W, 16);
-    ctx.fillStyle = '#B5B3AD';
-    ctx.fillRect(0, H - 18, W, 2);
-    texture.needsUpdate = true;
-  };
-  return { texture, paint };
-}
+/** Kinds of dot in the iris, each laid out by its own rule in `layout`. */
+const FIBRE = 0;
+const RUFF = 1; // the crisp edge of the pupil
+const COLLARETTE = 2; // the zigzag ring a little way out from the pupil
+const FURROW = 3; // faint broken rings near the rim
+const RIM = 4; // the dark band and edge round the outside
 
 export function makeEye(pointSize: number): EyeObject {
   const r = rng(7);
   const materials: Material[] = [];
 
-  // A hidden ball in the background colour: it hides the far side of the shell.
-  const occluderMaterial = new MeshBasicMaterial({ color: DARK_BG, transparent: true });
-  materials.push(occluderMaterial);
-  onTheme((theme) => themedColor(DARK_BG, theme, occluderMaterial.color));
-  const occluder = new Mesh(new SphereGeometry(0.965, 40, 28), occluderMaterial);
-  occluder.renderOrder = -1;
+  // A disc in the page colour behind the iris, so the background never shows through the gaps.
+  const backMaterial = new MeshBasicMaterial({ color: DARK_BG, transparent: true });
+  materials.push(backMaterial);
+  onTheme((theme) => themedColor(DARK_BG, theme, backMaterial.color));
+  const back = new Mesh(new CircleGeometry(1.03, 96), backMaterial);
+  back.position.z = -0.08;
+  back.renderOrder = -1;
 
-  // White of the eye (shell, limbus and veins), shaded each frame by the fixed light.
-  const pts = scleraPoints(r);
-  const unit = new Float32Array(pts.positions);
-  const base = new Float32Array(pts.colors);
-  const scleraGeometry = new BufferGeometry();
-  scleraGeometry.setAttribute('position', new BufferAttribute(unit, 3));
-  const shadeAttr = new Float32BufferAttribute(new Float32Array(base.length), 3);
-  scleraGeometry.setAttribute('color', shadeAttr);
-  const scleraMaterial = new PointsMaterial({ size: pointSize * 0.95, sizeAttenuation: false, vertexColors: true, transparent: true });
-  materials.push(scleraMaterial);
-  const scleraGroup = new Group();
-  const scleraPointsObj = new Points(scleraGeometry, scleraMaterial);
-  scleraGroup.add(scleraPointsObj);
-  let theme: SceneTheme = sceneTheme;
-  const facing = new Quaternion();
-  const lastFacing = new Quaternion();
-  let dirty = true; // shade on the first frame and after a theme change
-  const n = new Vector3();
-  const tmp = new Color();
-  /** Brightness from the light: a dim side that never goes black, a lit side, a soft rim. */
-  const shade = (): void => {
-    for (let i = 0; i < unit.length; i += 3) {
-      n.set(unit[i] as number, unit[i + 1] as number, unit[i + 2] as number).applyQuaternion(facing);
-      const lit = Math.max(0, n.dot(LIGHT_DIR));
-      const k = 0.38 + 0.72 * lit;
-      tmp.setRGB((base[i] as number) * k, (base[i + 1] as number) * k, (base[i + 2] as number) * k);
-      themedColor(tmp, theme, tmp);
-      shadeAttr.setXYZ(i / 3, Math.min(1, tmp.r), Math.min(1, tmp.g), Math.min(1, tmp.b));
-    }
-    shadeAttr.needsUpdate = true;
+  // Every dot keeps its rule: kind, angle, place from the pupil edge (0) to the rim (1), and a wave.
+  const kind: number[] = [];
+  const angle: number[] = [];
+  const place: number[] = [];
+  const wave: number[] = []; // fibres: amplitude; others: unused
+  const freq: number[] = [];
+  const phase: number[] = [];
+  const b = new Builder();
+  const dot = (k: number, a: number, t: number, c: Color, amp = 0, f = 0, ph = 0): void => {
+    kind.push(k);
+    angle.push(a);
+    place.push(t);
+    wave.push(amp);
+    freq.push(f);
+    phase.push(ph);
+    b.point(0, 0, 0, c);
   };
-  onTheme((next) => {
-    theme = next;
-    dirty = true;
-  });
-  const sclera = { group: scleraGroup };
 
-  // Iris: a cap of the sphere (pole turned to face +z) carrying the painted texture.
-  const { texture, paint } = irisTexture(r);
-  const irisMaterial = new MeshBasicMaterial({ map: texture, transparent: true });
-  materials.push(irisMaterial);
-  const iris = new Mesh(new SphereGeometry(1.004, 128, 24, 0, Math.PI * 2, 0, IRIS), irisMaterial);
-  iris.rotation.x = Math.PI / 2;
+  // Fibres: about 200 wavy radial strands of mixed brightness; a few dark ones read as crypts.
+  const FIBRES = 200;
+  for (let i = 0; i < FIBRES; i++) {
+    const a = (i / FIBRES) * Math.PI * 2 + (r() - 0.5) * 0.02;
+    const tone = r();
+    const c = tone < 0.12 ? DIM : tone < 0.55 ? MID : tone < 0.9 ? LIGHT : TEXT;
+    const reach = 0.7 + r() * 0.3;
+    const amp = 0.02 + r() * 0.04;
+    const f = 1.5 + r() * 2.5;
+    const ph = r() * Math.PI * 2;
+    const n = 20;
+    for (let k = 0; k < n; k++) dot(FIBRE, a, (k / (n - 1)) * reach, c, amp, f, ph);
+  }
+  for (let i = 0; i < 150; i++) dot(RUFF, (i / 150) * Math.PI * 2, 0, TEXT);
+  for (let i = 0; i < 170; i++) dot(COLLARETTE, (i / 170) * Math.PI * 2, 0.27, TEXT);
+  for (const t of [0.72, 0.82, 0.92]) {
+    for (let i = 0; i < 130; i++) if (r() > 0.35) dot(FURROW, (i / 130) * Math.PI * 2, t, r() < 0.5 ? DIM : MID);
+  }
+  for (let i = 0; i < 620; i++) {
+    const u = r();
+    dot(RIM, r() * Math.PI * 2, Math.sqrt(u), u > 0.8 ? MID : DIM); // denser toward the outer edge
+  }
+  for (let i = 0; i < 240; i++) dot(RIM, (i / 240) * Math.PI * 2, 1, LIGHT); // the crisp outer edge
+  const built = b.build(pointSize * 0.9, materials);
 
-  // A small light reflection on the upper-left of the iris.
+  /** Put every dot in place for a pupil of radius `rp`. Inner parts sit a little forward. */
+  const layout = (rp: number): void => {
+    const pos = built.positions;
+    for (let i = 0; i < kind.length; i++) {
+      const k = kind[i] as number;
+      const t = place[i] as number;
+      let a = angle[i] as number;
+      let rad: number;
+      let z: number;
+      if (k === FIBRE) {
+        rad = rp + 0.025 + t * (R_FIBRE - rp - 0.025);
+        a += ((wave[i] as number) * Math.sin((freq[i] as number) * t * Math.PI + (phase[i] as number))) / Math.max(rad, 0.25);
+        z = 0.06 * (1 - t);
+      } else if (k === RUFF) {
+        rad = rp + 0.01;
+        z = 0.065;
+      } else if (k === COLLARETTE) {
+        rad = rp + (0.24 + 0.035 * Math.sin(a * 16)) * (R_FIBRE - rp);
+        z = 0.05;
+      } else if (k === FURROW) {
+        rad = rp + t * (R_FIBRE - rp);
+        z = 0.01;
+      } else {
+        rad = R_FIBRE + t * (1 - R_FIBRE);
+        z = 0;
+      }
+      pos[i * 3] = Math.cos(a) * rad;
+      pos[i * 3 + 1] = Math.sin(a) * rad;
+      pos[i * 3 + 2] = z;
+    }
+    built.attr.needsUpdate = true;
+  };
+
+  // Light reflections on the cornea: a bright one upper left, a faint one lower right.
   const glintMaterial = new MeshBasicMaterial({ color: '#FFFFFF', transparent: true });
   materials.push(glintMaterial);
-  const glint = new Mesh(new CircleGeometry(0.045, 24), glintMaterial);
-  const at = new Vector3(-0.16, 0.18, 0.97).normalize().multiplyScalar(1.012);
-  glint.position.copy(at);
-  glint.lookAt(at.clone().multiplyScalar(2));
-
-  // A second, fainter reflection low on the right: the fill light.
+  const glint = new Mesh(new CircleGeometry(0.075, 28), glintMaterial);
+  glint.position.set(-0.34, 0.36, 0.14);
   const fillMaterial = new MeshBasicMaterial({ color: '#7C7E85', transparent: true });
   materials.push(fillMaterial);
   onTheme((theme) => themedColor(new Color('#7C7E85'), theme, fillMaterial.color));
-  const fill = new Mesh(new CircleGeometry(0.022, 16), fillMaterial);
-  const fillAt = new Vector3(0.2, -0.17, 0.965).normalize().multiplyScalar(1.012);
-  fill.position.copy(fillAt);
-  fill.lookAt(fillAt.clone().multiplyScalar(2));
+  const fill = new Mesh(new CircleGeometry(0.03, 16), fillMaterial);
+  fill.position.set(0.38, -0.32, 0.14);
 
-  const s = shell([sclera.group], materials);
-  s.inner.add(occluder, iris, glint, fill);
+  const s = shell([built.group], materials);
+  s.inner.add(back, glint, fill);
 
   let pupil = 1;
-  let painted = -1;
+  let laid = -1;
   let yaw = 0;
   let pitch = 0;
   let yawTarget = 0;
   let pitchTarget = 0;
   let holdSize = 1;
   let holdFor = 0;
-  const repaint = (): void => {
-    paint((PUPIL * pupil) / IRIS);
-    painted = pupil;
+  const relayout = (): void => {
+    layout(P_REST * pupil);
+    laid = pupil;
   };
-  repaint();
+  relayout();
 
   return {
     ...s,
@@ -520,18 +436,11 @@ export function makeEye(pointSize: number): EyeObject {
     update(dt, _time, hovered) {
       holdFor -= dt;
       pupil = approach(pupil, holdFor > 0 ? holdSize : hovered ? 1.2 : 1, dt, 4);
-      if (Math.abs(pupil - painted) > 0.004) repaint();
+      if (Math.abs(pupil - laid) > 0.004) relayout();
       yaw = approach(yaw, yawTarget, dt, 6);
       pitch = approach(pitch, pitchTarget, dt, 6);
-      s.inner.rotation.set(pitch, yaw, 0);
-      // Re-shade only when the eye has turned (gaze, or a spin in focus mode).
-      s.group.updateMatrixWorld();
-      scleraPointsObj.getWorldQuaternion(facing);
-      if (dirty || Math.abs(facing.dot(lastFacing)) < 0.999999) {
-        shade();
-        lastFacing.copy(facing);
-        dirty = false;
-      }
+      // A flat iris turned as far as the eyeball would look thin, so it tilts a little less.
+      s.inner.rotation.set(pitch * 0.7, yaw * 0.7, 0);
     },
   };
 }
