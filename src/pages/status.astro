@@ -275,6 +275,22 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     font-size: var(--step-1);
   }
 
+  .st-lasts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
+    margin-top: var(--space-2);
+    padding-inline-start: calc(10px + var(--space-3)); /* lines up under the status word */
+  }
+
+  .st-lasts span {
+    display: inline-block;
+  }
+
+  .st-lasts span::first-letter {
+    text-transform: uppercase;
+  }
+
   .st-dot {
     width: 10px;
     height: 10px;
