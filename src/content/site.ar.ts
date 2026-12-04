@@ -178,12 +178,12 @@ export const ui: Ui = {
     heading: 'المشاريع',
   },
   mizan: {
-    meta: 'مشروع فريق في NASA Space Apps ‏2026 · نوفمبر 2026',
+    meta: 'مشروع فريق في NASA Space Apps ‏2026',
     code: 'الكود على GitHub',
     liveApp: 'التطبيق المباشر',
   },
   verisight: {
-    meta: 'مشروع فريق في WAICY ‏2026 · نوفمبر 2026',
+    meta: 'مشروع فريق في WAICY ‏2026',
     code: 'الكود على GitHub',
     liveApp: 'التطبيق المباشر',
     stack: 'الأدوات',
