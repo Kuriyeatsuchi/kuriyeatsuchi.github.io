@@ -1,4 +1,4 @@
-/** VeriSight AI's shape, computers only (see ../objects.ts). */
+/** VeriSight AI's shape (see ../objects.ts). */
 
 import {
   Color,
