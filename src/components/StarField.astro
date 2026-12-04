@@ -1,5 +1,5 @@
 ---
-// A faint starfield behind every page. Plain 2D canvas, no libraries.
+// A faint starfield: the fallback background when the ASCII art can't play. Plain 2D canvas, no libraries.
 ---
 <canvas class="starfield" data-starfield aria-hidden="true"></canvas>
 
@@ -10,8 +10,9 @@
    *   dim dots, about one in eight a soft blue, and a handful of small four-point sparkles.
    * - Each star has its own speed and starting point, so it slowly brightens and dims on its
    *   own rhythm. Everything stays dim so text and the 3D objects stay the focus.
-   * - On the light page the same stars are drawn as faint dark specks and deep blue; in the
-   *   Frost theme they turn cool white and ice blue, with a few more of them blue.
+   * - In the Frost theme they turn cool white and ice blue.
+   * - While the ASCII art background is on the page the starfield is hidden and doesn't run at
+   *   all; it starts if the art is removed ("backdropgone").
    * - The canvas redraws about 20 times a second (twinkling is slow), stops while the tab is
    *   hidden, and with reduced motion it is drawn once and stays still.
    */
@@ -78,7 +79,9 @@
       last = now;
       draw(now / 1000);
     };
+    const art = (): boolean => document.querySelector('[data-ascii-backdrop]') !== null;
     const start = (): void => {
+      if (art()) return; // hidden behind the art: don't spend battery on it
       if (reduced) {
         draw(0);
         return;
@@ -95,11 +98,17 @@
       clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         build();
-        draw(performance.now() / 1000);
+        if (!art()) draw(performance.now() / 1000);
       }, 150);
     });
-    document.addEventListener('themechange', () => draw(performance.now() / 1000));
-    draw(0);
+    document.addEventListener('themechange', () => {
+      if (!art()) draw(performance.now() / 1000);
+    });
+    document.addEventListener('backdropgone', () => {
+      draw(performance.now() / 1000);
+      start();
+    });
+    if (!art()) draw(0);
     start();
   }
 </script>
