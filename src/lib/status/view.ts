@@ -2,7 +2,7 @@
  * /status in the browser: loads the live data (data.ts) and draws it in one of two layouts.
  *
  * - Board (Claude's idea): a status-page summary ("Active · last GitHub activity 2h ago"), a
- *   60-day activity strip per site, then a GitHub section and a Codeforces section, split by
+ *   30-day activity strip per site, then a GitHub section and a Codeforces section, split by
  *   hairlines.
  * - Cards (Yousef's idea): two rectangular cards side by side. They sit as a dot skeleton for
  *   3 seconds, then the dots dissolve and the numbers flicker into place.
@@ -19,7 +19,7 @@ import { DotSkeleton, scramble } from './reveal';
 type Labels = Ui['status'];
 type Kid = Node | string | null | false | undefined;
 
-const DAYS = 60;
+const DAYS = 30; // was 60; the first 30 were empty (Yousef, 2026-12-04)
 const CARDS_DELAY = 3000; // Yousef: 3 seconds (was 5)
 const ACTIVE_WITHIN = 7 * 86400e3;
 const DAY = 86400e3;
@@ -104,6 +104,7 @@ export function startStatus(): void {
     }
     const active = counts.filter((c) => c > 0).length;
     const row = h('div', { class: 'st-strip', role: 'img', 'aria-label': `${label}: ${active}/${DAYS}` });
+    row.style.gridTemplateColumns = `repeat(${DAYS}, 1fr)`;
     counts.forEach((c, i) => {
       const dayEnd = end - (DAYS - 1 - i) * DAY;
       const unknown = c === 0 && coveredFrom !== null && dayEnd < coveredFrom;

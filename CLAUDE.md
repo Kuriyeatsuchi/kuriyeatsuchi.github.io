@@ -139,7 +139,7 @@ Demos run only when the visitor acts (press, drag, toggle); nothing on them anim
   GitHub: open PRs, merged PRs and the repos they went into (his own repos left out). Codeforces:
   rating, max, contests, rating sparkline, last contest (place, change, problems solved, linking to
   the submissions, i.e. the code), latest 5 submissions. Two layouts to compare (Board / Cards
-  buttons, ?layout=cards): Board = status summary + 60-day activity strips + sections split by
+  buttons, ?layout=cards): Board = status summary + 30-day activity strips + sections split by
   hairlines; Cards = Yousef's two rectangular cards, a dot skeleton for 3 s, then the dots dissolve
   and numbers flicker into place. **Cards and the 3 s skeleton break the Banned list (cards,
   preloaders over 1s); Yousef asked for them to compare.** Once he picks, delete the other layout.
