@@ -140,8 +140,8 @@ Demos run only when the visitor acts (press, drag, toggle); nothing on them anim
   rating, max, contests, rating sparkline, last contest (place, change, problems solved, linking to
   the submissions, i.e. the code), latest 5 submissions. Two layouts to compare (Board / Cards
   buttons, ?layout=cards): Board = status summary + 30-day activity strips + sections split by
-  hairlines; Cards = Yousef's two rectangular cards, a dot skeleton for 3 s, then the dots dissolve
-  and numbers flicker into place. **Cards and the 3 s skeleton break the Banned list (cards,
+  hairlines; Cards = Yousef's two rectangular cards, a dot skeleton for 2 s, then the dots dissolve
+  and numbers flicker into place. **Cards and the 2 s skeleton break the Banned list (cards,
   preloaders over 1s); Yousef asked for them to compare.** Once he picks, delete the other layout.
   Labels PROPOSED. "Next repos I'm aiming for": not added (needs Yousef's list).
 - `/verisight` (added 2026-12-04, WAICY 2026, team: Hassan Sultan and Yousef): one line, the

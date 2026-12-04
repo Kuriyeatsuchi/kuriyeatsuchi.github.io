@@ -5,7 +5,7 @@
  *   30-day activity strip per site, then a GitHub section and a Codeforces section, split by
  *   hairlines.
  * - Cards (Yousef's idea): two rectangular cards side by side. They sit as a dot skeleton for
- *   3 seconds, then the dots dissolve and the numbers flicker into place.
+ *   2 seconds, then the dots dissolve and the numbers flicker into place.
  *
  * The layout is picked with the Board / Cards buttons (kept in ?layout=). Each region starts as
  * dots in the shape of its content (the <template data-skel> in the page) and dissolves into the
@@ -20,7 +20,7 @@ type Labels = Ui['status'];
 type Kid = Node | string | null | false | undefined;
 
 const DAYS = 30; // was 60; the first 30 were empty (Yousef, 2026-12-04)
-const CARDS_DELAY = 3000; // Yousef: 3 seconds (was 5)
+const CARDS_DELAY = 2000; // Yousef: 2 seconds (was 5, then 3)
 const ACTIVE_WITHIN = 7 * 86400e3;
 const DAY = 86400e3;
 
