@@ -21,8 +21,8 @@
  * - The eye always follows the cursor (hovering its project row widens the pupil). Its shape
  *   never changes; it reacts with its pupil.
  * - Focus mode on computers: click an object (without dragging it) and it grows a little
- *   while the rest of the page fades back. Dragging it then spins it (the eye too, while it
- *   keeps watching the cursor), and clicking it again changes its form: Mizan and Beyond the
+ *   while the rest of the page fades back. Dragging it then spins it (not the eye: it keeps
+ *   facing the visitor and watching the cursor), and clicking it again changes its form: Mizan and Beyond the
  *   Streak glitch into their next design, and the eye, which never changes shape, widens its
  *   pupil. Clicking anywhere else, scrolling or pressing Esc leaves focus mode, and the
  *   object turns back to face the visitor.
@@ -266,8 +266,9 @@ export function mount(canvas: HTMLCanvasElement): void {
     if (target instanceof Element && target.closest(INTERACTIVE)) return false;
     const h1 = hit(x, y);
     if (!h1) return false;
-    // Computers in focus mode: only the object in focus can be grabbed (a click elsewhere leaves).
-    if (focus && !isNarrow() && h1.body.key !== focusKey) return false;
+    // Computers in focus mode: only the object in focus can be grabbed (a click elsewhere leaves),
+    // and never the eye: it stays facing the visitor so its back never shows.
+    if (focus && !isNarrow() && (h1.body.key !== focusKey || h1.body.key === 'retina')) return false;
     // The eye can be moved but never spun; other objects spin when grabbed near the edge.
     const spin = focus || (h1.body.key !== 'retina' && h1.d >= h1.body.radius * 0.6);
     drag = { body: h1.body, mode: spin ? 'rotate' : 'move', x, y, id };
@@ -472,7 +473,9 @@ export function mount(canvas: HTMLCanvasElement): void {
         const h1 = over ? null : hit(e.clientX, e.clientY);
         document.documentElement.style.cursor = focus
           ? h1 && h1.body.key === focusKey
-            ? 'grab'
+            ? h1.body.key === 'retina'
+              ? 'pointer'
+              : 'grab'
             : ''
           : h1
             ? h1.body.key === 'retina' || h1.d < h1.body.radius * 0.6
