@@ -71,24 +71,50 @@ export function startStatus(): void {
   const num = (n: number | string, cls = 'mono'): HTMLElement =>
     h('span', { class: cls, 'data-scramble': '' }, typeof n === 'number' ? nf.format(n) : n);
 
-  const handleLink = (href: string, text: string): HTMLElement => h('a', { class: 'st-handle mono', href }, text);
+  const handleLink = (href: string, text: string): HTMLElement => h('a', { class: 'st-handle st-quiet-link mono', href }, text);
+
+  /** A repo's short name: "three.js" for mrdoob/three.js, but the full name when the short one says little (miniflux/v2). */
+  const shortRepo = (repo: string): string => {
+    const name = repo.split('/')[1] ?? repo;
+    return name.length <= 2 ? repo : name;
+  };
+
+  /** One line per item: a short id on the left, the title (cut off with … if long), the time on the right. */
+  const row = (href: string | null, id: string, title: string, side: Kid, full: string): HTMLElement => {
+    const inner: Kid[] = [
+      h('span', { class: 'st-row-id mono' }, id),
+      h('span', { class: 'st-row-title', dir: 'auto' }, title),
+      h('span', { class: 'st-row-side small' }, side),
+    ];
+    return h('li', {}, href ? h('a', { class: 'st-row', href, title: full }, ...inner) : h('span', { class: 'st-row', title: full }, ...inner));
+  };
 
   const prItem = (p: Pr): HTMLElement =>
-    h(
-      'li',
-      {},
-      h('a', { href: p.url, class: 'st-pr-link' }, h('span', { class: 'mono' }, p.repo), ' ', h('span', { class: 'mono st-dimlink' }, `#${p.number}`)),
-      h('span', { class: 'st-title', dir: 'auto' }, p.title),
-      h(
-        'span',
-        { class: 'small dim' },
-        p.merged !== null ? fill(S.merged, { t: ago(p.merged) }) : fill(S.opened, { t: ago(p.created) }),
-        p.draft ? ` · ${S.draft}` : '',
-      ),
+    row(
+      p.url,
+      `${shortRepo(p.repo)} #${p.number}`,
+      p.title,
+      `${p.draft ? `${S.draft} · ` : ''}${ago(p.merged ?? p.created)}`,
+      `${p.repo} #${p.number}: ${p.title} (${p.merged !== null ? fill(S.merged, { t: ago(p.merged) }) : fill(S.opened, { t: ago(p.created) })})`,
     );
 
   const prList = (prs: Pr[]): HTMLElement =>
     prs.length ? h('ul', { class: 'st-list' }, ...prs.map(prItem)) : h('p', { class: 'dim small' }, S.none);
+
+  /** "three.js 2 · miniflux/v2 4 · …": every repo with merged work, newest first. */
+  const repoLine = (g: GithubData): HTMLElement =>
+    g.repos.length
+      ? h(
+          'p',
+          { class: 'st-repo-line' },
+          ...g.repos.flatMap((r, i) => [
+            i ? h('span', { class: 'dim', 'aria-hidden': 'true' }, ' · ') : '',
+            h('a', { href: r.url, class: 'st-quiet-link mono', title: r.repo }, shortRepo(r.repo)),
+            ' ',
+            num(r.merged, 'mono dim'),
+          ]),
+        )
+      : h('p', { class: 'dim small' }, S.none);
 
   const h3 = (text: string, count?: number): HTMLElement =>
     h('h3', { class: 'st-h3' }, text, count !== undefined ? ' ' : '', count !== undefined ? num(count, 'mono dim') : null);
@@ -177,20 +203,14 @@ export function startStatus(): void {
     c.recent.length
       ? h(
           'ul',
-          { class: 'st-list' },
+          { class: 'st-list st-list--short' },
           ...c.recent.map((s) =>
-            h(
-              'li',
-              {},
-              s.url
-                ? h('a', { href: s.url, class: 'st-pr-link' }, h('span', { class: 'mono' }, s.problem), ' ', h('span', { dir: 'auto' }, s.name))
-                : h('span', {}, h('span', { class: 'mono' }, s.problem), ' ', s.name),
-              h(
-                'span',
-                { class: 'small dim' },
-                h('span', { class: s.verdict === 'OK' ? 'st-ok' : '' }, verdictName(s.verdict)),
-                ` · ${s.language} · ${ago(s.time)}`,
-              ),
+            row(
+              s.url,
+              s.problem,
+              s.name,
+              h('span', {}, h('span', { class: s.verdict === 'OK' ? 'st-ok' : '' }, verdictName(s.verdict)), ` · ${ago(s.time)}`),
+              `${s.problem} ${s.name}: ${verdictName(s.verdict)}, ${s.language}, ${ago(s.time)}`,
             ),
           ),
         )
@@ -249,20 +269,8 @@ export function startStatus(): void {
       h(
         'div',
         { class: 'st-cols' },
-        h('div', {}, h3(S.openPrs, g.open.length), prList(g.open)),
-        h(
-          'div',
-          {},
-          h3(S.mergedPrs, g.merged.length),
-          h('p', { class: 'small dim' }, fill(S.mergedSummary, { n: nf.format(g.merged.length), r: nf.format(g.repos.length) })),
-          h(
-            'ul',
-            { class: 'st-repos' },
-            ...g.repos.map((r) => h('li', {}, h('a', { href: r.url, class: 'mono' }, r.repo), ' ', num(r.merged, 'mono dim'))),
-          ),
-          h3(S.latestMerged),
-          prList(g.merged.slice(0, 5)),
-        ),
+        h('div', {}, h3(S.openPrs, g.open.length), prList(g.open), h3(S.mergedInto, g.repos.length), repoLine(g)),
+        h('div', {}, h3(S.latestMerged, g.merged.length), prList(g.merged.slice(0, 5))),
       ),
     );
     return frag;
@@ -319,7 +327,7 @@ export function startStatus(): void {
       h3(S.latestMerged),
       prList(g.merged.slice(0, 5)),
       h3(S.mergedInto),
-      h('p', { class: 'st-repo-line' }, ...g.repos.flatMap((r, i) => [i ? ' · ' : '', h('a', { href: r.url, class: 'mono', 'data-scramble': '' }, r.repo)])),
+      repoLine(g),
       h3(S.openPrs),
       prList(g.open),
     );
