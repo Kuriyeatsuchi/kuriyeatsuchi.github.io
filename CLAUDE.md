@@ -133,6 +133,10 @@ Demos run only when the visitor acts (press, drag, toggle); nothing on them anim
   autocorrelation-corrected Mann-Kendall, simulated in the browser (`src/lib/mizan/`).
 - `/hcgcc`: the case, the plan, the 3 headline numbers, team credit, deck + a plan builder
   (switch the three parts on to build the modeled FY2029 revenue).
+- `/verisight` (added 2026-12-04, WAICY 2026, team: Hassan Sultan and Yousef): one line, the
+  Predict / Challenge / Correct bullets, stack, the note that the live workstation runs untrained
+  weights, links. **No performance numbers** until Yousef confirms them: the repo marks the report's
+  benchmark values "team-reported, unverified". No demo yet. Copy is PROPOSED (CONTENT.md "Project 4").
 
 Charts are SVG or canvas built from numbers in CONTENT.md only.
 
@@ -145,8 +149,10 @@ Charts are SVG or canvas built from numbers in CONTENT.md only.
 One WebGL canvas fixed behind the home page. **All text stays real HTML; never render text
 inside the canvas.** Objects are points and lines built in code (no models).
 
-1. **Hero:** the three project objects sit in empty slots beside the name and turn slowly:
-   Mizan's rising trend lines, the eye, and the Beyond the Streak bars (+23% vs +8%).
+1. **Hero:** the project objects sit in empty slots beside the name and turn slowly:
+   Mizan's rising trend lines, the eye, the Beyond the Streak bars (+23% vs +8%) and, on computers
+   only, VeriSight's dotted ribcage (designs: ribcage / 32x32 evidence map / 520-64-32-10 network).
+   Phones keep exactly three shapes.
    The eye turns toward the cursor.
 2. **Scroll:** each project row has an empty slot. As a row comes up the window, its object
    slides from the hero into that slot. Native scroll only; the page is never moved by script.

@@ -1,0 +1,66 @@
+---
+// VeriSight AI (WAICY 2026). All text comes from content(lang): CONTENT.md "Project 4" (PROPOSED).
+// No performance numbers yet: the report's benchmark values are unconfirmed (see CONTENT.md).
+import Base from '../layouts/Base.astro';
+import ProjectNav from '../components/ProjectNav.astro';
+import { content, langOf, localize } from '../content/i18n';
+
+const lang = langOf(Astro.url);
+const L = (path: string): string => localize(path, lang);
+const { verisight, ui } = content(lang);
+---
+<Base title={`${verisight.title} · ${ui.meta.title}`} description={verisight.oneLine} canonicalPath="/verisight">
+  <article>
+    <header class="page-head">
+      <div class="container">
+        <a class="back" href={L('/#projects')}>{ui.pages.allProjects}</a>
+        <h1 class="page-title">{verisight.title}</h1>
+        <p class="meta">{ui.verisight.meta}</p>
+        <p class="team dim">{verisight.teamCredit}</p>
+        <p class="lede">{verisight.oneLine}</p>
+        <ul class="bullets page-bullets">
+          {verisight.bullets.map((b) => <li>{b}</li>)}
+        </ul>
+        {verisight.myRole && <p class="block">{verisight.myRole}</p>}
+        {
+          verisight.stack.length > 0 && (
+            <div class="block">
+              <h2 class="subhead">{ui.verisight.stack}</h2>
+              <ul class="stack-list">
+                {verisight.stack.map((tool) => <li>{tool}</li>)}
+              </ul>
+            </div>
+          )
+        }
+        <p class="block dim">{verisight.workstationNote} {verisight.disclaimer}</p>
+        {
+          (verisight.liveAppUrl || verisight.codeUrl) && (
+            <ul class="links">
+              {verisight.liveAppUrl && <li><a href={verisight.liveAppUrl}>{ui.verisight.liveApp}</a></li>}
+              {verisight.codeUrl && <li><a href={verisight.codeUrl}>{ui.verisight.code}</a></li>}
+            </ul>
+          )
+        }
+      </div>
+    </header>
+
+    <ProjectNav current="verisight" />
+  </article>
+</Base>
+
+<style>
+  .team {
+    margin-top: var(--space-2);
+  }
+
+  .block {
+    margin-top: var(--space-6);
+  }
+
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+  }
+</style>
