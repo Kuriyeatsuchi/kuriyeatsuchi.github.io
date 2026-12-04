@@ -10,13 +10,12 @@
  *   step-vs-trend check (one illustrative record with a straight line in front and two levels
  *   jumping at 2001 behind), and a 20 x 20 grid of tests where 5% light up (a fair test's false alarms).
  *   Hovering its project row straightens the trend lines.
- * - The eye is a close-up iris made only of dots: about 200 wavy radial fibres of mixed
- *   brightness (a few dark ones read as crypts), a crisp pupil edge, a zigzag collarette a little
- *   way out, faint broken furrows near the rim and a dark rim with a light outer edge. A disc in
- *   the page colour sits behind it so the background never shows through. Inner parts sit a little
- *   forward, so the layers shift against each other as it tilts toward the cursor. The pupil can
- *   widen or narrow (about ±30%): every dot is laid out again from the new pupil size. Two small
- *   reflections sit on top. The scene sets where it looks; the eye's shape never changes.
+ * - The eye is a ball of points lit from the upper left (a fixed light, so the shading moves as
+ *   it turns), with a darker ring round the iris, faint veins coming in from the sides and a
+ *   hidden ball in the page colour behind the shell. The iris on its front is made of dots too:
+ *   wavy radial fibres, a crisp pupil edge, a zigzag collarette, faint furrows and a dark rim,
+ *   laid out again whenever the pupil widens or narrows (about ±30%). Two small reflections sit
+ *   on top. The scene sets where it looks; the eye's shape never changes.
  * - Beyond the Streak has three designs: two bars (users +23%, bookings +8%), a stacked
  *   column of the three plan parts ($81M, $16M, $23M), and two lines that drift apart
  *   (+23% vs +8%). Hovering its row raises the bars.
@@ -35,6 +34,9 @@
 
 import {
   CircleGeometry,
+  Quaternion,
+  SphereGeometry,
+  Vector3,
   BufferAttribute,
   BufferGeometry,
   Color,
@@ -325,7 +327,66 @@ export function makeTrend(pointSize: number): SceneObject {
 /* Eye                                                                 */
 /* ------------------------------------------------------------------ */
 
-const P_REST = 0.3; // pupil radius at rest (the iris disc has radius 1)
+const IRIS = 0.42;
+const PUPIL = 0.14;
+const SCLERA = new Color('#8E8F95'); // fully lit; the light below shades it down
+const GLOW = new Color('#5CC8FF'); // the scene's vessel colour
+const LIGHT_DIR = new Vector3(-0.45, 0.55, 0.7).normalize(); // fixed, in view space
+
+/**
+ * Points on the white of the eye: an even Fibonacci shell open where the iris sits (+z), a
+ * denser, darker ring around the iris (the limbus), and veins that start near the sides and
+ * wander in toward the iris, branching now and then. Returns unit positions and base colours.
+ */
+function scleraPoints(r: () => number): { positions: number[]; colors: number[] } {
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const add = (x: number, y: number, z: number, c: Color): void => {
+    positions.push(x, y, z);
+    colors.push(c.r, c.g, c.b);
+  };
+  const onSphere = (theta: number, phi: number, c: Color): void =>
+    add(Math.sin(theta) * Math.cos(phi), Math.sin(theta) * Math.sin(phi), Math.cos(theta), c);
+
+  // The even shell.
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  const N = 2600;
+  for (let i = 0; i < N; i++) {
+    const y = 1 - ((i + 0.5) / N) * 2;
+    const rr = Math.sqrt(1 - y * y);
+    const x = Math.cos(i * golden) * rr;
+    const z = Math.sin(i * golden) * rr;
+    if (Math.acos(z) < IRIS + 0.03) continue;
+    add(x, y, z, SCLERA);
+  }
+
+  // The limbus: a narrow, darker band just outside the iris.
+  const limbus = SCLERA.clone().multiplyScalar(0.55);
+  for (let i = 0; i < 320; i++) {
+    const t = r();
+    onSphere(IRIS + 0.025 + t * t * 0.07, r() * Math.PI * 2, limbus);
+  }
+
+  // Veins: random walks toward the iris (theta falls), drifting sideways a little.
+  const vein = (theta: number, phi: number, steps: number, depth: number): void => {
+    let drift = (r() - 0.5) * 0.02;
+    for (let s = 0; s < steps; s++) {
+      theta -= 0.02 * (0.7 + r() * 0.6);
+      drift += (r() - 0.5) * 0.008;
+      phi += drift / Math.max(0.3, Math.sin(theta));
+      if (theta < IRIS + 0.12) return;
+      const fade = Math.min(1, (theta - IRIS - 0.12) / 0.35); // fainter near the iris
+      onSphere(theta, phi, SCLERA.clone().lerp(GLOW, (0.18 + 0.22 * fade) / (1 + depth * 0.5)));
+      if (depth < 2 && r() < 0.06) vein(theta, phi, Math.floor(steps * 0.5), depth + 1);
+    }
+  };
+  // Mostly from the left and right sides, as in a real eye, and a few from above and below.
+  const starts = [0, 0.35, -0.4, Math.PI, Math.PI + 0.4, Math.PI - 0.35, Math.PI / 2 + 0.3, -Math.PI / 2 - 0.25];
+  for (const phi of starts) vein(1.25 + r() * 0.25, phi + (r() - 0.5) * 0.3, 28 + Math.floor(r() * 18), 0);
+
+  return { positions, colors };
+}
+
 const R_FIBRE = 0.9; // fibres end here; the rim runs from here to 1
 
 /** Kinds of dot in the iris, each laid out by its own rule in `layout`. */
@@ -339,22 +400,60 @@ export function makeEye(pointSize: number): EyeObject {
   const r = rng(7);
   const materials: Material[] = [];
 
-  // A disc in the page colour behind the iris, so the background never shows through the gaps.
-  const backMaterial = new MeshBasicMaterial({ color: DARK_BG, transparent: true });
-  materials.push(backMaterial);
-  onTheme((theme) => themedColor(DARK_BG, theme, backMaterial.color));
-  const back = new Mesh(new CircleGeometry(1.03, 96), backMaterial);
-  back.position.z = -0.08;
-  back.renderOrder = -1;
+  // A hidden ball in the background colour: it hides the far side of the shell.
+  const occluderMaterial = new MeshBasicMaterial({ color: DARK_BG, transparent: true });
+  materials.push(occluderMaterial);
+  onTheme((theme) => themedColor(DARK_BG, theme, occluderMaterial.color));
+  const occluder = new Mesh(new SphereGeometry(0.965, 40, 28), occluderMaterial);
+  occluder.renderOrder = -1;
 
-  // Every dot keeps its rule: kind, angle, place from the pupil edge (0) to the rim (1), and a wave.
+  // White of the eye (shell, limbus and veins), shaded each frame by the fixed light.
+  const pts = scleraPoints(r);
+  const unit = new Float32Array(pts.positions);
+  const base = new Float32Array(pts.colors);
+  const scleraGeometry = new BufferGeometry();
+  scleraGeometry.setAttribute('position', new BufferAttribute(unit, 3));
+  const shadeAttr = new Float32BufferAttribute(new Float32Array(base.length), 3);
+  scleraGeometry.setAttribute('color', shadeAttr);
+  const scleraMaterial = new PointsMaterial({ size: pointSize * 0.95, sizeAttenuation: false, vertexColors: true, transparent: true });
+  materials.push(scleraMaterial);
+  const scleraGroup = new Group();
+  const scleraPointsObj = new Points(scleraGeometry, scleraMaterial);
+  scleraGroup.add(scleraPointsObj);
+  let theme: SceneTheme = sceneTheme;
+  const facing = new Quaternion();
+  const lastFacing = new Quaternion();
+  let dirty = true; // shade on the first frame and after a theme change
+  const n = new Vector3();
+  const tmp = new Color();
+  /** Brightness from the light: a dim side that never goes black, a lit side, a soft rim. */
+  const shade = (): void => {
+    for (let i = 0; i < unit.length; i += 3) {
+      n.set(unit[i] as number, unit[i + 1] as number, unit[i + 2] as number).applyQuaternion(facing);
+      const lit = Math.max(0, n.dot(LIGHT_DIR));
+      const k = 0.38 + 0.72 * lit;
+      tmp.setRGB((base[i] as number) * k, (base[i + 1] as number) * k, (base[i + 2] as number) * k);
+      themedColor(tmp, theme, tmp);
+      shadeAttr.setXYZ(i / 3, Math.min(1, tmp.r), Math.min(1, tmp.g), Math.min(1, tmp.b));
+    }
+    shadeAttr.needsUpdate = true;
+  };
+  onTheme((next) => {
+    theme = next;
+    dirty = true;
+  });
+  const sclera = { group: scleraGroup };
+
+  // Iris: dots laid on the front cap of the ball, in the same design as the flat close-up was.
+  // Every dot keeps its rule (kind, angle, place from the pupil edge to the rim, a wave) and is
+  // laid out again whenever the pupil changes size.
   const kind: number[] = [];
   const angle: number[] = [];
   const place: number[] = [];
-  const wave: number[] = []; // fibres: amplitude; others: unused
+  const wave: number[] = [];
   const freq: number[] = [];
   const phase: number[] = [];
-  const b = new Builder();
+  const ib = new Builder();
   const dot = (k: number, a: number, t: number, c: Color, amp = 0, f = 0, ph = 0): void => {
     kind.push(k);
     angle.push(a);
@@ -362,11 +461,9 @@ export function makeEye(pointSize: number): EyeObject {
     wave.push(amp);
     freq.push(f);
     phase.push(ph);
-    b.point(0, 0, 0, c);
+    ib.point(0, 0, 0, c);
   };
-
-  // Fibres: about 200 wavy radial strands of mixed brightness; a few dark ones read as crypts.
-  const FIBRES = 200;
+  const FIBRES = 150;
   for (let i = 0; i < FIBRES; i++) {
     const a = (i / FIBRES) * Math.PI * 2 + (r() - 0.5) * 0.02;
     const tone = r();
@@ -375,67 +472,72 @@ export function makeEye(pointSize: number): EyeObject {
     const amp = 0.02 + r() * 0.04;
     const f = 1.5 + r() * 2.5;
     const ph = r() * Math.PI * 2;
-    const n = 20;
-    for (let k = 0; k < n; k++) dot(FIBRE, a, (k / (n - 1)) * reach, c, amp, f, ph);
+    for (let k = 0; k < 14; k++) dot(FIBRE, a, (k / 13) * reach, c, amp, f, ph);
   }
-  for (let i = 0; i < 150; i++) dot(RUFF, (i / 150) * Math.PI * 2, 0, TEXT);
-  for (let i = 0; i < 170; i++) dot(COLLARETTE, (i / 170) * Math.PI * 2, 0.27, TEXT);
-  for (const t of [0.72, 0.82, 0.92]) {
-    for (let i = 0; i < 130; i++) if (r() > 0.35) dot(FURROW, (i / 130) * Math.PI * 2, t, r() < 0.5 ? DIM : MID);
+  for (let i = 0; i < 110; i++) dot(RUFF, (i / 110) * Math.PI * 2, 0, TEXT);
+  for (let i = 0; i < 130; i++) dot(COLLARETTE, (i / 130) * Math.PI * 2, 0.27, TEXT);
+  for (const t of [0.75, 0.88]) {
+    for (let i = 0; i < 100; i++) if (r() > 0.35) dot(FURROW, (i / 100) * Math.PI * 2, t, r() < 0.5 ? DIM : MID);
   }
-  for (let i = 0; i < 620; i++) {
+  for (let i = 0; i < 300; i++) {
     const u = r();
-    dot(RIM, r() * Math.PI * 2, Math.sqrt(u), u > 0.8 ? MID : DIM); // denser toward the outer edge
+    dot(RIM, r() * Math.PI * 2, Math.sqrt(u), u > 0.8 ? MID : DIM);
   }
-  for (let i = 0; i < 240; i++) dot(RIM, (i / 240) * Math.PI * 2, 1, LIGHT); // the crisp outer edge
-  const built = b.build(pointSize * 0.9, materials);
+  for (let i = 0; i < 170; i++) dot(RIM, (i / 170) * Math.PI * 2, 1, LIGHT);
+  const irisBuilt = ib.build(pointSize * 0.75, materials);
 
-  /** Put every dot in place for a pupil of radius `rp`. Inner parts sit a little forward. */
+  /** Lay the iris for a pupil of `rp` (in iris radii): disc radius maps to the angle from the front. */
   const layout = (rp: number): void => {
-    const pos = built.positions;
+    const pos = irisBuilt.positions;
     for (let i = 0; i < kind.length; i++) {
       const k = kind[i] as number;
       const t = place[i] as number;
       let a = angle[i] as number;
       let rad: number;
-      let z: number;
+      let lift = 0; // inner parts sit a hair above the surface
       if (k === FIBRE) {
         rad = rp + 0.025 + t * (R_FIBRE - rp - 0.025);
         a += ((wave[i] as number) * Math.sin((freq[i] as number) * t * Math.PI + (phase[i] as number))) / Math.max(rad, 0.25);
-        z = 0.06 * (1 - t);
+        lift = 0.012 * (1 - t);
       } else if (k === RUFF) {
         rad = rp + 0.01;
-        z = 0.065;
+        lift = 0.013;
       } else if (k === COLLARETTE) {
         rad = rp + (0.24 + 0.035 * Math.sin(a * 16)) * (R_FIBRE - rp);
-        z = 0.05;
+        lift = 0.01;
       } else if (k === FURROW) {
         rad = rp + t * (R_FIBRE - rp);
-        z = 0.01;
       } else {
         rad = R_FIBRE + t * (1 - R_FIBRE);
-        z = 0;
       }
-      pos[i * 3] = Math.cos(a) * rad;
-      pos[i * 3 + 1] = Math.sin(a) * rad;
-      pos[i * 3 + 2] = z;
+      const theta = rad * IRIS;
+      const R = 1.004 + lift;
+      pos[i * 3] = Math.sin(theta) * Math.cos(a) * R;
+      pos[i * 3 + 1] = Math.sin(theta) * Math.sin(a) * R;
+      pos[i * 3 + 2] = Math.cos(theta) * R;
     }
-    built.attr.needsUpdate = true;
+    irisBuilt.attr.needsUpdate = true;
   };
 
-  // Light reflections on the cornea: a bright one upper left, a faint one lower right.
+  // A small light reflection on the upper-left of the iris.
   const glintMaterial = new MeshBasicMaterial({ color: '#FFFFFF', transparent: true });
   materials.push(glintMaterial);
-  const glint = new Mesh(new CircleGeometry(0.075, 28), glintMaterial);
-  glint.position.set(-0.34, 0.36, 0.14);
+  const glint = new Mesh(new CircleGeometry(0.045, 24), glintMaterial);
+  const at = new Vector3(-0.16, 0.18, 0.97).normalize().multiplyScalar(1.012);
+  glint.position.copy(at);
+  glint.lookAt(at.clone().multiplyScalar(2));
+
+  // A second, fainter reflection low on the right: the fill light.
   const fillMaterial = new MeshBasicMaterial({ color: '#7C7E85', transparent: true });
   materials.push(fillMaterial);
   onTheme((theme) => themedColor(new Color('#7C7E85'), theme, fillMaterial.color));
-  const fill = new Mesh(new CircleGeometry(0.03, 16), fillMaterial);
-  fill.position.set(0.38, -0.32, 0.14);
+  const fill = new Mesh(new CircleGeometry(0.022, 16), fillMaterial);
+  const fillAt = new Vector3(0.2, -0.17, 0.965).normalize().multiplyScalar(1.012);
+  fill.position.copy(fillAt);
+  fill.lookAt(fillAt.clone().multiplyScalar(2));
 
-  const s = shell([built.group], materials);
-  s.inner.add(back, glint, fill);
+  const s = shell([sclera.group], materials);
+  s.inner.add(occluder, irisBuilt.group, glint, fill);
 
   let pupil = 1;
   let laid = -1;
@@ -446,7 +548,7 @@ export function makeEye(pointSize: number): EyeObject {
   let holdSize = 1;
   let holdFor = 0;
   const relayout = (): void => {
-    layout(P_REST * pupil);
+    layout((PUPIL * pupil) / IRIS);
     laid = pupil;
   };
   relayout();
@@ -467,8 +569,15 @@ export function makeEye(pointSize: number): EyeObject {
       if (Math.abs(pupil - laid) > 0.004) relayout();
       yaw = approach(yaw, yawTarget, dt, 6);
       pitch = approach(pitch, pitchTarget, dt, 6);
-      // A flat iris turned as far as the eyeball would look thin, so it tilts a little less.
-      s.inner.rotation.set(pitch * 0.7, yaw * 0.7, 0);
+      s.inner.rotation.set(pitch, yaw, 0);
+      // Re-shade only when the eye has turned (gaze, or a spin in focus mode).
+      s.group.updateMatrixWorld();
+      scleraPointsObj.getWorldQuaternion(facing);
+      if (dirty || Math.abs(facing.dot(lastFacing)) < 0.999999) {
+        shade();
+        lastFacing.copy(facing);
+        dirty = false;
+      }
     },
   };
 }
