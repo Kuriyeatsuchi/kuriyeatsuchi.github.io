@@ -69,11 +69,12 @@ const { identity, proofChips, ui } = content(lang);
         </div>
       </div>
 
-      <!-- Empty slots; the three project objects are drawn over them by ProjectScene. -->
+      <!-- Empty slots; the project objects are drawn over them by ProjectScene (VeriSight: computers only). -->
       <div class="hero__slots" aria-hidden="true">
         <span class="slot slot--mizan" data-slot="hero-mizan"></span>
         <span class="slot slot--retina" data-slot="hero-retina"></span>
         <span class="slot slot--hcgcc" data-slot="hero-hcgcc"></span>
+        <span class="slot slot--verisight" data-slot="hero-verisight"></span>
         <!-- Phones: one shape in the middle, the other two in the top corners (tap to swap). -->
         <span class="mslot mslot--main" data-mslot="main"></span>
         <span class="mslot mslot--left" data-mslot="left"></span>
@@ -151,7 +152,8 @@ const { identity, proofChips, ui } = content(lang);
   }
 
   .slot--mizan,
-  .slot--hcgcc {
+  .slot--hcgcc,
+  .slot--verisight {
     display: none;
   }
 
@@ -226,6 +228,13 @@ const { identity, proofChips, ui } = content(lang);
       right: 0;
       bottom: 2%;
       width: 30%;
+    }
+
+    .slot--verisight {
+      display: block;
+      right: 0;
+      top: 0;
+      width: 26%;
     }
   }
 

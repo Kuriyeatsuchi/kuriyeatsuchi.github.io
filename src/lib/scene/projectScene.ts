@@ -1,5 +1,6 @@
 /**
- * One WebGL canvas fixed behind the home page that places the three project objects.
+ * One WebGL canvas fixed behind the home page that places the project objects (four on
+ * computers; phones keep their three: Mizan, the eye and Beyond the Streak).
  *
  * How it works, in plain English:
  * - The camera is set so one unit in the scene equals one CSS pixel on the plane z = 0,
@@ -44,13 +45,13 @@
  */
 
 import { PerspectiveCamera, Scene, WebGLRenderer } from 'three';
-import { makeBars, makeEye, makeTrend, setSceneTheme, type SceneObject, type SceneTheme } from './objects';
+import { makeBars, makeEye, makeTrend, makeXray, setSceneTheme, type SceneObject, type SceneTheme } from './objects';
 import { degrade, judge, measure } from '../quality/metrics';
 import { REAL_LIMITS, fundusFromFile, fundusFromUrl, type RealFundus } from '../quality/real';
 import { content, pageLang } from '../../content/i18n';
 
-type Key = 'mizan' | 'retina' | 'hcgcc';
-const KEYS: readonly Key[] = ['mizan', 'retina', 'hcgcc'];
+type Key = 'mizan' | 'retina' | 'hcgcc' | 'verisight';
+const KEYS: readonly Key[] = ['mizan', 'retina', 'hcgcc', 'verisight'];
 const FOV = 30;
 const GLITCH = 0.42; // seconds
 const FADED = 0.2;
@@ -140,7 +141,12 @@ export function mount(canvas: HTMLCanvasElement): void {
 
   const pointSize = 2.2 * dpr;
   const eye = makeEye(pointSize);
-  const made: Record<Key, SceneObject> = { mizan: makeTrend(pointSize), retina: eye, hcgcc: makeBars(pointSize) };
+  const made: Record<Key, SceneObject> = {
+    mizan: makeTrend(pointSize),
+    retina: eye,
+    hcgcc: makeBars(pointSize),
+    verisight: makeXray(pointSize),
+  };
   const slot = (name: string): HTMLElement | null => document.querySelector<HTMLElement>(`[data-slot="${name}"]`);
   const bodies: Body[] = KEYS.map((key, i) => {
     scene.add(made[key].group);
@@ -176,8 +182,9 @@ export function mount(canvas: HTMLCanvasElement): void {
   });
   const shapeArea = document.querySelector<HTMLElement>('.hero__slots');
   const mslot = (role: string): HTMLElement | null => document.querySelector<HTMLElement>(`[data-mslot="${role}"]`);
-  // Phones: which shape is in the middle and which corner each of the others has.
-  const role: Record<Key, 'main' | 'left' | 'right'> = { retina: 'main', mizan: 'left', hcgcc: 'right' };
+  // Phones: which shape is in the middle and which corner each of the others has. VeriSight has
+  // no place on phones: its hero and row slots are hidden there, so it never shows.
+  const role: Partial<Record<Key, 'main' | 'left' | 'right'>> = { retina: 'main', mizan: 'left', hcgcc: 'right' };
   const mainKey = (): Key => KEYS.find((k) => role[k] === 'main') ?? 'retina';
   let focus = false;
   let focusKey: Key | null = null; // computers: the object in focus mode (phones use the middle one)
@@ -290,6 +297,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     const was = mainKey();
     if (was === key) return;
     const corner = role[key];
+    if (!corner) return;
     role[key] = 'main';
     role[was] = corner;
     const old = bodies.find((b) => b.key === was) as Body;
@@ -564,7 +572,8 @@ export function mount(canvas: HTMLCanvasElement): void {
       let sy = h / 2;
       let ss = 0;
       const area = narrow ? shapeArea?.getBoundingClientRect() : undefined;
-      const ms = narrow ? mslot(role[b.key])?.getBoundingClientRect() : undefined;
+      const place0 = role[b.key];
+      const ms = narrow && place0 ? mslot(place0)?.getBoundingClientRect() : undefined;
       if (area && ms && ms.width > 0) {
         // Phones: the shape's place in the hero (middle or a corner), eased so swaps glide.
         const tx = ms.left + ms.width / 2 - area.left;
