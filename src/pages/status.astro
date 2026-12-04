@@ -22,7 +22,7 @@ const listRows: Row[] = [[78, 14], [94, 12], [40, 10], [70, 14], [88, 12], [36, 
 const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hgt}px` }));
 ---
 <Base title={`${S.heading} · ${ui.meta.title}`} description={S.description} canonicalPath="/status">
-  <header class="page-head">
+  <header class="page-head st-page-head">
     <div class="container">
       <h1 class="page-title">{S.heading}</h1>
       <p class="intro st-updated" aria-live="polite" data-st-updated>{S.loading}</p>
@@ -137,8 +137,13 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     border-color: var(--text-dim);
   }
 
+  /* Less room between the controls and the content than other pages (Yousef, 2026-12-04). */
+  .st-page-head {
+    padding-bottom: var(--space-7);
+  }
+
   .st.section {
-    padding-top: var(--space-6);
+    padding-top: 0;
   }
 
   .st-region {
