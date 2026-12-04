@@ -2,10 +2,10 @@
  * The loading look for /status.
  *
  * DotSkeleton: a canvas laid over a region that fills each placeholder block ([data-sk]) with
- * halftone dots, the same dots as the background art. A band of brighter dots sweeps across, in
- * steps and with ragged edges, like the ASCII Magic skeleton loader Yousef liked. When the real
- * content is in place, `dissolve` makes the dots vanish one by one in random order while the
- * content fades in underneath.
+ * halftone dots, the same dots as the background art. A band of brighter dots sweeps across
+ * diagonally (top left to bottom right), in steps and with ragged edges, like the ASCII Magic
+ * skeleton loader Yousef liked. When the real content is in place, `dissolve` clears the dots in a
+ * ragged diagonal wave from the top left while the content fades in underneath.
  *
  * scramble: a number or short word flickers through random characters and settles left to right,
  * one character at a time (Yousef's "John Wick bounty board" idea). Only Latin letters and digits
@@ -20,6 +20,7 @@ interface Dot {
   x: number;
   y: number;
   noise: number;
+  diag: number; // x + y: the dot's place along the diagonal
   gone: number; // when (0..1 of the dissolve) this dot disappears
 }
 
@@ -50,7 +51,7 @@ export class DotSkeleton {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
   private dots: Dot[] = [];
-  private width = 0;
+  private span = 0; // the longest diagonal (x + y) of any dot
   private raf = 0;
   private started = 0;
   private dissolveFrom = 0;
@@ -73,7 +74,6 @@ export class DotSkeleton {
   start(): void {
     const box = this.host.getBoundingClientRect();
     const ratio = Math.min(2, window.devicePixelRatio || 1);
-    this.width = box.width;
     this.canvas.width = Math.ceil(box.width * ratio);
     this.canvas.height = Math.ceil(box.height * ratio);
     this.canvas.style.width = `${box.width}px`;
@@ -86,10 +86,13 @@ export class DotSkeleton {
       const top = r.top - box.top;
       for (let y = top + CELL / 2; y < top + r.height; y += CELL) {
         for (let x = left + CELL / 2; x < left + r.width; x += CELL) {
-          this.dots.push({ x, y, noise: Math.random(), gone: Math.random() });
+          this.dots.push({ x, y, diag: x + y, noise: Math.random(), gone: 0 });
         }
       }
     }
+    // Diagonal order for the dissolve, with some randomness so the edge is ragged, not a ruler line.
+    this.span = this.dots.reduce((m, d) => Math.max(m, d.diag), 1);
+    for (const d of this.dots) d.gone = 0.7 * (d.diag / this.span) + 0.3 * Math.random();
     this.host.append(this.canvas);
     this.started = performance.now();
     let last = 0;
@@ -108,11 +111,11 @@ export class DotSkeleton {
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     const period = 1700;
     const band = 120;
-    const sweep = (((now - this.started) % period) / period) * (this.width + band * 2) - band;
+    const sweep = (((now - this.started) % period) / period) * (this.span + band * 2) - band;
     const progress = this.dissolveMs ? Math.min(1, (now - this.dissolveFrom) / this.dissolveMs) : 0;
     for (const d of this.dots) {
       if (progress > d.gone) continue;
-      let t = reduced() ? 0 : Math.max(0, 1 - Math.abs(d.x - sweep) / band);
+      let t = reduced() ? 0 : Math.max(0, 1 - Math.abs(d.diag - sweep) / band);
       t = Math.max(0, Math.min(1, t + (d.noise - 0.5) * 0.5 * (t > 0 ? 1 : 0)));
       t = Math.round(t * 3) / 3; // steps, not a smooth glow
       ctx.fillStyle = mix(this.base, this.hi, t);

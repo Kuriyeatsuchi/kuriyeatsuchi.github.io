@@ -7,7 +7,7 @@
  * - Cards (Yousef's idea): two rectangular cards side by side. They sit as a dot skeleton for
  *   2 seconds, then the dots dissolve and the numbers flicker into place.
  *
- * The layout is picked with the Board / Cards buttons (kept in ?layout=). Each region starts as
+ * The layout is switched with the Mode button (its two dots show which is on; kept in ?layout=). Each region starts as
  * dots in the shape of its content (the <template data-skel> in the page) and dissolves into the
  * real thing when its data is ready. All text from GitHub and Codeforces is put in as text, never
  * as HTML.
@@ -51,6 +51,8 @@ export function startStatus(): void {
   const nf = new Intl.NumberFormat(locale);
   const df = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' });
   const updatedLine = document.querySelector<HTMLElement>('[data-st-updated]');
+  const modeBtn = document.querySelector<HTMLElement>('[data-st-mode]');
+  const toast = document.querySelector<HTMLElement>('[data-st-toast]');
 
   const ago = (time: number): string => {
     const s = (time - Date.now()) / 1000;
@@ -418,9 +420,8 @@ export function startStatus(): void {
 
   function showLayout(): void {
     root.querySelectorAll<HTMLElement>('[data-layout]').forEach((l) => (l.hidden = l.dataset.layout !== current));
-    document.querySelectorAll<HTMLElement>('[data-layout-btn]').forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.layoutBtn === current)),
-    );
+    modeBtn?.querySelectorAll<HTMLElement>('[data-dot]').forEach((d) => d.setAttribute('data-on', String(d.dataset.dot === current)));
+    modeBtn?.setAttribute('aria-label', `${S.layout}: ${current === 'cards' ? S.layoutCards : S.layoutBoard}`);
     const url = new URL(location.href);
     if (current === 'cards') url.searchParams.set('layout', 'cards');
     else url.searchParams.delete('layout');
@@ -435,14 +436,17 @@ export function startStatus(): void {
     playLayout();
   }
 
-  document.querySelectorAll<HTMLElement>('[data-layout-btn]').forEach((b) =>
-    b.addEventListener('click', () => {
-      const next = b.dataset.layoutBtn === 'cards' ? 'cards' : 'board';
-      if (next === current) return;
-      current = next;
-      showLayout();
-    }),
-  );
+  // Mode: one button that switches Board <-> Cards, then a faint note to its right names the mode.
+  let toastTimer = 0;
+  modeBtn?.addEventListener('click', () => {
+    current = current === 'cards' ? 'board' : 'cards';
+    showLayout();
+    if (!toast) return;
+    toast.textContent = current === 'cards' ? S.layoutCards : S.layoutBoard;
+    toast.setAttribute('data-show', '');
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.removeAttribute('data-show'), 1600);
+  });
   document.querySelector('[data-st-refresh]')?.addEventListener('click', () => refresh(true));
 
   gh = loadGithub(ghUser);
