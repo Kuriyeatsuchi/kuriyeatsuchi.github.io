@@ -26,10 +26,6 @@ const { projectPages, ui } = content(lang);
 </section>
 
 <style>
-  /* Below 960px rows are one column and the objects stay in the hero. */
-  .project-row__slot {
-    display: none;
-  }
 
   .project-list {
     list-style: none;
@@ -49,6 +45,37 @@ const { projectPages, ui } = content(lang);
   /* The last row has no line under it (Yousef: it looked like another project was coming). */
   .project-list li:last-child .project-row {
     border-bottom: 0;
+  }
+
+  /* Below 960px: the text in one column with the project's shape beside it (each shape slides
+     here from the hero as its row comes up, as on computers). */
+  @media (max-width: 959px) {
+    .project-row {
+      grid-template-columns: minmax(0, 1fr) 96px;
+      column-gap: var(--space-4);
+      align-items: center;
+    }
+
+    .project-row > :not(.project-row__slot) {
+      grid-column: 1;
+    }
+
+    .project-row__slot {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      width: 96px;
+      aspect-ratio: 1;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .project-row {
+      grid-template-columns: minmax(0, 1fr) 76px;
+    }
+
+    .project-row__slot {
+      width: 76px;
+    }
   }
 
   @media (min-width: 960px) {
