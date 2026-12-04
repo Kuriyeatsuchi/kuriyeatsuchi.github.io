@@ -166,6 +166,7 @@ export const ui: Ui = {
     stage2: 'المرحلة الثانية، التقييم',
     stack: 'الأدوات',
     code: 'الكود على GitHub',
+    liveApp: 'التطبيق المباشر',
   },
   cp: {
     heading: 'البرمجة التنافسية',
