@@ -21,7 +21,7 @@ type Kid = Node | string | null | false | undefined;
 
 const DAYS = 30; // was 60; the first 30 were empty (Yousef, 2026-12-04)
 const CARDS_DELAY = 2000; // Yousef: 2 seconds (was 5, then 3)
-const ACTIVE_WITHIN = 7 * 86400e3;
+const ONLINE_WITHIN = 5 * 60 * 1000; // Codeforces seen him within 5 minutes = online now
 const DAY = 86400e3;
 
 function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, ...kids: Kid[]): HTMLElementTagNameMap[K] {
@@ -214,19 +214,19 @@ export function startStatus(): void {
 
   const boardOverview = (g: Loaded<GithubData> | null, c: Loaded<CodeforcesData> | null): Node => {
     const lastG = g?.data.lastActive ?? null;
-    const lastC = c?.data.times[0] ?? null;
-    const latest = Math.max(lastG ?? 0, lastC ?? 0);
-    const on = latest > 0 && Date.now() - latest < ACTIVE_WITHIN;
+    const seen = c?.data.lastOnline ?? null;
+    // Online only when Codeforces saw him in the last few minutes; GitHub has no online status.
+    const on = seen !== null && Date.now() - seen < ONLINE_WITHIN;
     const parts: Kid[] = [];
     if (lastG) parts.push(fill(S.lastGithub, { t: ago(lastG) }));
-    if (lastC) parts.push(fill(S.lastCodeforces, { t: ago(lastC) }));
+    if (seen !== null) parts.push(on ? S.cfOnline : fill(S.cfLastOnline, { t: ago(seen) }));
     const frag = document.createDocumentFragment();
     frag.append(
       h(
         'p',
         { class: 'st-summary' },
         h('span', { class: 'st-dot', 'data-on': on ? 'true' : 'false', 'aria-hidden': 'true' }),
-        h('strong', {}, on ? S.active : S.quiet),
+        h('strong', {}, on ? S.online : S.offline),
         ...parts.flatMap((p) => [h('span', { class: 'dim', 'aria-hidden': 'true' }, '·'), h('span', {}, p as string)]),
       ),
       h(
@@ -332,6 +332,15 @@ export function startStatus(): void {
     const frag = document.createDocumentFragment();
     frag.append(
       h('div', { class: 'st-card-head' }, h('h2', { class: 'st-card-title' }, S.codeforces), handleLink(`https://codeforces.com/profile/${c.handle}`, `@${c.handle}`)),
+      c.lastOnline !== null
+        ? h(
+            'p',
+            { class: 'small dim st-seen' },
+            Date.now() - c.lastOnline < ONLINE_WITHIN
+              ? h('span', { class: 'st-online' }, h('span', { class: 'st-dot', 'data-on': 'true', 'aria-hidden': 'true' }), S.onlineNow)
+              : fill(S.lastOnline, { t: ago(c.lastOnline) }),
+          )
+        : '',
       h(
         'div',
         { class: 'st-figs' },
