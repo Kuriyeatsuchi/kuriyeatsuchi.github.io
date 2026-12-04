@@ -38,8 +38,8 @@
  *   chart, the eye's pupil widens). Three ways out: tap anywhere else, press "Done", or start
  *   scrolling anywhere off the shape (which scrolls in the same motion). The eye is different:
  *   in its focus mode a finger anywhere off it is something to look at, not a way out, so the
- *   eye leaves only with "Done" (or Esc). Tapping a corner shape still swaps it in. On phones the shapes
- *   stay in the hero and scroll away with it. Reduced motion: no drifting, turning or glitching;
+ *   eye leaves only with "Done" (or Esc). As the project list comes up, each shape slides
+ *   from the hero into its row, as on computers (since 2026-12-04); phones skip follow mode. Reduced motion: no drifting, turning or glitching;
  *   objects still follow scrolling and can be dragged. Drawing stops when the tab is hidden.
  */
 
@@ -590,6 +590,14 @@ export function mount(canvas: HTMLCanvasElement): void {
         sx = area.left + r0.x;
         sy = area.top + r0.y;
         ss = r0.s;
+        // Then, like on computers, it slides into its project row as the row comes up.
+        if (rowOk) {
+          const rw = rr as DOMRect;
+          const t = smooth((h - rw.top) / (h * 0.4));
+          sx += (rw.left + rw.width / 2 - sx) * t;
+          sy += (rw.top + rw.height / 2 - sy) * t;
+          ss += (Math.min(rw.width, rw.height) - ss) * t;
+        }
       } else if (heroOk || rowOk) {
         const t = rowOk && heroOk ? smooth((h - (rr as DOMRect).top) / (h * 0.4)) : rowOk ? 1 : 0;
         const a = (heroOk ? hr : rr) as DOMRect;

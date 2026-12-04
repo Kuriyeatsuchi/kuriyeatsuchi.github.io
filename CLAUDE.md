@@ -206,7 +206,9 @@ eye sits in the middle; Mizan, VeriSight and Beyond the Streak sit small in a ro
 corner, top middle, right corner). Tap a small shape to swap it in. Tap the middle
 shape for focus mode: the page fades back, dragging spins it (the eye too, here only), tapping plays
 its effect; leave by tapping elsewhere, Done, or scrolling off. Shapes never block scrolling outside
-focus mode and stay in the hero. **Don't change the phone version unless Yousef asks.**
+focus mode. As the project list comes up each shape slides into a small slot beside its row (rows
+have that slot below 960px; phones skip follow mode). Since 2026-12-04 phones also get Status, the
+theme menu and the ASCII art. **Don't change the phone version unless Yousef asks.**
 
 **Backgrounds** (every screen since 2026-12-04; phones had the starfield before): an animated ASCII
 Magic piece (MIT; `public/ascii/LICENSE` must stay),
