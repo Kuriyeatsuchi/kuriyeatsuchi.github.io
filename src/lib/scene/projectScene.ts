@@ -38,8 +38,9 @@
  *   chart, the eye's pupil widens). Three ways out: tap anywhere else, press "Done", or start
  *   scrolling anywhere off the shape (which scrolls in the same motion). The eye is different:
  *   in its focus mode a finger anywhere off it is something to look at, not a way out, so the
- *   eye leaves only with "Done" (or Esc). As the project list comes up, each shape slides
- *   from the hero into its row, as on computers (since 2026-12-04); phones skip follow mode. Reduced motion: no drifting, turning or glitching;
+ *   eye leaves only with "Done" (or Esc). Each shape sits in one slot at a time and scrolls
+ *   exactly with the page: once its hero spot is off screen and its project row is on screen it
+ *   grows in beside the row (and back the other way); phones skip follow mode. Reduced motion: no drifting, turning or glitching;
  *   objects still follow scrolling and can be dragged. Drawing stops when the tab is hidden.
  */
 
@@ -89,6 +90,10 @@ interface Body {
   sepY: number;
   /** Phones: slot position relative to the hero's shape area (eased, so swaps glide). */
   rel: { x: number; y: number; s: number; set: boolean };
+  /** Phones: the slot the shape sits in (hero or its project row), and how far it has grown
+   *  back in after moving to the other one (0 to 1). */
+  anchor: 'hero' | 'row';
+  pop: number;
   /** Phones: Mizan's lines held straight by a tap. */
   pressed: boolean;
   /** Computers: grows a little while in focus mode (1 = normal size). */
@@ -173,6 +178,8 @@ export function mount(canvas: HTMLCanvasElement): void {
       sepX: 0,
       sepY: 0,
       rel: { x: 0, y: 0, s: 0, set: false },
+      anchor: 'hero',
+      pop: 1,
       pressed: false,
       zoom: 1,
       unspin: false,
@@ -191,10 +198,17 @@ export function mount(canvas: HTMLCanvasElement): void {
 
   let w = 0;
   let h = 0;
+  // Touch screens: the window gets taller and shorter as the address bar slides while scrolling.
+  // The canvas keeps the tallest height seen at this width (so it never resizes mid-scroll), and
+  // its CSS size always equals its drawing size, so a shape is drawn exactly over its slot.
+  const touchScreen = window.matchMedia('(hover: none)').matches;
   const resize = (): void => {
-    w = window.innerWidth;
-    h = window.innerHeight;
-    renderer.setSize(w, h, false);
+    const nw = window.innerWidth;
+    const nh = touchScreen && nw === w ? Math.max(h, window.innerHeight) : window.innerHeight;
+    if (nw === w && nh === h) return;
+    w = nw;
+    h = nh;
+    renderer.setSize(w, h, true);
     camera.aspect = w / h;
     camera.position.set(0, 0, h / 2 / Math.tan((FOV * Math.PI) / 360));
     camera.far = camera.position.z * 4;
@@ -574,7 +588,29 @@ export function mount(canvas: HTMLCanvasElement): void {
       const area = narrow ? shapeArea?.getBoundingClientRect() : undefined;
       const place0 = role[b.key];
       const ms = narrow && place0 ? mslot(place0)?.getBoundingClientRect() : undefined;
-      if (area && ms && ms.width > 0) {
+      // Phones: a shape sits in one slot at a time and scrolls exactly with it. It moves to the
+      // other slot (hero or its project row) only once its current one is off screen and the
+      // other is on screen, and grows in there, so it never flies across the page over others.
+      if (narrow && ms) {
+        const onScreen = (r: DOMRect | undefined): boolean => !!r && r.width > 0 && r.bottom > 0 && r.top < h;
+        const heroIn = onScreen(ms);
+        const rowIn = rowOk && onScreen(rr);
+        const want = heroIn && !rowIn ? 'hero' : rowIn && !heroIn ? 'row' : b.anchor;
+        if (want !== b.anchor) {
+          b.anchor = want;
+          b.pop = 0;
+        }
+        if (b.pop < 1) {
+          b.pop = reduced ? 1 : Math.min(1, b.pop + dt / 0.35);
+          busy = true;
+        }
+      }
+      if (narrow && b.anchor === 'row' && rowOk) {
+        const rw = rr as DOMRect;
+        sx = rw.left + rw.width / 2;
+        sy = rw.top + rw.height / 2;
+        ss = Math.min(rw.width, rw.height) * smooth(b.pop);
+      } else if (area && ms && ms.width > 0) {
         // Phones: the shape's place in the hero (middle or a corner), eased so swaps glide.
         const tx = ms.left + ms.width / 2 - area.left;
         const ty = ms.top + ms.height / 2 - area.top;
@@ -589,15 +625,7 @@ export function mount(canvas: HTMLCanvasElement): void {
         }
         sx = area.left + r0.x;
         sy = area.top + r0.y;
-        ss = r0.s;
-        // Then, like on computers, it slides into its project row as the row comes up.
-        if (rowOk) {
-          const rw = rr as DOMRect;
-          const t = smooth((h - rw.top) / (h * 0.4));
-          sx += (rw.left + rw.width / 2 - sx) * t;
-          sy += (rw.top + rw.height / 2 - sy) * t;
-          ss += (Math.min(rw.width, rw.height) - ss) * t;
-        }
+        ss = r0.s * smooth(b.pop);
       } else if (heroOk || rowOk) {
         const t = rowOk && heroOk ? smooth((h - (rr as DOMRect).top) / (h * 0.4)) : rowOk ? 1 : 0;
         const a = (heroOk ? hr : rr) as DOMRect;
@@ -717,7 +745,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     const mainPlace = focus && doneBtn ? mslot('main')?.getBoundingClientRect() : undefined;
     if (mainPlace && doneBtn && mainPlace.width > 0) {
       doneBtn.style.left = `${mainPlace.left + mainPlace.width / 2}px`;
-      doneBtn.style.top = `${Math.min(h - 64, mainPlace.bottom + 36)}px`;
+      doneBtn.style.top = `${Math.min(window.innerHeight - 64, mainPlace.bottom + 36)}px`; // the visible height, not the canvas
     }
     if (returning && !busy) returning = false;
     return anyVisible && (busy || !reduced);
@@ -778,7 +806,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     const ph = panel.offsetHeight;
     const left = x + r + 20 + pw < w - 12 ? x + r + 20 : Math.max(12, x - r - 20 - pw);
     panel.style.left = `${left}px`;
-    panel.style.top = `${clamp(y - ph / 2, 72, Math.max(72, h - ph - 12))}px`;
+    panel.style.top = `${clamp(y - ph / 2, 72, Math.max(72, window.innerHeight - ph - 12))}px`;
   }
 
   const showResult = async (source: Promise<RealFundus | null>): Promise<void> => {
