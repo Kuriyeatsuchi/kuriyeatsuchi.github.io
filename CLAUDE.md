@@ -169,9 +169,9 @@ inside the canvas.** Objects are points and lines built in code (no models).
 7. **Idle:** after a few seconds without input, objects drift and turn very slowly.
    The eye always follows the cursor, across the whole screen. It never changes shape (no
    blinking or squinting: Yousef removed both); it reacts only with its pupil and gaze.
-   Since 2026-12-04 the eye is a close-up iris made of dots (Yousef disliked the dotted ball):
-   wavy radial fibres, a crisp pupil edge, a zigzag collarette, faint furrows, a dark rim, two
-   reflections, and a page-coloured disc behind it. It tilts toward the cursor, layers shifting.
+   The eye is a lit ball of dots (darker ring round the iris, faint veins, two reflections) with a
+   dotted iris on its front: wavy radial fibres, a crisp pupil edge, a zigzag collarette, faint
+   furrows and a dark rim (Yousef, 2026-12-04: keep the sphere, use this iris; a flat iris was tried and dropped).
    **Give the eye a retina photo** to run the stage-1 quality gate in the browser: the three
    example photos sit beside it in the hero (drag one in, or tap it and it flies in), or drop
    your own. A panel beside the eye shows the verdict. Nothing is uploaded.
