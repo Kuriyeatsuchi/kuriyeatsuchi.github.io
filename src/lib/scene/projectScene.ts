@@ -46,6 +46,7 @@
 
 import { PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { makeBars, makeEye, makeTrend, makeXray, setSceneTheme, type SceneObject, type SceneTheme } from './objects';
+import { approach } from './shapes/common';
 import { degrade, judge, measure } from '../quality/metrics';
 import { REAL_LIMITS, fundusFromFile, fundusFromUrl, type RealFundus } from '../quality/real';
 import { content, pageLang } from '../../content/i18n';
@@ -61,8 +62,6 @@ const smooth = (x: number): number => {
   const t = clamp(x, 0, 1);
   return t * t * (3 - 2 * t);
 };
-const approach = (from: number, to: number, dt: number, speed: number): number =>
-  from + (to - from) * Math.min(1, dt * speed);
 
 interface Body {
   key: Key;
