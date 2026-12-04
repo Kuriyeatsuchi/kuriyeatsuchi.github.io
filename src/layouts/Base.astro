@@ -103,9 +103,6 @@ const themes = [
         // Always dark (Yousef, 2026-12-03: light mode removed); forget an older saved choice.
         if (mode || theme === 'light') { localStorage.removeItem('mode'); if (theme === 'light') theme = 'default'; }
         if ((theme === 'frost' || theme === 'aurora' || theme === 'ember') && matchMedia('(hover: hover) and (pointer: fine)').matches) r.dataset.theme = theme;
-        var light = r.dataset.mode === 'light';
-        var paper = { frost: '#F3F6F9', aurora: '#F2F6F3', ember: '#F7F3F2' }[r.dataset.theme] || '#F4F2ED';
-        document.querySelector('[data-theme-color]').content = light ? paper : '#0B0D12';
       } catch (e) {}
     </script>
     <link rel="icon" href="/favicon.ico?v=moon" sizes="48x48" />
@@ -247,18 +244,13 @@ const themes = [
 </html>
 
 <script>
-  // The browser bar colour follows the page background.
+  // The browser bar colour follows the page background (always the dark page).
   const syncMetaColor = (): void => {
-    const r = document.documentElement;
-    const light = r.dataset.mode === 'light';
-    const paper: Record<string, string> = { frost: '#F3F6F9', aurora: '#F2F6F3', ember: '#F7F3F2' };
-    const color = light ? (paper[r.dataset.theme ?? ''] ?? '#F4F2ED') : '#0B0D12';
-    document.querySelector<HTMLMetaElement>('[data-theme-color]')?.setAttribute('content', color);
+    document.querySelector<HTMLMetaElement>('[data-theme-color]')?.setAttribute('content', '#0B0D12');
   };
 
   // Theme menu (computers): hover on the moon for a moment, or focus it with the keyboard, and
-  // the list opens with a small wiggle of the moon. Picking a theme recolours the page (in
-  // light or dark), is remembered, and tells the starfield and the 3D scene (a "themechange" event).
+  // the list opens with a small wiggle of the moon. Picking a theme recolours the page, is remembered, and tells the starfield and the 3D scene (a "themechange" event).
   const themeMenu = document.querySelector<HTMLElement>('[data-theme-menu]');
   const themeTrigger = themeMenu?.querySelector<HTMLAnchorElement>('[data-theme-trigger]');
   if (themeMenu && themeTrigger) {

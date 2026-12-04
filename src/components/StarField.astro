@@ -50,14 +50,12 @@
     const draw = (t: number): void => {
       ctx.clearRect(0, 0, w, h);
       const root = document.documentElement;
-      const light = root.dataset.mode === 'light';
-      const frost = !light && root.dataset.theme === 'frost';
-      const ink = light ? '22,24,29' : frost ? '226,238,248' : '232,230,225';
-      const blue = light ? '40,92,140' : frost ? '125,211,252' : '126,184,224';
-      const k = light ? 0.6 : 1; // dark specks read stronger on a light page
+      const frost = root.dataset.theme === 'frost';
+      const ink = frost ? '226,238,248' : '232,230,225';
+      const blue = frost ? '125,211,252' : '126,184,224';
       for (const s of stars) {
         const twinkle = reduced ? 0.8 : 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
-        const a = s.base * twinkle * k;
+        const a = s.base * twinkle;
         ctx.fillStyle = `rgba(${s.blue ? blue : ink},${a})`;
         if (s.sparkle) {
           // A small four-point star: two thin crossing bars and a brighter centre.

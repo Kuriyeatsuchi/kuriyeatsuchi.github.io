@@ -161,8 +161,6 @@ export const ui: Ui = {
     status: 'الحالة',
     achievements: 'الإنجازات',
     contact: 'تواصل',
-    toLight: 'التبديل إلى الوضع الفاتح',
-    toDark: 'التبديل إلى الوضع الداكن',
     themes: 'المظاهر',
     themeNames: { default: 'الافتراضي', frost: 'صقيع', aurora: 'الشفق', ember: 'الجمر' },
     backgrounds: 'الخلفيات',

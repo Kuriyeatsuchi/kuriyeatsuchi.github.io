@@ -24,11 +24,8 @@
  *   evidence is strongest, and the recovery network's 520-64-32-10 layers as blocks of dots
  *   (one dot per unit). Hovering its row makes the ribcage take a breath.
  * - `setOpacity` lets the scene fade an object when it sits over text.
- * - Themes: every colour is written for the default dark page. `setSceneTheme('light')` remaps
- *   each one by its brightness, from the dark page's background-to-text range onto the light
- *   page's, so bright points become dark ink and faint points stay faint, and the hidden ball
- *   behind the eye becomes the light background. `setSceneTheme('frost')` keeps the dark page
- *   and cools every colour slightly toward ice blue. The iris texture keeps its own colours.
+ * - Themes: every colour is written for the dark page. `setSceneTheme('frost')` cools every
+ *   colour slightly toward ice blue (the hidden ball behind the eye keeps the page colour). The iris texture keeps its own colours.
  */
 
 import {
@@ -69,11 +66,7 @@ export interface EyeObject extends SceneObject {
 
 /* ---------- theme ---------- */
 const DARK_BG = new Color('#0B0D12');
-const DARK_TEXT = new Color('#E8E6E1');
-const LIGHT_BG = new Color('#F4F2ED'); // updated to the page's actual light background
-const LIGHT_TEXT = new Color('#16181D');
-const lum = (c: Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
-export type SceneTheme = 'default' | 'light' | 'frost';
+export type SceneTheme = 'default' | 'frost';
 let sceneTheme: SceneTheme = 'default';
 const themed: ((theme: SceneTheme) => void)[] = [];
 const FROST_TINT = new Color(0.9, 0.97, 1.08); // per-channel multiplier toward ice blue
@@ -85,9 +78,7 @@ function themedColor(c: Color, theme: SceneTheme, out = new Color()): Color {
     out.copy(c).multiply(FROST_TINT);
     return out.setRGB(Math.min(1, out.r), Math.min(1, out.g), Math.min(1, out.b));
   }
-  if (theme !== 'light') return out.copy(c);
-  const t = Math.min(1, Math.max(0, (lum(c) - lum(DARK_BG)) / (lum(DARK_TEXT) - lum(DARK_BG))));
-  return out.copy(LIGHT_BG).lerp(LIGHT_TEXT, t);
+  return out.copy(c);
 }
 
 /** Run `apply` now and again whenever the page changes theme. */
@@ -97,14 +88,8 @@ function onTheme(apply: (theme: SceneTheme) => void): void {
 }
 
 /** Switch every object built so far (and every later one) to a theme. */
-export function setSceneTheme(theme: SceneTheme, lightBg?: string): void {
-  let bgChanged = false;
-  if (theme === 'light' && lightBg) {
-    const next = new Color(lightBg);
-    bgChanged = !next.equals(LIGHT_BG);
-    LIGHT_BG.copy(next);
-  }
-  if (theme === sceneTheme && !bgChanged) return;
+export function setSceneTheme(theme: SceneTheme): void {
+  if (theme === sceneTheme) return;
   sceneTheme = theme;
   for (const apply of themed) apply(theme);
 }
