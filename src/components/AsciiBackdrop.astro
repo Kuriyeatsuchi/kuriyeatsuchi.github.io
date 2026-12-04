@@ -11,7 +11,8 @@
  * To keep it cheap at full screen, the canvas is drawn at 1 pixel per CSS pixel and stretched by the
  * screen's pixel ratio (up to 2x), sized to cover the window like a background photo. The player pauses
  * when the art is hidden (light mode) and shows one still frame for visitors who prefer reduced
- * motion. Opacity 0.5 keeps the text on top readable.
+ * motion. Opacity 0.5 keeps the text on top readable; brighter pieces are dimmed further (see `even`
+ * below) so every piece sits at about the same darkness behind the text.
  * Computers only (a mouse and at least 768px wide): phones keep the starfield, as Yousef asked
  * (2026-12-03), and never download the art.
  */
@@ -76,9 +77,50 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
         if (!stop) host.remove(); // nothing has played: the plain background stays
       }
     };
+    // Even brightness: some pieces (snow, bright forest) are far brighter than others, and text on
+    // top of them was hard to read. Shortly after a piece starts, shrink a copy of the canvas to
+    // 96 x 54 (each cell averages its dots), take the brightness most of the picture stays under
+    // (the 90th percentile of relative luminance) and lower the opacity until that part sits about as
+    // dark as a calm piece does at the usual 0.5. Dark pieces keep 0.5; nothing goes under 0.2.
+    const even = () => {
+      const art = host.querySelector('canvas');
+      if (!art || !art.width || !art.height) return;
+      const small = document.createElement('canvas');
+      small.width = 96;
+      small.height = 54;
+      const c = small.getContext('2d', { willReadFrequently: true });
+      let data;
+      try {
+        c.drawImage(art, 0, 0, 96, 54);
+        data = c.getImageData(0, 0, 96, 54).data;
+      } catch (e) {
+        return;
+      }
+      const lin = (v) => {
+        v /= 255;
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      };
+      const lum = [];
+      for (let i = 0; i < data.length; i += 4) {
+        lum.push((0.2126 * lin(data[i]) + 0.7152 * lin(data[i + 1]) + 0.0722 * lin(data[i + 2])) * (data[i + 3] / 255));
+      }
+      lum.sort((a, b) => a - b);
+      const p90 = lum[Math.floor(lum.length * 0.9)] || 0;
+      const opacity = Math.max(0.2, Math.min(0.5, 0.05 / Math.max(p90, 0.001)));
+      host.style.setProperty('--backdrop-opacity', opacity.toFixed(2));
+    };
+    let evenTimers = [];
+    const evenSoon = () => {
+      evenTimers.forEach(clearTimeout);
+      evenTimers = [600, 2500].map((ms) => setTimeout(even, ms));
+    };
     addEventListener('resize', fit);
-    document.addEventListener('themechange', show);
+    document.addEventListener('themechange', () => {
+      show();
+      evenSoon();
+    });
     show();
+    evenSoon();
   }
 </script>
 
@@ -89,7 +131,8 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    opacity: 0.5; /* dimmed so the text on top stays readable */
+    opacity: var(--backdrop-opacity, 0.5); /* dimmed so the text on top stays readable; brighter pieces lower */
+    transition: opacity 400ms ease;
   }
 
   .ascii-backdrop :global(canvas) {
@@ -114,6 +157,12 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
   @media (hover: hover) and (min-width: 768px) {
     :global(:root:not([data-mode='light']) .starfield) {
       display: none;
+    }
+
+    /* The menu sits on a plain strip in the page colour, so it reads over any piece. */
+    :global(:root:not([data-mode='light']) .site-header) {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
     }
   }
 </style>
