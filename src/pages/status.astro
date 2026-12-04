@@ -25,13 +25,19 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
   <header class="page-head st-page-head">
     <div class="container">
       <h1 class="page-title">{S.heading}</h1>
-      <p class="intro st-updated" aria-live="polite" data-st-updated>{S.loading}</p>
+      <p class="intro st-updated-row">
+        <span aria-live="polite" data-st-updated>{S.loading}</span>
+        <button type="button" class="st-refresh" data-st-refresh>{S.refresh}</button>
+      </p>
       <div class="st-tools">
-        <button type="button" class="st-btn" data-st-refresh>{S.refresh}</button>
-        <div class="st-layout" role="group" aria-label={S.layout}>
-          <button type="button" class="st-btn" aria-pressed="true" data-layout-btn="board">{S.layoutBoard}</button>
-          <button type="button" class="st-btn" aria-pressed="false" data-layout-btn="cards">{S.layoutCards}</button>
-        </div>
+        <button type="button" class="st-btn st-mode" data-st-mode aria-label={`${S.layout}: ${S.layoutBoard}`}>
+          {S.layout}
+          <span class="st-mode-dots" aria-hidden="true">
+            <span data-dot="board" data-on="true"></span>
+            <span data-dot="cards" data-on="false"></span>
+          </span>
+        </button>
+        <span class="st-toast small" aria-live="polite" data-st-toast></span>
       </div>
     </div>
   </header>
@@ -115,9 +121,60 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     margin-top: var(--space-5);
   }
 
-  .st-layout {
+  .st-updated-row {
     display: flex;
-    gap: var(--space-2);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  /* Refresh sits right after "Live stats (updated …)", as a quiet text button. */
+  .st-refresh {
+    font: inherit;
+    font-size: var(--step--1);
+    color: var(--accent);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .st-refresh:hover {
+    text-decoration: underline;
+  }
+
+  /* One Mode button; its two dots show which layout is on (Board first, Cards second). */
+  .st-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .st-mode-dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .st-mode-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  .st-mode-dots span[data-on='true'] {
+    background: var(--text);
+  }
+
+  /* The faint note to the right of Mode after a click: "Board" or "Cards". */
+  .st-toast {
+    color: var(--text-dim);
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .st-toast[data-show] {
+    opacity: 0.75;
   }
 
   .st-btn {

@@ -542,7 +542,7 @@ export const ui = {
     failed: "Couldn't reach {site} just now.",
     retry: 'Try again',
     refresh: 'Refresh',
-    layout: 'Layout',
+    layout: 'Mode',
     layoutBoard: 'Board',
     layoutCards: 'Cards',
     active: 'Active',

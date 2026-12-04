@@ -138,8 +138,8 @@ Demos run only when the visitor acts (press, drag, toggle); nothing on them anim
   APIs (src/lib/status/; no keys, 5-minute localStorage cache, saved copy shown if a fetch fails).
   GitHub: open PRs, merged PRs and the repos they went into (his own repos left out). Codeforces:
   rating, max, contests, rating sparkline, last contest (place, change, problems solved, linking to
-  the submissions, i.e. the code), latest 5 submissions. Two layouts to compare (Board / Cards
-  buttons, ?layout=cards): Board = status summary + 30-day activity strips + sections split by
+  the submissions, i.e. the code), latest 5 submissions. Two layouts to compare (one Mode button
+  with two dots, a faint note names the mode; ?layout=cards): Board = status summary + 30-day activity strips + sections split by
   hairlines; Cards = Yousef's two rectangular cards, a dot skeleton for 2 s, then the dots dissolve
   and numbers flicker into place. **Cards and the 2 s skeleton break the Banned list (cards,
   preloaders over 1s); Yousef asked for them to compare.** Once he picks, delete the other layout.

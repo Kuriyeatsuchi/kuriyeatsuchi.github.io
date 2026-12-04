@@ -350,7 +350,7 @@ export const ui: Ui = {
     failed: 'تعذّر الوصول إلى {site} الآن.',
     retry: 'حاول مجددًا',
     refresh: 'تحديث',
-    layout: 'التصميم',
+    layout: 'الوضع',
     layoutBoard: 'لوحة',
     layoutCards: 'بطاقات',
     active: 'نشط',
