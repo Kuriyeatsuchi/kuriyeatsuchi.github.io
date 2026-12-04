@@ -541,6 +541,22 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     font-size: var(--step-2);
   }
 
+  .st-seen {
+    margin-top: var(--space-1);
+  }
+
+  .st-online {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text);
+  }
+
+  .st-online .st-dot {
+    width: 7px;
+    height: 7px;
+  }
+
   .st-figs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

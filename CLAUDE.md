@@ -144,6 +144,9 @@ Demos run only when the visitor acts (press, drag, toggle); nothing on them anim
   and numbers flicker into place. **Cards and the 2 s skeleton break the Banned list (cards,
   preloaders over 1s); Yousef asked for them to compare.** Once he picks, delete the other layout.
   Labels PROPOSED. "Next repos I'm aiming for": not added (needs Yousef's list).
+  Online/Offline (the summary dot) = Codeforces' lastOnlineTimeSeconds within 5 minutes (Codeforces
+  cached 1 minute). GitHub has no online status, so it shows "last GitHub activity". A laptop
+  heartbeat (true online status) was proposed, not built.
 - `/verisight` (added 2026-12-04, WAICY 2026, team: Hassan Sultan and Yousef): one line, the
   Predict / Challenge / Correct bullets, stack, the note that the live workstation runs untrained
   weights, links. **No performance numbers** until Yousef confirms them: the repo marks the report's
