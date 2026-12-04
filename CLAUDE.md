@@ -66,6 +66,31 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
 - **Fonts, self-hosted woff2 (all SIL OFL):** Instrument Sans (headings), IBM Plex Sans (body), IBM Plex Mono (standalone metrics)
 - **onnxruntime-web**: phase v3 only
 
+## Files: where things live (keep it small)
+
+- `src/content/`: all text. `site.ts` (English) and `site.ar.ts` (Arabic, typed against it),
+  `library*.ts`, `backdrops.ts`. Pages and components never hard-code copy.
+- `src/pages/`: one file per page. `src/pages/ar/<page>.astro` only renders the English page.
+- `src/components/`: home-page sections and shared parts. `src/layouts/Base.astro`: page frame,
+  header, menus, footer.
+- `src/lib/`: browser code, one folder per feature. `scene/`: `projectScene.ts` places and moves
+  the shapes, `objects.ts` describes and lists them, `shapes/` has one file per shape plus
+  `common.ts` (Builder, colours, themes). `status/`: `data.ts` (fetching), `reveal.ts` (dot
+  skeleton, scramble), `view.ts` (the two layouts). Also `quality/`, `vessels/`, `mizan/`.
+- `src/styles/`: `tokens.css` (colours, type, spacing) and `global.css` (shared classes).
+- `scripts/`: run by hand on the Mac (Library, CV, OG image, calibration, `presence/`).
+- `public/`: files served as they are.
+
+Rules (Yousef 2026-12-04: "so it doesn't grow out of control"):
+- A new project touches: its content in `site.ts` + `site.ar.ts` (incl. `projectPages`), its page +
+  `ar/` twin, `Base.astro` `extra` menu links, `public/sitemap.xml`. A new 3D shape is its own
+  `shapes/<name>.ts`, exported from `objects.ts`.
+- Aim for files under ~400 lines; past that, split by job.
+- Search for an existing helper, class or label before adding one. Delete dead code (unused
+  layouts, labels, branches) as soon as it's dead; git keeps the history.
+- Clean-ups never change what the site looks like. Prove it: type-check with `--noUnusedLocals`,
+  and compare moved code line by line. Don't move CSS between files without a visual check.
+
 ---
 
 ## Design system
@@ -145,7 +170,7 @@ Demos run only when the visitor acts (press, drag, toggle); nothing on them anim
   preloaders over 1s); Yousef asked for them to compare.** Once he picks, delete the other layout.
   Labels PROPOSED. "Next repos I'm aiming for": not added (needs Yousef's list).
   Online / Away / Offline (the summary dot) = Yousef's laptop: a launchd job writes {time, idle
-  seconds} to a secret Gist every 7 minutes while awake (tools/presence/README.md). Online = check-in
+  seconds} to a secret Gist every 7 minutes while awake (scripts/presence/README.md). Online = check-in
   within ~9.5 min and idle < 10 min; Away = idle 10+ min; Offline = no recent check-in. Codeforces'
   API lastOnlineTimeSeconds lags by up to an hour, so it is NOT used (tried 2026-12-04).
 - `/verisight` (added 2026-12-04, WAICY 2026, team: Hassan Sultan and Yousef): one line, the
@@ -235,7 +260,8 @@ Sunset is used, so `public/ascii/NOTICE` with its photo credit must stay).
 Fetched **at build time** from the public API (`user.info`, `user.rating`, `user.status`)
 for the handle in CONTENT.md and written to `src/data/codeforces.json`.
 If the API fails, the build must **not** fail: fall back to the last committed JSON.
-Never fetch Codeforces from the visitor's browser.
+Never fetch Codeforces from the visitor's browser. **Exception:** `/status` fetches GitHub, Codeforces and the
+laptop status live in the browser (Yousef asked for a live dashboard, 2026-12-04).
 
 ## SEO and meta
 
