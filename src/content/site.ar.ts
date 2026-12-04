@@ -343,10 +343,10 @@ export const ui: Ui = {
   // PROPOSED translation (2026-12-04)
   status: {
     heading: 'الحالة',
-    intro: 'ما أعمل عليه الآن، مباشرةً من GitHub وCodeforces.',
-    loading: 'جارٍ التحميل…',
-    updated: 'آخر تحديث {t}',
-    stale: 'نسخة محفوظة من {t}',
+    description: 'إحصاءات يوسف الشريف المباشرة من GitHub وCodeforces.',
+    loading: 'إحصاءات مباشرة (جارٍ التحميل…)',
+    updated: 'إحصاءات مباشرة (آخر تحديث {t})',
+    stale: 'إحصاءات مباشرة (نسخة محفوظة من {t})',
     failed: 'تعذّر الوصول إلى {site} الآن.',
     retry: 'حاول مجددًا',
     refresh: 'تحديث',
