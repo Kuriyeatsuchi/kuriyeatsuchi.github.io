@@ -18,7 +18,7 @@
  * - Beyond the Streak has three designs: two bars (users +23%, bookings +8%), a stacked
  *   column of the three plan parts ($81M, $16M, $23M), and two lines that drift apart
  *   (+23% vs +8%). Hovering its row raises the bars.
- * - VeriSight AI (computers only) has three designs: a chest X-ray as a 3D ribcage (each rib an
+ * - VeriSight AI has three designs: a chest X-ray as a 3D ribcage (each rib an
  *   arc that curves round from the spine, with faint lungs inside and one small bright patch
  *   of suspected evidence), the model's 32 x 32 evidence map as a grid lifted where the
  *   evidence is strongest, and the recovery network's 520-64-32-10 layers as blocks of dots
