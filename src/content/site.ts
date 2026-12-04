@@ -112,6 +112,7 @@ export interface Retina {
   limitations: string | null;
   stack: readonly string[];
   repoUrl: string | null;
+  liveAppUrl: string | null;
   disclaimer: string;
 }
 
@@ -138,6 +139,7 @@ export const retina: Retina = {
   // TODO(content): confirm PyTorch before adding it to the stack
   stack: ['Python', 'OpenCV', 'NumPy', 'scikit-learn'],
   repoUrl: 'https://github.com/Kuriyeatsuchi/retinal-image-quality-sorter',
+  liveAppUrl: 'https://retinal-image-quality-sorter.streamlit.app',
   disclaimer: 'Research and education only. Not a medical device.',
 };
 
@@ -332,6 +334,7 @@ export const ui = {
     stage2: 'Stage 2, grading',
     stack: 'Stack',
     code: 'Code on GitHub',
+    liveApp: 'Live app',
   },
   // Heading from CLAUDE.md; field labels from CONTENT.md; platform names as plain text.
   cp: {

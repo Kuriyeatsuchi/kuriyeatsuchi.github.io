@@ -75,7 +75,14 @@ const samples = [
         }
 
         <p class="block dim">{retina.disclaimer}</p>
-        {retina.repoUrl && <ul class="links"><li><a href={retina.repoUrl}>{ui.retina.code}</a></li></ul>}
+        {
+          (retina.liveAppUrl || retina.repoUrl) && (
+            <ul class="links">
+              {retina.liveAppUrl && <li><a href={retina.liveAppUrl}>{ui.retina.liveApp}</a></li>}
+              {retina.repoUrl && <li><a href={retina.repoUrl}>{ui.retina.code}</a></li>}
+            </ul>
+          )
+        }
       </div>
     </header>
 
