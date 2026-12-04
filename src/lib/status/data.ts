@@ -315,7 +315,7 @@ export function loadCodeforces(handle: string, force = false): Promise<Loaded<Co
 
 /**
  * Yousef's laptop writes {"at": time, "idle": seconds since last keyboard/mouse input} to a secret
- * Gist every 7 minutes while it is awake (tools/presence/). `seen` is GitHub's own updated_at, so a
+ * Gist every 7 minutes while it is awake (scripts/presence/). `seen` is GitHub's own updated_at, so a
  * wrong laptop clock can't fake it.
  */
 export interface Presence {
