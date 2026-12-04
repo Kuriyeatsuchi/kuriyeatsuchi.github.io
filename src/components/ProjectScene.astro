@@ -66,12 +66,13 @@ const { ui } = content(lang);
     display: none;
   }
 
-  /* Focus mode (phones): everything but the shapes fades back and stops taking taps, so a
-     tap anywhere on the page leaves focus mode. */
+  /* Focus mode: everything but the shapes fades back and stops taking taps or clicks, so a
+     tap or click anywhere on the page leaves focus mode. */
   :global(html[data-scene-focus] main > :not([data-project-scene], [data-scene-done], [data-eye-result])),
   :global(html[data-scene-focus] .site-header),
   :global(html[data-scene-focus] .site-footer),
-  :global(html[data-scene-focus] .starfield) {
+  :global(html[data-scene-focus] .starfield),
+  :global(html[data-scene-focus] .ascii-backdrop) {
     opacity: 0.15;
     pointer-events: none;
   }
@@ -86,7 +87,8 @@ const { ui } = content(lang);
   :global(main > *),
   :global(.site-header),
   :global(.site-footer),
-  :global(.starfield) {
+  :global(.starfield),
+  :global(.ascii-backdrop) {
     transition: opacity 250ms ease;
   }
 
