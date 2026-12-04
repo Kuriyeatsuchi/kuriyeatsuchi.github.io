@@ -6,8 +6,9 @@
  *   empty spot on the page. The scene moves, scales and (when the visitor drags it)
  *   rotates the outer `group`; the object animates its own `inner` group.
  * - Mizan has three designs it can switch between: 15 rising trend lines (rates spread
- *   across the 0.24 to 0.49 °C per decade range in CONTENT.md, order illustrative), a globe
- *   of points, and a 20 x 20 grid of tests where 5% light up (a fair test's false alarms).
+ *   across the 0.24 to 0.49 °C per decade range in CONTENT.md, order illustrative), the
+ *   step-vs-trend check (one illustrative record with a straight line in front and two levels
+ *   jumping at 2001 behind), and a 20 x 20 grid of tests where 5% light up (a fair test's false alarms).
  *   Hovering its project row straightens the trend lines.
  * - The eye is a close-up iris made only of dots: about 200 wavy radial fibres of mixed
  *   brightness (a few dark ones read as crypts), a crisp pupil edge, a zigzag collarette a little
@@ -247,19 +248,46 @@ export function makeTrend(pointSize: number): SceneObject {
   const base = t.positions.slice();
   const trend = t.build(pointSize, materials);
 
-  // Design 1: a globe with one bright patch facing the viewer.
-  const gl = new Builder();
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const dir = [0, 0.26, 0.966];
-  for (let i = 0; i < 1000; i++) {
-    const y = 1 - ((i + 0.5) / 1000) * 2;
-    const rr = Math.sqrt(1 - y * y);
-    const x = Math.cos(i * golden) * rr;
-    const z = Math.sin(i * golden) * rr;
-    const near = x * (dir[0] as number) + y * (dir[1] as number) + z * (dir[2] as number) > Math.cos(0.3);
-    gl.point(x * 0.95, y * 0.95, z * 0.95, near ? TEXT : z > 0 ? MID : DIM);
+  // Design 1: the step-vs-trend check. One record of yearly values since 1981 (illustrative),
+  // and the two explanations Mizan compares: a straight line (in front) and two flat levels with
+  // one jump at 2001, NASA's data-source change (behind). The years sit between them, so the two
+  // fits pull apart as the object turns.
+  const st = new Builder();
+  const YEARS = 44;
+  const SPLIT = 20; // 1981 + 20 = 2001
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (let k = 0; k < YEARS; k++) {
+    xs.push(-0.95 + (1.9 * k) / (YEARS - 1));
+    ys.push((k < SPLIT ? -0.5 : 0.42) + g() * 0.22);
   }
-  const globe = gl.build(pointSize, materials);
+  xs.forEach((x, k) => st.point(x, ys[k] as number, 0, MID));
+  // Least-squares line through the years.
+  const mx = xs.reduce((a, v) => a + v, 0) / YEARS;
+  const my = ys.reduce((a, v) => a + v, 0) / YEARS;
+  let sxy = 0;
+  let sxx = 0;
+  xs.forEach((x, k) => {
+    sxy += (x - mx) * ((ys[k] as number) - my);
+    sxx += (x - mx) ** 2;
+  });
+  const slope = sxy / sxx;
+  for (let i = 0; i <= 90; i++) {
+    const x = -0.95 + (1.9 * i) / 90;
+    st.point(x, my + slope * (x - mx), 0.28, LIGHT);
+  }
+  // The two levels and the jump between them.
+  const mean = (a: number[]): number => a.reduce((t, v) => t + v, 0) / a.length;
+  const lo = mean(ys.slice(0, SPLIT));
+  const hi = mean(ys.slice(SPLIT));
+  const xSplit = ((xs[SPLIT - 1] as number) + (xs[SPLIT] as number)) / 2;
+  for (let i = 0; i <= 90; i++) {
+    const x = -0.95 + (1.9 * i) / 90;
+    st.point(x, x < xSplit ? lo : hi, -0.28, TEXT);
+  }
+  for (let i = 1; i < 14; i++) st.point(xSplit, lo + ((hi - lo) * i) / 14, -0.28, TEXT);
+  st.edge(-1, -0.95, -0.4, 1, -0.95, -0.4, -1, -0.95, -0.4, -1, 0.9, -0.4);
+  const step = st.build(pointSize, materials);
 
   // Design 2: 400 tests on pure noise, 5% light up (a fair test's false alarms).
   const gr = new Builder();
@@ -272,7 +300,7 @@ export function makeTrend(pointSize: number): SceneObject {
   }
   const grid = gr.build(pointSize * 1.3, materials);
 
-  const s = shell([trend.group, globe.group, grid.group], materials);
+  const s = shell([trend.group, step.group, grid.group], materials);
   let noise = 1;
   const apply = (): void => {
     for (let i = 0; i < resid.length; i++) trend.positions[i * 3 + 1] = (base[i * 3 + 1] as number) + (resid[i] as number) * noise;
