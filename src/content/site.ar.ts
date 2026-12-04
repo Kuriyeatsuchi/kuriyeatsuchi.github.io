@@ -364,6 +364,7 @@ export const ui: Ui = {
     codeforces: 'Codeforces',
     openPrs: 'طلبات الدمج المفتوحة',
     mergedPrs: 'طلبات الدمج المقبولة',
+    mergedSummary: '{n} مقبولة في {r} مستودعات',
     mergedInto: 'دُمجت في',
     latestMerged: 'أحدث المقبولة',
     opened: 'فُتح {t}',
