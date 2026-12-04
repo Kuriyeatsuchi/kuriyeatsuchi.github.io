@@ -22,8 +22,7 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
    (`scripts/calibrate_quality.py`).
 4. **No brand logos or mascots** (Duolingo owl, NASA, SDAIA, KAUST, Mawhiba, etc.).
    Write organization names as plain text only.
-5. **Claude writes all modules**, including `src/lib/vessels/` (space colonization),
-   `src/lib/graph/` (pathfinding animation) and `src/lib/quality/` (image quality metrics).
+5. **Claude writes all modules** (e.g. `src/lib/vessels/`, `src/lib/quality/`).
    Every algorithm file starts with a short plain-English comment explaining how it works.
 6. **Small changes.** One feature per commit, with a clear commit message. Briefly explain what
    you changed and why. Don't rewrite files I didn't ask about.
@@ -38,33 +37,30 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
 
 ## Languages (English and Arabic)
 
-- English at `/…`, Arabic at `/ar/…` (Yousef asked for it, 2026-11-24). `src/pages/ar/*.astro` only
-  render the English page file; components read the language with `langOf(Astro.url)` and their
-  text with `content(lang)` from `src/content/i18n.ts`. Browser scripts use `pageLang()`.
-- Arabic text lives in `src/content/site.ar.ts` and `src/content/library.ar.ts`, typed against the
-  English, so a missing field is a type error. Same facts and numbers as the English; it is a
-  translation, so it is PROPOSED until Yousef approves it.
-- Internal links go through `localize()` (the `L()` helper in components). Use logical CSS
-  (`margin-inline-start`, `inset-inline-end`, `text-align: start`) so the Arabic pages mirror.
-- Arabic uses system Arabic fonts; letter-spacing is forced to 0 on Arabic text.
+- English at `/…`, Arabic at `/ar/…`. `src/pages/ar/*.astro` only render the English page file;
+  components read the language with `langOf(Astro.url)` and their text with `content(lang)` from
+  `src/content/i18n.ts`. Browser scripts use `pageLang()`.
+- Arabic text lives in `src/content/site.ar.ts` and `library.ar.ts`, typed against the English, so a
+  missing field is a type error. Same facts and numbers; it is a translation, so PROPOSED until approved.
+- Internal links go through `localize()` (the `L()` helper). Use logical CSS (`margin-inline-start`,
+  `inset-inline-end`, `text-align: start`) so Arabic pages mirror. Arabic uses system Arabic fonts;
+  letter-spacing is forced to 0 on Arabic text.
 
 ## Hosting (GitHub Pages, static only)
 
-- Custom apex domain: `yousefalsharif.me`. `public/CNAME` must contain exactly `yousefalsharif.me`.
+- Custom apex domain `yousefalsharif.me`; `public/CNAME` must contain exactly that.
 - **Static output only**: no server, no API routes, no SSR, no serverless functions.
-- Deploy with GitHub Actions (`withastro/action` + `actions/deploy-pages`).
-  Pages source = "GitHub Actions". HTTPS enforced.
-- A second scheduled workflow (cron, once daily) rebuilds the site to refresh Codeforces stats.
+- Deploy: GitHub Actions on push to `main` (`.github/workflows/deploy.yml`). HTTPS enforced.
 - Analytics: GoatCounter (cookieless, script tag only). Code: see CONTENT.md.
 
 ## Stack
 
-- **Astro** (static output) + **TypeScript strict**
-- **three.js**, plain (no React/R3F), loaded on idle by `src/components/ProjectScene.astro`
-- **GSAP ScrollTrigger** + **Lenis** for scroll. Scroll must feel native. Never hijack it.
-- **Plain CSS with custom properties.** No Tailwind, no UI kits.
-- **Fonts, self-hosted woff2 (all SIL OFL):** Instrument Sans (headings), IBM Plex Sans (body), IBM Plex Mono (standalone metrics)
-- **onnxruntime-web**: phase v3 only
+- **Astro** (static output) + **TypeScript strict**; **three.js**, plain (no React/R3F), loaded on
+  idle by `src/components/ProjectScene.astro`.
+- **Plain CSS with custom properties.** No Tailwind, no UI kits. Scroll is native; never hijack it.
+- **Fonts, self-hosted woff2 (SIL OFL):** Instrument Sans (headings), IBM Plex Sans (body),
+  IBM Plex Mono (standalone metrics).
+- Allowed if needed later: GSAP ScrollTrigger + Lenis (scroll), onnxruntime-web (phase v3).
 
 ## Files: where things live (keep it small)
 
@@ -76,7 +72,8 @@ All facts come from `CONTENT.md`. This file covers how to build the site.
 - `src/lib/`: browser code, one folder per feature. `scene/`: `projectScene.ts` places and moves
   the shapes, `objects.ts` describes and lists them, `shapes/` has one file per shape plus
   `common.ts` (Builder, colours, themes). `status/`: `data.ts` (fetching), `reveal.ts` (dot
-  skeleton, scramble), `view.ts` (the two layouts). Also `quality/`, `vessels/`, `mizan/`.
+  skeleton, scramble), `view.ts` (the two layouts). Also `quality/`, `vessels/`, `mizan/`,
+  and `random.ts` (the one seeded random generator).
 - `src/styles/`: `tokens.css` (colours, type, spacing) and `global.css` (shared classes).
 - `scripts/`: run by hand on the Mac (Library, CV, OG image, calibration, `presence/`).
 - `public/`: files served as they are.
@@ -97,30 +94,24 @@ Rules (Yousef 2026-12-04: "so it doesn't grow out of control"):
 
 ```
 --bg:        #0B0D12   near-black navy
---surface:   #12151C   cards / raised areas
+--surface:   #12151C   raised areas
 --text:      #E8E6E1   off-white
 --text-dim:  #9A9890   secondary text (must still pass WCAG AA on --bg)
 --accent:    #F08A4B   fundus amber, the ONLY accent color
 --glow:      #5CC8FF   cyan, used ONLY for vessels / graph edges inside the 3D scene
 ```
 
-- **Always dark** (Yousef, 2026-12-03): the light/dark button was removed; light mode looked wrong with
-  the ASCII art background. The light-mode token blocks in `tokens.css` are unused leftovers.
-- **Themes** (Yousef, 2026-11-24): the moon's hover menu "Themes" (computers only for now)
-  sets `data-theme`: Default (the palette above, always first), Frost, Aurora or Ember (the last two
-  added 2026-12-03). `tokens.css` has a block for each combination: light (bg `#F4F2ED`, accent
-  `#A84C17`), Frost dark (accent `#38BDF8`, cool white text, faint ice-tinted borders, no blur or glow),
-  Frost light (bg `#F3F6F9`, accent `#0369A1`), Aurora dark (accent `#34D399`) and light (bg `#F2F6F3`,
-  accent `#065F46`), Ember dark (accent `#F87171`) and light (bg `#F7F3F2`, accent `#B91C1C`).
-  Hovering a colour in the menu shows its backgrounds as small previews beside it (see the ASCII art
-  background below); picking one sets the theme and the background. Both choices are saved in localStorage ('theme', and 'art-<theme>' for the background) and fire `themechange`. An old saved 'mode' is cleared on load.
-  Never hard-code a colour in a page: use a token, and anything drawn in canvas or WebGL must redraw
-  on `themechange` (the 3D objects recolour through `setSceneTheme`).
-
-- IBM Plex Mono ONLY for standalone metrics: HCGCC headline numbers, timeline dates and training dates.
-  Digits inside sentences, headings, bullets and the hero lines use the normal body/heading font.
-- Reading width max ~720px. Generous spacing. Left-aligned text.
-- Text contrast passes WCAG AA (4.5:1) everywhere.
+- **Always dark** (Yousef, 2026-12-03). Light mode was removed; an old saved 'mode' is cleared on load.
+- **Themes** (computers only for now): the moon's hover menu "Themes" sets `data-theme`: Default
+  (the palette above, always first), Frost (accent `#38BDF8`, cool white text, faint ice-tinted
+  borders, no blur or glow), Aurora (`#34D399`) or Ember (`#F87171`); one block each in `tokens.css`.
+  Hovering a theme previews its backgrounds; picking one sets theme and background. Saved in
+  localStorage ('theme', 'art-<theme>'); both fire `themechange`.
+  Never hard-code a colour in a page: use a token. Anything drawn in canvas or WebGL redraws on
+  `themechange` (the 3D objects recolour through `setSceneTheme`).
+- IBM Plex Mono ONLY for standalone metrics (HCGCC headline numbers, timeline and training dates).
+  Digits inside sentences, headings, bullets and the hero lines use the body/heading font.
+- Reading width max ~720px. Generous spacing. Left-aligned text. Contrast passes WCAG AA (4.5:1).
 
 **Banned:** gradients on text or backgrounds, glassmorphism/frosted cards, glowing card borders,
 emoji in headings, custom cursors, cursor trails, typewriter effects, preloaders longer than 1s,
@@ -134,7 +125,6 @@ a pill/badge or label above the headline, hype words, centered layouts, fake rev
 tiny all-caps labels, icon boxes, cards, bouncing/bouncy animation.
 
 **Main button:** the hero says what I do, and "View work" is the only filled button.
-The three project objects in the hero may move (the one-bright-moment rule was dropped 2026-11-23).
 Amber is for links, the main button and focus states only.
 
 ---
@@ -142,126 +132,107 @@ Amber is for links, the main button and focus states only.
 ## Site structure
 
 `/` (home):
-1. **Hero**: name, tagline, 3 proof chips, buttons "View work" and "Download CV",
-   and the three project objects (see 3D concept)
+1. **Hero**: name, tagline, 3 proof chips, "View work" and "Download CV", and the project objects
 2. **Projects**: a short list; each row links to that project's page
-3. **Competitive Programming**: Codeforces rating chart, solved-by-tag, USACO badge, problem write-ups
+3. **Competitive Programming**: problem write-ups, Codeforces profile, USACO (shown only once a
+   write-up exists)
 4. **Achievements**: short timeline, only the items listed in CONTENT.md
 5. **About + Contact**: headshot, short bio, email (obfuscated, never plain text in HTML), GitHub, LinkedIn, CV
 
-One page per project, each with the full content from CONTENT.md and one live demo.
-Demos run only when the visitor acts (press, drag, toggle); nothing on them animates by itself.
-- `/retina`: case study (problem, pipeline, data statement, results, limitations, disclaimer)
-  + the stage-1 quality gate (`src/lib/quality/`): three example photos or the visitor's own, with
-  limits calibrated on the project's 1,450 clinician-graded photos (98.5% pass).
-- `/mizan`: the bullets + a false-alarm lab: pure-noise series, plain trend line vs
-  autocorrelation-corrected Mann-Kendall, simulated in the browser (`src/lib/mizan/`).
-- `/hcgcc`: the case, the plan, the 3 headline numbers, team credit, deck + a plan builder
-  (switch the three parts on to build the modeled FY2029 revenue).
-- `/status` (added 2026-12-04, prototype, computers only: the menu link is hidden under 768px):
-  Yousef's live GitHub and Codeforces activity, fetched in the visitor's browser from the public
-  APIs (src/lib/status/; no keys, 5-minute localStorage cache, saved copy shown if a fetch fails).
-  GitHub: open PRs, merged PRs and the repos they went into (his own repos left out). Codeforces:
-  rating, max, contests, rating sparkline, last contest (place, change, problems solved, linking to
-  the submissions, i.e. the code), latest 5 submissions. Two layouts to compare (one Mode button
-  with two dots, a faint note names the mode; ?layout=cards): Board = status summary + 30-day activity strips + sections split by
-  hairlines; Cards = Yousef's two rectangular cards, a dot skeleton for 2 s, then the dots dissolve
-  and numbers flicker into place. **Cards and the 2 s skeleton break the Banned list (cards,
-  preloaders over 1s); Yousef asked for them to compare.** Once he picks, delete the other layout.
-  Labels PROPOSED. "Next repos I'm aiming for": not added (needs Yousef's list).
-  Online / Away / Offline (the summary dot) = Yousef's laptop: a launchd job writes {time, idle
-  seconds} to a secret Gist every 7 minutes while awake (scripts/presence/README.md). Online = check-in
-  within ~9.5 min and idle < 10 min; Away = idle 10+ min; Offline = no recent check-in. Codeforces'
-  API lastOnlineTimeSeconds lags by up to an hour, so it is NOT used (tried 2026-12-04).
-- `/verisight` (added 2026-12-04, WAICY 2026, team: Hassan Sultan and Yousef): one line, the
-  Predict / Challenge / Correct bullets, stack, the note that the live workstation runs untrained
-  weights, links. **No performance numbers** until Yousef confirms them: the repo marks the report's
-  benchmark values "team-reported, unverified". No demo yet. Copy is PROPOSED (CONTENT.md "Project 4").
-
+One page per project, with the full content from CONTENT.md and one live demo. Demos run only when
+the visitor acts (press, drag, toggle); nothing on them animates by itself.
 Charts are SVG or canvas built from numbers in CONTENT.md only.
-
-`/404`: simple, on-brand.
+- `/retina`: case study + the stage-1 quality gate (`src/lib/quality/`): three example photos or the
+  visitor's own, limits calibrated on the project's 1,450 clinician-graded photos (98.5% pass).
+- `/mizan`: the bullets + a false-alarm lab (pure noise, plain trend line vs
+  autocorrelation-corrected Mann-Kendall, simulated in the browser, `src/lib/mizan/`).
+- `/hcgcc`: the case, the plan, the 3 headline numbers, team credit, deck + a plan builder.
+- `/verisight` (WAICY 2026, team: Hassan Sultan and Yousef): one line, Predict / Challenge /
+  Correct bullets, stack, the note that the live workstation runs untrained weights, links.
+  **No performance numbers** until Yousef confirms them (the repo marks them "team-reported,
+  unverified"). No demo yet. Copy PROPOSED (CONTENT.md "Project 4").
+- `/status` (prototype, computers only: menu link hidden under 768px): live GitHub and Codeforces
+  activity, fetched in the visitor's browser from public APIs (`src/lib/status/`; no keys; cached in
+  localStorage; saved copy shown if a fetch fails). GitHub: open PRs, merged PRs and their repos
+  (own repos left out). Codeforces: rating, max, contests, rating graph, last contest (place, change,
+  solved problems linking to the code), latest 5 submissions. Two layouts via one Mode button
+  (?layout=cards): Board (status line, 30-day activity strips, hairline sections) and Cards (two
+  cards, 2 s dot skeleton, numbers flicker in). **Cards and the 2 s skeleton break the Banned list;
+  Yousef asked for them to compare. Once he picks, delete the other layout.** Labels PROPOSED.
+  "Next repos I'm aiming for" needs Yousef's list.
+  Online / Away / Offline comes from Yousef's laptop (`scripts/presence/README.md`): a 7-minute
+  launchd check-in to a secret Gist with only {time, idle seconds}. Online = check-in within ~9.5 min
+  and idle < 10 min; Away = idle 10+ min; else Offline. Codeforces' `lastOnlineTimeSeconds` lags
+  up to an hour, so it is not used.
+- `/404`: simple, on-brand.
 
 ---
 
-## 3D concept (phase v2): "Three objects find their projects"
+## 3D concept: "The objects find their projects"
 
 One WebGL canvas fixed behind the home page. **All text stays real HTML; never render text
 inside the canvas.** Objects are points and lines built in code (no models).
 
-1. **Hero:** the project objects sit in empty slots beside the name and turn slowly:
-   Mizan's rising trend lines, the eye, the Beyond the Streak bars (+23% vs +8%) and, on computers
-   only, VeriSight's dotted ribcage (designs: ribcage / 32x32 evidence map / 520-64-32-10 network).
-   Phones keep exactly three shapes.
-   The eye turns toward the cursor.
-2. **Scroll:** each project row has an empty slot. As a row comes up the window, its object
-   slides from the hero into that slot. Native scroll only; the page is never moved by script.
-3. **Hover/focus a row:** Mizan's lines straighten, the pupil widens, the bars rise.
-4. **Drag:** visitors can move any object anywhere (grab the middle) or spin it (grab the edge).
-   The eye can be moved but never spun, and it doesn't turn when idle.
-   Dragging never starts on a link or button. Scrolling sends every object back home.
-5. **Over text** an object fades so the text reads as if the object were behind it.
-   **Objects never overlap**; the eye never gets pushed, the others move out of its way.
-6. **After the project list** the objects follow the visitor: each glides to a random spot
-   with no text under it. There Mizan and Beyond the Streak glitch into another design every
-   10–15 s (Mizan: trend lines / step-vs-trend at 2001 (replaced the globe, 2026-12-04) / 5%-false-alarm grid; Streak: bars / stacked $81M-$16M-$23M
-   column / users-vs-bookings lines). The eye never changes.
-7. **Idle:** after a few seconds without input, objects drift and turn very slowly.
-   The eye always follows the cursor, across the whole screen. It never changes shape (no
-   blinking or squinting: Yousef removed both); it reacts only with its pupil and gaze.
-   **The eye's look is final** (Yousef, 2026-12-04): the even dotted ball with the painted grey iris,
-   as it was before that day. A lit/veined ball, a flat dotted iris and a dotted iris on the ball
-   were all tried and rejected. Don't redesign it unless asked.
-   **Give the eye a retina photo** to run the stage-1 quality gate in the browser: the three
-   example photos sit beside it in the hero (drag one in, or tap it and it flies in), or drop
-   your own. A panel beside the eye shows the verdict. Nothing is uploaded.
-8. **Focus mode on computers** (Yousef, 2026-12-04): click an object (without dragging) and it grows
-   a little while the page fades back. Dragging it spins it (never the eye: it keeps facing you);
-   clicking it again changes its form (Mizan and Beyond the Streak: next design; the eye only widens its
-   pupil). Click anywhere else, scroll or press Esc to leave; only that object turns back to face you.
+1. **Hero:** the objects sit in empty slots beside the name and turn slowly: Mizan's rising trend
+   lines, the eye, the Beyond the Streak bars (+23% vs +8%) and, on computers only, VeriSight's
+   dotted ribcage. Phones keep exactly three shapes. The eye turns toward the cursor.
+2. **Scroll:** each project row has an empty slot; as a row comes up, its object slides from the
+   hero into it. Native scroll only; the page is never moved by script.
+3. **Hover/focus a row:** Mizan's lines straighten, the pupil widens, the bars rise, the ribcage breathes.
+4. **Drag:** move any object (grab the middle) or spin it (grab the edge). The eye can be moved but
+   never spun, and doesn't turn when idle. Dragging never starts on a link or button. Scrolling sends
+   every object back home.
+5. **Over text** an object fades so the text reads as if it were behind. **Objects never overlap**;
+   the eye never gets pushed, the others move out of its way.
+6. **After the project list** the objects follow the visitor to random spots with no text under them,
+   where Mizan and Beyond the Streak glitch into another design every 10–15 s. Designs: Mizan = trend
+   lines / step-vs-trend at 2001 / 5%-false-alarm grid; Streak = bars / stacked $81M-$16M-$23M column /
+   users-vs-bookings lines; VeriSight = ribcage / 32x32 evidence map / 520-64-32-10 network.
+7. **Idle:** objects drift and turn very slowly. The eye always follows the cursor. It never changes
+   shape (no blinking or squinting); it reacts only with its pupil and gaze.
+   **The eye's look is final** (Yousef, 2026-12-04): the even dotted ball with the painted grey iris.
+   A lit/veined ball, a flat dotted iris and a dotted iris on the ball were tried and rejected.
+   Don't redesign it unless asked.
+   **Give the eye a retina photo** to run the stage-1 quality gate: the three example photos sit beside
+   it (drag one in, or tap it), or drop your own. A panel shows the verdict. Nothing is uploaded.
+8. **Focus mode on computers:** click an object (no drag) and it grows a little while the page fades
+   back. Dragging spins it (never the eye); clicking again changes its form (the eye only widens its
+   pupil). Click elsewhere, scroll or Esc to leave.
 9. Later (not started): fly through the pupil onto the retina, Retina → Graph → Network.
 
-**Starfield:** a faint, slowly twinkling field of dots and a few small four-point sparkles
-(`src/components/StarField.astro`, 2D canvas). Phones only now: computers get the ASCII art background
-below. It must stay dim: never the focus.
+**Phones (<768px)** (Yousef's design, 2026-11-24): under the hero buttons the eye sits in the middle,
+Mizan and Beyond the Streak small in the top corners. Tap a corner shape to swap it in. Tap the middle
+shape for focus mode: the page fades back, dragging spins it (the eye too, here only), tapping plays
+its effect; leave by tapping elsewhere, Done, or scrolling off. Shapes never block scrolling outside
+focus mode and stay in the hero. **Don't change the phone version unless Yousef asks.**
 
-**ASCII art background (Yousef 2026-12-03):** on computers (a mouse and at least 768px wide) the whole
-page background is an animated ASCII Magic piece (MIT; `public/ascii/LICENSE` must stay). Phones keep the
-starfield (Yousef 2026-12-03). The site is always dark. Three pieces per theme, listed in `src/content/backdrops.ts` (first = default; the
-visitor's pick is saved as 'art-<theme>'), with still previews in `public/ascii/thumbs/`. `src/components/AsciiBackdrop.astro` plays it with
-their own player, self-hosted in `public/ascii/` (never load their script from ascii-magic.com).
-Drawn at 1 canvas pixel per CSS pixel, stretched by the pixel ratio (max 2x); each piece's own dot size at opacity 0.5,
-lowered (down to 0.2) for bright pieces so all sit at about the same darkness (measured from the canvas shortly after a piece
-starts). No solid strip behind the menu: Yousef tried it and disliked it (2026-12-04).
-`public/ascii/runtime/canvas.js` has one marked change (`opts.levels`): the tone range is measured on the
-first frame and held, so the dots don't swell and shrink as the scene changes. Keep it when updating their files.
-Their source repo: github.com/kailashsr38/ascii-magic-art
-(note: pieces/ocean-sunset.js and starry-ridge.js are under the Unsplash License, not MIT; Ocean
-Sunset is used, so `public/ascii/NOTICE` with its photo credit must stay).
+**Backgrounds.** Phones: a faint twinkling starfield (`StarField.astro`, 2D canvas), always dim.
+Computers (mouse, ≥768px): an animated ASCII Magic piece (MIT; `public/ascii/LICENSE` must stay),
+three per theme in `src/content/backdrops.ts` (first = default), stills in `public/ascii/thumbs/`,
+played by their own player self-hosted in `public/ascii/` (never load it from ascii-magic.com).
+1 canvas pixel per CSS pixel, stretched by the pixel ratio (max 2x); opacity 0.5, lowered to as little
+as 0.2 for bright pieces so all sit at about the same darkness. No solid strip behind the menu
+(tried and disliked, 2026-12-04). `public/ascii/runtime/canvas.js` has one marked change
+(`opts.levels`: tone range held from the first frame); keep it when updating their files. Source:
+github.com/kailashsr38/ascii-magic-art. `ocean-sunset.js` is under the Unsplash License, so
+`public/ascii/NOTICE` with its photo credit must stay.
 
 ## Performance and accessibility budgets
 
 - HTML text renders first; the 3D island loads after first paint.
 - LCP < 2.5s, CLS < 0.05 on Lighthouse mobile. Accessibility ≥ 95, SEO = 100.
-- 3D JS ≤ 300 KB gzipped.
-- Pixel ratio capped at 1.5. Pause the render loop when no object is on screen or the tab is hidden.
-- **Mobile (<768px)** (Yousef's design, 2026-11-24): under the hero buttons the eye sits in the
-  middle and Mizan and Beyond the Streak sit small in the top corners. Tap a corner shape to swap
-  it into the middle. Tap the middle shape for focus mode: the page fades back, dragging spins
-  the shape (the eye too, here only, while it keeps watching the finger), tapping it plays its
-  effect. Ways out: tap elsewhere, the Done button, or scroll off the shape. Shapes never block
-  scrolling outside focus mode, and stay in the hero (no follow mode).
+- 3D JS ≤ 300 KB gzipped. Pixel ratio capped at 1.5. Pause the render loop when no object is on
+  screen or the tab is hidden.
 - **`prefers-reduced-motion`:** nothing turns on its own; objects only follow scrolling.
 - Any model compressed (meshopt/Draco); textures KTX2 or WebP.
 - Full keyboard navigation and visible focus states. Meaningful `alt` text.
 
-## Codeforces data (phase v3)
+## Codeforces data
 
-Fetched **at build time** from the public API (`user.info`, `user.rating`, `user.status`)
-for the handle in CONTENT.md and written to `src/data/codeforces.json`.
-If the API fails, the build must **not** fail: fall back to the last committed JSON.
-Never fetch Codeforces from the visitor's browser. **Exception:** `/status` fetches GitHub, Codeforces and the
-laptop status live in the browser (Yousef asked for a live dashboard, 2026-12-04).
+Planned (phase v3, not built): fetch at build time (`user.info`, `user.rating`, `user.status`) into
+`src/data/codeforces.json`, falling back to the last committed JSON if the API fails, plus a daily
+rebuild workflow. Otherwise never fetch Codeforces from the visitor's browser. **Exception:** `/status`
+fetches GitHub, Codeforces and the laptop status live (Yousef asked for a live dashboard, 2026-12-04).
 
 ## SEO and meta
 
@@ -274,8 +245,8 @@ laptop status live in the browser (Yousef asked for a live dashboard, 2026-12-04
 
 - **v1:** complete 2D site with all real content, deployed and live. No 3D.
 - **v2 (started 2026-11-23):** the scroll-linked project objects and the per-project pages with demos.
-- **v3:** let visitors run the stage-1 quality gate on their own image (processed locally,
-  nothing uploaded anywhere) + live Codeforces stats.
+- **v3:** visitors run the stage-1 quality gate on their own image (local, nothing uploaded) + live
+  Codeforces stats.
 
 ## Definition of done (every task)
 
