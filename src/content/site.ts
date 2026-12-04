@@ -360,13 +360,13 @@ export const ui = {
     heading: 'Projects',
   },
   mizan: {
-    meta: 'NASA Space Apps 2026 team project · Nov 2026',
+    meta: 'NASA Space Apps 2026 team project', // date dropped: the year was there twice (Yousef, 2026-12-04)
     code: 'Code on GitHub',
     liveApp: 'Live app',
   },
   // PROPOSED (2026-12-04)
   verisight: {
-    meta: 'WAICY 2026 team project · Nov 2026',
+    meta: 'WAICY 2026 team project',
     code: 'Code on GitHub',
     liveApp: 'Live app',
     stack: 'Stack',
