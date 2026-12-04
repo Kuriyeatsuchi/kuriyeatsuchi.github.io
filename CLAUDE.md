@@ -166,7 +166,11 @@ inside the canvas.** Objects are points and lines built in code (no models).
    **Give the eye a retina photo** to run the stage-1 quality gate in the browser: the three
    example photos sit beside it in the hero (drag one in, or tap it and it flies in), or drop
    your own. A panel beside the eye shows the verdict. Nothing is uploaded.
-8. Later (not started): fly through the pupil onto the retina, Retina → Graph → Network.
+8. **Focus mode on computers** (Yousef, 2026-12-04): click an object (without dragging) and it grows
+   a little while the page fades back. Dragging it spins it (the eye too, still watching the cursor);
+   clicking it again changes its form (Mizan and Beyond the Streak: next design; the eye only widens its
+   pupil). Click anywhere else, scroll or press Esc to leave; only that object turns back to face you.
+9. Later (not started): fly through the pupil onto the retina, Retina → Graph → Network.
 
 **Starfield:** a faint, slowly twinkling field of dots and a few small four-point sparkles
 (`src/components/StarField.astro`, 2D canvas). Phones only now: computers get the ASCII art background

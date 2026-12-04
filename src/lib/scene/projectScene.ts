@@ -19,6 +19,12 @@
  * - Idle: after a few seconds without input, objects drift and turn very slowly.
  * - The eye always follows the cursor (hovering its project row widens the pupil). Its shape
  *   never changes; it reacts with its pupil.
+ * - Focus mode on computers: click an object (without dragging it) and it grows a little
+ *   while the rest of the page fades back. Dragging it then spins it (the eye too, while it
+ *   keeps watching the cursor), and clicking it again changes its form: Mizan and Beyond the
+ *   Streak glitch into their next design, and the eye, which never changes shape, widens its
+ *   pupil. Clicking anywhere else, scrolling or pressing Esc leaves focus mode, and the
+ *   object turns back to face the visitor.
  * - Give the eye a retina photo and it runs the stage-1 quality gate on it, right in the
  *   browser (src/lib/quality/real.ts); a small panel beside the eye shows the verdict.
  *   Three example photos sit in the hero: drag one onto the eye, or tap it and it flies in.
@@ -86,6 +92,10 @@ interface Body {
   rel: { x: number; y: number; s: number; set: boolean };
   /** Phones: Mizan's lines held straight by a tap. */
   pressed: boolean;
+  /** Computers: grows a little while in focus mode (1 = normal size). */
+  zoom: number;
+  /** Turn back to face the visitor (after leaving focus mode on a computer). */
+  unspin: boolean;
 }
 
 /** True for an element that directly holds visible text (or is a control or image). */
@@ -160,6 +170,8 @@ export function mount(canvas: HTMLCanvasElement): void {
       sepY: 0,
       rel: { x: 0, y: 0, s: 0, set: false },
       pressed: false,
+      zoom: 1,
+      unspin: false,
     };
   });
   const shapeArea = document.querySelector<HTMLElement>('.hero__slots');
@@ -168,6 +180,7 @@ export function mount(canvas: HTMLCanvasElement): void {
   const role: Record<Key, 'main' | 'left' | 'right'> = { retina: 'main', mizan: 'left', hcgcc: 'right' };
   const mainKey = (): Key => KEYS.find((k) => role[k] === 'main') ?? 'retina';
   let focus = false;
+  let focusKey: Key | null = null; // computers: the object in focus mode (phones use the middle one)
   const doneBtn = document.querySelector<HTMLButtonElement>('[data-scene-done]');
   const projects = document.getElementById('projects');
 
@@ -246,6 +259,8 @@ export function mount(canvas: HTMLCanvasElement): void {
     if (target instanceof Element && target.closest(INTERACTIVE)) return false;
     const h1 = hit(x, y);
     if (!h1) return false;
+    // Computers in focus mode: only the object in focus can be grabbed (a click elsewhere leaves).
+    if (focus && !isNarrow() && h1.body.key !== focusKey) return false;
     // The eye can be moved but never spun; other objects spin when grabbed near the edge.
     const spin = focus || (h1.body.key !== 'retina' && h1.d >= h1.body.radius * 0.6);
     drag = { body: h1.body, mode: spin ? 'rotate' : 'move', x, y, id };
@@ -282,41 +297,53 @@ export function mount(canvas: HTMLCanvasElement): void {
     old.rot.y = 0;
     wake();
   };
-  /** Focus mode on the eye: the finger is something to watch, so touching off it doesn't leave. */
-  const eyeFocus = (): boolean => focus && mainKey() === 'retina';
-  const enterFocus = (): void => {
+  /** Focus mode on the eye (phones): the finger is something to watch, so touching off it doesn't leave. */
+  const eyeFocus = (): boolean => focus && isNarrow() && mainKey() === 'retina';
+  /** The object in focus mode: the middle shape on phones, the clicked one on computers. */
+  const focused = (): Body | null =>
+    !focus ? null : isNarrow() ? mainBody() : (bodies.find((b) => b.key === focusKey) ?? null);
+  const enterFocus = (key: Key | null = null): void => {
     if (focus) return;
     focus = true;
+    focusKey = key;
     document.documentElement.dataset.sceneFocus = '';
-    if (doneBtn) doneBtn.hidden = false;
+    if (doneBtn && isNarrow()) doneBtn.hidden = false;
     wake();
   };
   const exitFocus = (): void => {
     if (!focus) return;
+    const was = focused();
     focus = false;
+    focusKey = null;
     delete document.documentElement.dataset.sceneFocus;
     if (doneBtn) doneBtn.hidden = true;
     endDrag();
-    returning = true; // spin back home
-    pointerX = -1;
-    pointerY = -1;
+    if (isNarrow()) {
+      returning = true; // spin back home
+      pointerX = -1;
+      pointerY = -1;
+    } else if (was) {
+      was.unspin = true; // computers: only the focused object turns back; the others stay put
+    }
     wake();
   };
-  // A tap on the middle shape while in focus mode plays its effect.
+  // A tap on the shape in focus mode plays its effect. On computers a click changes its form.
   const play = (b: Body): void => {
-    if (b.key === 'mizan') b.pressed = !b.pressed;
-    else if (b.key === 'hcgcc') startGlitch(b, (b.design + 1) % b.obj.designCount);
-    else eye.pupilFor(1.3, 0.7);
+    if (b.key === 'retina') eye.pupilFor(1.3, 0.7);
+    else if (b.key === 'mizan' && isNarrow()) b.pressed = !b.pressed;
+    else startGlitch(b, (b.design + 1) % b.obj.designCount);
     wake();
   };
   doneBtn?.addEventListener('click', exitFocus);
 
   let tap: { x: number; y: number; t: number; id: number } | null = null;
+  let click: { x: number; y: number; t: number; id: number } | null = null; // computers
   let lookId = -1; // the finger the eye is watching in its focus mode
   window.addEventListener(
     'pointerdown',
     (e) => {
       if (e.button !== 0) return;
+      if (!isNarrow()) click = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
       if (e.pointerType !== 'mouse' && isNarrow()) {
         if (e.target instanceof Element && e.target.closest(INTERACTIVE)) return;
         tap = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
@@ -341,9 +368,24 @@ export function mount(canvas: HTMLCanvasElement): void {
   window.addEventListener(
     'pointerup',
     (e) => {
+      if (!isNarrow()) {
+        // Computers: a click (not a drag) enters focus mode, changes the form of the object
+        // in focus, or leaves focus mode when it lands anywhere else.
+        const c0 = click;
+        click = null;
+        if (!c0 || e.pointerId !== c0.id) return;
+        if (Math.hypot(e.clientX - c0.x, e.clientY - c0.y) > 6 || performance.now() - c0.t > 500) return;
+        const onControl = e.target instanceof Element && !!e.target.closest(INTERACTIVE);
+        const h1 = onControl ? null : hit(e.clientX, e.clientY);
+        if (!focus) {
+          if (h1) enterFocus(h1.body.key);
+        } else if (h1 && h1.body.key === focusKey) play(h1.body);
+        else exitFocus();
+        return;
+      }
       const t0 = tap;
       tap = null;
-      if (!t0 || e.pointerId !== t0.id || !isNarrow()) return;
+      if (!t0 || e.pointerId !== t0.id) return;
       const moved = Math.hypot(e.clientX - t0.x, e.clientY - t0.y);
       if (moved > 10 || performance.now() - t0.t > 500) return; // a drag or a long press
       const b = touchHit(e.clientX, e.clientY);
@@ -420,11 +462,15 @@ export function mount(canvas: HTMLCanvasElement): void {
       } else if (e.pointerType === 'mouse') {
         const over = e.target instanceof Element && e.target.closest(INTERACTIVE);
         const h1 = over ? null : hit(e.clientX, e.clientY);
-        document.documentElement.style.cursor = h1
-          ? h1.body.key === 'retina' || h1.d < h1.body.radius * 0.6
-            ? 'move'
-            : 'grab'
-          : '';
+        document.documentElement.style.cursor = focus
+          ? h1 && h1.body.key === focusKey
+            ? 'grab'
+            : ''
+          : h1
+            ? h1.body.key === 'retina' || h1.d < h1.body.radius * 0.6
+              ? 'move'
+              : 'grab'
+            : '';
       }
       wake();
     },
@@ -475,6 +521,7 @@ export function mount(canvas: HTMLCanvasElement): void {
 
     // Keep objects apart (from last frame's positions). The eye never moves for this, and an
     // object being dragged is only pushed when it is dragged onto the eye.
+    const inFocus = focused();
     const push = new Map<Body, { x: number; y: number }>(bodies.map((b) => [b, { x: 0, y: 0 }]));
     // (Phones skip this: their slots never overlap, and a swap passes shapes through each other.)
     for (let i = 0; i < bodies.length && !narrow; i++) {
@@ -489,7 +536,7 @@ export function mount(canvas: HTMLCanvasElement): void {
         const need = a.radius + c.radius + 16 - d;
         if (need <= 0) continue;
         const weight = (o: Body, other: Body): number =>
-          o.key === 'retina' ? 0 : drag?.body === o && other.key !== 'retina' ? 0 : 1;
+          o.key === 'retina' || o === inFocus ? 0 : drag?.body === o && other.key !== 'retina' ? 0 : 1;
         const wa = weight(a, c);
         const wc = weight(c, a);
         if (wa + wc === 0) continue;
@@ -502,7 +549,8 @@ export function mount(canvas: HTMLCanvasElement): void {
       }
     }
 
-    const idle = !reduced && clock - lastInput > 2.5 ? 1 : 0;
+    // (Computers hold still in focus mode; phones behave as before.)
+    const idle = !reduced && !(focus && !narrow) && clock - lastInput > 2.5 ? 1 : 0;
     wander = approach(wander, idle, dt, idle ? 0.35 : 1.5);
     let anyVisible = false;
     for (const b of bodies) {
@@ -553,13 +601,26 @@ export function mount(canvas: HTMLCanvasElement): void {
       let y = sy + (b.free.y - sy) * k;
       const size = ss + (b.free.size - ss) * k;
 
-      // Scrolling sends dragged objects home.
+      // Scrolling sends dragged objects home. Leaving focus mode on a computer only turns the
+      // focused object back to face the visitor.
       if (returning && drag?.body !== b) {
         b.off.x = approach(b.off.x, 0, dt, 5);
         b.off.y = approach(b.off.y, 0, dt, 5);
+        if (Math.abs(b.off.x) + Math.abs(b.off.y) > 0.5) busy = true;
+      }
+      if ((returning || b.unspin) && drag?.body !== b && (narrow || b !== inFocus)) {
+        if (b.unspin) b.rot.y = Math.atan2(Math.sin(b.rot.y), Math.cos(b.rot.y)); // the short way round
         b.rot.x = approach(b.rot.x, 0, dt, 5);
         b.rot.y = approach(b.rot.y, 0, dt, 5);
-        if (Math.abs(b.off.x) + Math.abs(b.off.y) > 0.5 || Math.abs(b.rot.x) + Math.abs(b.rot.y) > 0.005) busy = true;
+        if (Math.abs(b.rot.x) + Math.abs(b.rot.y) > 0.005) busy = true;
+        else b.unspin = false;
+      }
+
+      // Computers: the object in focus grows a little.
+      const zoomTo = !narrow && b === inFocus ? 1.3 : 1;
+      if (Math.abs(b.zoom - zoomTo) > 0.002) {
+        b.zoom = reduced ? zoomTo : approach(b.zoom, zoomTo, dt, 8);
+        busy = true;
       }
 
       // Idle drift: a slow wander and a slow turn.
@@ -576,7 +637,7 @@ export function mount(canvas: HTMLCanvasElement): void {
       if (Math.abs(b.sepX - p.x) + Math.abs(b.sepY - p.y) > 0.5) busy = true;
       x += b.sepX;
       y += b.sepY;
-      b.radius = (size / 2) * 0.82;
+      b.radius = (size / 2) * 0.82 * b.zoom;
       b.x = x;
       b.y = y;
       b.visible = size > 4 && y + b.radius > -40 && y - b.radius < h + 40 && x + b.radius > -40 && x - b.radius < w + 40;
@@ -585,14 +646,14 @@ export function mount(canvas: HTMLCanvasElement): void {
       anyVisible = true;
 
       // Auto design switch while following (never the eye).
-      if (freeMode && !reduced && b.obj.designCount > 1 && b.glitch < 0 && clock > b.nextSwitch) {
+      if (freeMode && !reduced && b !== inFocus && b.obj.designCount > 1 && b.glitch < 0 && clock > b.nextSwitch) {
         startGlitch(b, (b.design + 1) % b.obj.designCount);
         b.nextSwitch = clock + 10 + Math.random() * 5;
       }
 
       // Fade over text (checked every few frames; it reads the page layout).
       if (frameNo % 5 === 0) b.overText = textAt(x, y, b.radius, 0.6);
-      const op = narrow && focus ? (role[b.key] === 'main' ? 1 : FADED) : b.overText ? FADED : 1;
+      const op = focus ? (b === inFocus ? 1 : FADED) : b.overText ? FADED : 1;
       if (Math.abs(b.opacity - op) > 0.01) {
         b.opacity = reduced ? op : approach(b.opacity, op, dt, 6);
         busy = true;
