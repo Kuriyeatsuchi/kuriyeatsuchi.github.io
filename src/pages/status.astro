@@ -2,9 +2,8 @@
 /*
  * /status (added 2026-12-04, prototype): Yousef's live activity on GitHub and Codeforces.
  * The data is fetched in the browser (src/lib/status/), so it is live with no server. Two layouts
- * to compare, picked with the Board / Cards buttons: Board (Claude's status-page idea) and Cards
- * (Yousef's two rectangular cards with a 5-second dot skeleton). Computers only for now: the menu
- * link is hidden on phones. Labels are PROPOSED (ui.status in site.ts / site.ar.ts).
+ * to compare, switched with the Mode button: Board (Claude's status-page idea) and Cards
+ * (Yousef's two rectangular cards with a 2-second dot skeleton). On phones too since 2026-12-04. Labels are PROPOSED (ui.status in site.ts / site.ar.ts).
  * Each <template data-skel> is the shape the dots take while that part loads.
  */
 import Base from '../layouts/Base.astro';
@@ -470,8 +469,9 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
   }
 
   .st-spark {
-    width: 300px;
-    height: 80px;
+    width: min(300px, 100%);
+    height: auto;
+    aspect-ratio: 300 / 80;
   }
 
   .st-spark polyline {
@@ -583,6 +583,17 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     font-size: var(--step-3);
     line-height: 1.1;
     color: var(--text);
+  }
+
+  /* Phones: three big numbers side by side need a little less size, and the card a little less padding. */
+  @media (max-width: 480px) {
+    .st-fig-n {
+      font-size: var(--step-2);
+    }
+
+    .st-card {
+      padding: var(--space-4);
+    }
   }
 
   .st-repo-line {

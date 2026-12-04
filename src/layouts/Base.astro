@@ -213,7 +213,7 @@ const themes = [
             </li>
             <li><a href={L('/#achievements')}>{ui.nav.achievements}</a></li>
             <li><a href={L('/library')}>{ui.nav.library}</a></li>
-            <li class="nav-status"><a href={L('/status')}>{ui.nav.status}</a></li>
+            <li><a href={L('/status')}>{ui.nav.status}</a></li>
             <li><a href={L('/#contact')}>{ui.nav.contact}</a></li>
           </ul>
         </nav>
@@ -682,13 +682,6 @@ const themes = [
 
   .lang-switch:hover {
     color: var(--text);
-  }
-
-  /* Status is computers-only for now (Yousef, 2026-12-04): phones keep their menu as it was. */
-  @media (max-width: 767px) {
-    .nav-status {
-      display: none;
-    }
   }
 
   @media (max-width: 760px) {

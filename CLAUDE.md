@@ -151,7 +151,7 @@ Charts are SVG or canvas built from numbers in CONTENT.md only.
   Correct bullets, stack, the note that the live workstation runs untrained weights, links.
   **No performance numbers** until Yousef confirms them (the repo marks them "team-reported,
   unverified"). No demo yet. Copy PROPOSED (CONTENT.md "Project 4").
-- `/status` (prototype, computers only: menu link hidden under 768px): live GitHub and Codeforces
+- `/status` (prototype; phones too since 2026-12-04): live GitHub and Codeforces
   activity, fetched in the visitor's browser from public APIs (`src/lib/status/`; no keys; cached in
   localStorage; saved copy shown if a fetch fails). GitHub: open PRs, merged PRs and their repos
   (own repos left out). Codeforces: rating, max, contests, rating graph, last contest (place, change,
