@@ -31,11 +31,11 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
       </p>
       <div class="st-tools">
         <button type="button" class="st-btn st-mode" data-st-mode aria-label={`${S.layout}: ${S.layoutBoard}`}>
-          {S.layout}
           <span class="st-mode-dots" aria-hidden="true">
             <span data-dot="board" data-on="true"></span>
             <span data-dot="cards" data-on="false"></span>
           </span>
+          {S.layout}
         </button>
         <span class="st-toast small" aria-live="polite" data-st-toast></span>
       </div>
@@ -143,7 +143,8 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     text-decoration: underline;
   }
 
-  /* One Mode button; its two dots show which layout is on (Board first, Cards second). */
+  /* One Mode button; two small circles stacked to the left of the word show which layout is on
+     (top: Board, bottom: Cards). */
   .st-mode {
     display: inline-flex;
     align-items: center;
@@ -152,29 +153,45 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
 
   .st-mode-dots {
     display: inline-flex;
-    gap: 5px;
+    flex-direction: column;
+    gap: 3px;
   }
 
   .st-mode-dots span {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--border-strong);
+    border: 1px solid var(--text-dim);
+    background: transparent;
+    transition: background-color 200ms ease;
   }
 
   .st-mode-dots span[data-on='true'] {
+    border-color: var(--text);
     background: var(--text);
   }
 
   /* The faint note to the right of Mode after a click: "Board" or "Cards". */
+  /* Rises a few pixels into place as it fades in, and sinks back as it fades out. */
   .st-toast {
+    display: inline-block;
     color: var(--text-dim);
     opacity: 0;
-    transition: opacity 250ms ease;
+    transform: translateY(8px);
+    transition:
+      opacity 250ms ease,
+      transform 250ms ease;
   }
 
   .st-toast[data-show] {
     opacity: 0.75;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-toast {
+      transform: none;
+    }
   }
 
   .st-btn {
