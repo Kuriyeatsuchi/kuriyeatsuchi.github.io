@@ -206,6 +206,48 @@ export const hcgcc: Hcgcc = {
 };
 
 /* ------------------------------------------------------------------ */
+/* Project: VeriSight AI (WAICY 2026)                                  */
+/* ------------------------------------------------------------------ */
+
+export interface Verisight {
+  title: string;
+  /** The GitHub repo's own description. */
+  oneLine: string;
+  bullets: readonly string[];
+  teamCredit: string;
+  myRole: string | null;
+  /** The workstation runs untrained weights; said plainly on the page. */
+  workstationNote: string;
+  stack: readonly string[];
+  codeUrl: string | null;
+  liveAppUrl: string | null;
+  disclaimer: string;
+}
+
+// PROPOSED (2026-12-04): drawn from Yousef's VeriSight materials (CONTENT.md "Project 4"), not yet approved.
+export const verisight: Verisight = {
+  title: 'VeriSight AI',
+  oneLine:
+    'A WAICY research project exploring how AI checks the evidence behind chest X-ray predictions and decides when to reassess them.',
+  bullets: [
+    'A framework, CEVR-Net, that checks the evidence behind a medical image prediction and decides whether to reassess it, in three stages: Predict, Challenge, Correct',
+    'Predict: a shared ResNet-18 encoder with classification and localization heads gives a disease score and an evidence map',
+    'Challenge: three feature interventions suppress the context, the suspected disease evidence and a shifted control; the responses form a 520-dimensional reliability signature',
+    'Correct: a 520–64–32–10 recovery network estimates whether each reassessment would fix or introduce an error, and a cost-sensitive policy reassesses only when the expected benefit passes a calibrated threshold',
+    'Proof of concept: active tuberculosis screening on 8,260 TBX11K chest X-rays, with 1,764 held out for the final test',
+  ],
+  teamCredit: 'Team: Hassan Sultan, Yousef Alsharif',
+  myRole: null, // TODO(content): my role
+  // TODO(content): results. The report's benchmark numbers are marked unverified in the repo; Yousef will confirm them.
+  workstationNote:
+    'The live Reliability Workstation uses untrained weights: it shows how the system works, not its test results.',
+  stack: ['Python', 'PyTorch', 'Streamlit'],
+  codeUrl: 'https://github.com/Kuriyeatsuchi/VeriSight-AI',
+  liveAppUrl: 'https://verisight-ai.streamlit.app',
+  disclaimer: 'Research prototype only. Not a medical device.',
+};
+
+/* ------------------------------------------------------------------ */
 /* Competitive programming                                             */
 /* ------------------------------------------------------------------ */
 
@@ -321,6 +363,13 @@ export const ui = {
     meta: 'NASA Space Apps 2026 team project · Nov 2026',
     code: 'Code on GitHub',
     liveApp: 'Live app',
+  },
+  // PROPOSED (2026-12-04)
+  verisight: {
+    meta: 'WAICY 2026 team project · Nov 2026',
+    code: 'Code on GitHub',
+    liveApp: 'Live app',
+    stack: 'Stack',
   },
   retina: {
     // Labels and the cross-validation sentence from CONTENT.md ("Results (held-out test set)").
@@ -499,13 +548,14 @@ export type Ui = Widen<typeof ui>;
 /* ------------------------------------------------------------------ */
 
 export interface ProjectPage {
-  slug: 'mizan' | 'retina' | 'hcgcc';
+  slug: 'verisight' | 'mizan' | 'retina' | 'hcgcc';
   title: string;
   meta: string;
   line: string;
 }
 
 export const projectPages: readonly ProjectPage[] = [
+  { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine },
   { slug: 'mizan', title: mizan.title, meta: ui.mizan.meta, line: mizan.bullets[0] ?? '' },
   { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine },
   { slug: 'hcgcc', title: hcgcc.title, meta: `${hcgcc.competition} · ${hcgcc.result}`, line: hcgcc.theCase },

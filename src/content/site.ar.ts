@@ -23,8 +23,16 @@ import type {
   Retina,
   TrainingItem,
   Ui,
+  Verisight,
 } from './site';
-import { competitiveProgramming as cpEn, hcgcc as hcgccEn, identity as identityEn, mizan as mizanEn, retina as retinaEn } from './site';
+import {
+  competitiveProgramming as cpEn,
+  hcgcc as hcgccEn,
+  identity as identityEn,
+  mizan as mizanEn,
+  retina as retinaEn,
+  verisight as verisightEn,
+} from './site';
 
 export const identity: Identity = {
   ...identityEn,
@@ -51,6 +59,24 @@ export const mizan: Mizan = {
     'معايَر على بيانات محاكاة: نحو 5% إنذارات كاذبة على الضجيج الخالص، مقابل ما يصل إلى 44% لخط الاتجاه العادي',
     'في 525 اختبارًا عبر 15 منطقة في المملكة العربية السعودية، ارتفعت حرارة الهواء في المناطق الخمس عشرة كلها (من 0.24 إلى 0.49 درجة مئوية لكل عقد)، وفي 10 من 15 منطقة كان اتجاه أشعة الشمس يُفسَّر بالقدر نفسه بقفزة عند تغيير ناسا لمصدر بياناتها عام 2001',
   ],
+};
+
+// PROPOSED translation (2026-12-04). Names (VeriSight AI, CEVR-Net, ResNet-18, TBX11K) stay in Latin letters.
+export const verisight: Verisight = {
+  ...verisightEn,
+  oneLine:
+    'مشروع بحثي في WAICY يستكشف كيف يتحقق الذكاء الاصطناعي من الأدلة وراء تنبؤاته على صور الأشعة السينية للصدر، ويقرر متى يعيد التقييم.',
+  bullets: [
+    'إطار عمل اسمه CEVR-Net يتحقق من الأدلة وراء تنبؤ النموذج على الصورة الطبية ويقرر ما إذا كان سيعيد التقييم، على ثلاث مراحل: التنبؤ، ثم التحدي، ثم التصحيح',
+    'التنبؤ: مُرمِّز ResNet-18 مشترك مع رأسين للتصنيف وتحديد الموضع يعطي درجة للمرض وخريطة للأدلة',
+    'التحدي: ثلاثة تدخلات على الخصائص تحجب السياق، والأدلة المشتبه بها على المرض، ومنطقة ضابطة مُزاحة، وتُكوِّن الاستجابات بصمة موثوقية من 520 بُعدًا',
+    'التصحيح: شبكة استرداد (520–64–32–10) تقدّر ما إذا كانت كل إعادة تقييم ستصحح خطأً أو تُحدث خطأً جديدًا، وسياسة حساسة للتكلفة لا تعيد التقييم إلا حين تتجاوز الفائدة المتوقعة عتبة معايَرة',
+    'إثبات المفهوم: الكشف عن السل النشط في 8,260 صورة أشعة سينية للصدر من TBX11K، منها 1,764 صورة محجوزة للاختبار النهائي',
+  ],
+  // Arabic spelling of Hassan Sultan's name: PROPOSED, needs Yousef's check.
+  teamCredit: 'الفريق: حسن سلطان، يوسف الشريف',
+  workstationNote: 'منصة الموثوقية المباشرة تعمل بأوزان غير مدرّبة: فهي تعرض طريقة عمل النظام، لا نتائج اختباره.',
+  disclaimer: 'نموذج بحثي أولي فقط. ليس جهازًا طبيًا.',
 };
 
 export const retina: Retina = {
@@ -155,6 +181,12 @@ export const ui: Ui = {
     meta: 'مشروع فريق في NASA Space Apps ‏2026 · نوفمبر 2026',
     code: 'الكود على GitHub',
     liveApp: 'التطبيق المباشر',
+  },
+  verisight: {
+    meta: 'مشروع فريق في WAICY ‏2026 · نوفمبر 2026',
+    code: 'الكود على GitHub',
+    liveApp: 'التطبيق المباشر',
+    stack: 'الأدوات',
   },
   retina: {
     results: 'النتائج (مجموعة اختبار منفصلة)',
@@ -310,6 +342,7 @@ export const ui: Ui = {
 };
 
 export const projectPages: readonly ProjectPage[] = [
+  { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine },
   { slug: 'mizan', title: mizan.title, meta: ui.mizan.meta, line: mizan.bullets[0] ?? '' },
   { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine },
   { slug: 'hcgcc', title: hcgcc.title, meta: `${hcgcc.competition} · ${hcgcc.result}`, line: hcgcc.theCase },

@@ -11,6 +11,16 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/" />
   </url>
   <url>
+    <loc>https://yousefalsharif.me/verisight/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/verisight/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/verisight/" />
+  </url>
+  <url>
+    <loc>https://yousefalsharif.me/ar/verisight/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/verisight/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/verisight/" />
+  </url>
+  <url>
     <loc>https://yousefalsharif.me/mizan/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/mizan/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/mizan/" />
