@@ -15,6 +15,9 @@ const { ui, identity, competitiveProgramming } = content(lang);
 const S = ui.status;
 const github = identity.githubUrl.replace(/\/+$/, '').split('/').pop() ?? '';
 const codeforces = competitiveProgramming.codeforcesHandle ?? '';
+// Secret Gist that Yousef's laptop updates every 7 minutes with only {time, idle seconds}
+// (script: tools/presence/). Online = checked in within ~9.5 min; Away = idle 10+ min.
+const presenceGist = '1d51b5eebf11fbcf47fac5ea8051a30a';
 
 // Placeholder rows: [width %, height px].
 type Row = [number, number];
@@ -42,7 +45,7 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     </div>
   </header>
 
-  <section class="st section" data-status data-lang={lang} data-labels={JSON.stringify(S)} data-github={github} data-codeforces={codeforces}>
+  <section class="st section" data-status data-lang={lang} data-labels={JSON.stringify(S)} data-github={github} data-codeforces={codeforces} data-presence={presenceGist}>
     <div class="container">
       <noscript>
         <p class="dim">
@@ -279,9 +282,13 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     background: var(--border-strong);
   }
 
-  .st-dot[data-on='true'] {
+  .st-dot[data-state='online'] {
     background: var(--text);
     animation: st-blink 2.4s steps(1, end) infinite;
+  }
+
+  .st-dot[data-state='away'] {
+    background: var(--shade-3);
   }
 
   @keyframes st-blink {
@@ -291,7 +298,7 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .st-dot[data-on='true'] {
+    .st-dot[data-state='online'] {
       animation: none;
     }
   }
@@ -541,21 +548,7 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     font-size: var(--step-2);
   }
 
-  .st-seen {
-    margin-top: var(--space-1);
-  }
 
-  .st-online {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--text);
-  }
-
-  .st-online .st-dot {
-    width: 7px;
-    height: 7px;
-  }
 
   .st-figs {
     display: grid;

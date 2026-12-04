@@ -9,7 +9,7 @@
  *   submissions), one after another so Codeforces' call limit is never hit. If the last contest is
  *   older than the submissions fetched, one more call (contest.status) finds what he solved in it.
  *
- * GitHub is kept in localStorage for 5 minutes and Codeforces for 1 (for its online status), so moving around the site doesn't refetch.
+ * GitHub and Codeforces are kept in localStorage for 5 minutes and the laptop status for 1, so moving around the site doesn't refetch.
  * If a fetch fails, the last saved copy is shown with its time; if there is none, the page says
  * it couldn't reach that site.
  */
@@ -70,8 +70,6 @@ export interface CodeforcesData {
   rating: number | null;
   maxRating: number | null;
   rank: string | null;
-  /** When Codeforces last saw him online (its profile's "Last visit"). */
-  lastOnline: number | null;
   contests: number;
   history: { time: number; rating: number }[];
   last: CfContest | null;
@@ -87,7 +85,7 @@ export interface Loaded<T> {
 }
 
 const MAX_AGE = 5 * 60 * 1000;
-const MAX_AGE_CODEFORCES = 60 * 1000; // short, so "online now" stays true
+const MAX_AGE_PRESENCE = 60 * 1000; // short, so Online / Offline stays true
 
 async function getJson(url: string, ms = 12000): Promise<unknown> {
   const ctl = new AbortController();
@@ -227,7 +225,6 @@ interface RawRatingChange {
 }
 
 interface RawUser {
-  lastOnlineTimeSeconds?: number;
   rating?: number;
   maxRating?: number;
   rank?: string;
@@ -302,7 +299,6 @@ async function loadCodeforcesFresh(handle: string): Promise<CodeforcesData> {
     rating: user?.rating ?? null,
     maxRating: user?.maxRating ?? null,
     rank: user?.rank ?? null,
-    lastOnline: user?.lastOnlineTimeSeconds ? user.lastOnlineTimeSeconds * 1000 : null,
     contests: changes.length,
     history: changes.map((c) => ({ time: c.ratingUpdateTimeSeconds * 1000, rating: c.newRating })),
     last,
@@ -312,5 +308,31 @@ async function loadCodeforcesFresh(handle: string): Promise<CodeforcesData> {
 }
 
 export function loadCodeforces(handle: string, force = false): Promise<Loaded<CodeforcesData> | null> {
-  return cached(`status-v2-codeforces-${handle}`, force, () => loadCodeforcesFresh(handle), MAX_AGE_CODEFORCES);
+  return cached(`status-v3-codeforces-${handle}`, force, () => loadCodeforcesFresh(handle));
+}
+
+/* ---------------------------------- Laptop ---------------------------------- */
+
+/**
+ * Yousef's laptop writes {"at": time, "idle": seconds since last keyboard/mouse input} to a secret
+ * Gist every 7 minutes while it is awake (tools/presence/). `seen` is GitHub's own updated_at, so a
+ * wrong laptop clock can't fake it.
+ */
+export interface Presence {
+  seen: number;
+  idle: number;
+}
+
+async function loadPresenceFresh(gist: string): Promise<Presence> {
+  const g = (await getJson(`https://api.github.com/gists/${gist}`)) as {
+    updated_at: string;
+    files?: Record<string, { content?: string }>;
+  };
+  const raw = JSON.parse(g.files?.['status.json']?.content ?? '{}') as { idle?: unknown };
+  const idle = typeof raw.idle === 'number' && raw.idle >= 0 ? raw.idle : 0;
+  return { seen: Date.parse(g.updated_at), idle };
+}
+
+export function loadPresence(gist: string, force = false): Promise<Loaded<Presence> | null> {
+  return cached(`status-v1-presence-${gist}`, force, () => loadPresenceFresh(gist), MAX_AGE_PRESENCE);
 }
