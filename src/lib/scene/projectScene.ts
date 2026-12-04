@@ -750,16 +750,11 @@ export function mount(canvas: HTMLCanvasElement): void {
     }
   }
 
-  // Light or dark page: recolour the objects and draw once more.
-  const pageTheme = (): SceneTheme => {
-    const r = document.documentElement;
-    return r.dataset.mode === 'light' ? 'light' : r.dataset.theme === 'frost' ? 'frost' : 'default';
-  };
-  // The page background, so the ball hiding the back of the eye matches it exactly.
-  const pageBg = (): string => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-  setSceneTheme(pageTheme(), pageBg());
+  // Frost tints the objects; every other theme keeps their own colours. Recolour and draw once more.
+  const pageTheme = (): SceneTheme => (document.documentElement.dataset.theme === 'frost' ? 'frost' : 'default');
+  setSceneTheme(pageTheme());
   document.addEventListener('themechange', () => {
-    setSceneTheme(pageTheme(), pageBg());
+    setSceneTheme(pageTheme());
     wake();
   });
 

@@ -341,9 +341,7 @@ export const ui = {
     status: 'Status', // PROPOSED (2026-12-04)
     achievements: 'Achievements',
     contact: 'Contact',
-    // PROPOSED (light/dark switch, read by screen readers; theme menu under the moon)
-    toLight: 'Switch to light mode',
-    toDark: 'Switch to dark mode',
+    // PROPOSED (theme menu under the moon)
     themes: 'Themes',
     themeNames: { default: 'Default', frost: 'Frost', aurora: 'Aurora', ember: 'Ember' },
     backgrounds: 'Backgrounds',

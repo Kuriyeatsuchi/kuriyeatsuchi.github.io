@@ -10,7 +10,7 @@
  * theme's first. Picking a theme or a background fires "themechange", and the piece is swapped.
  * To keep it cheap at full screen, the canvas is drawn at 1 pixel per CSS pixel and stretched by the
  * screen's pixel ratio (up to 2x), sized to cover the window like a background photo. The player pauses
- * when the art is hidden (light mode) and shows one still frame for visitors who prefer reduced
+ * when the art is hidden and shows one still frame for visitors who prefer reduced
  * motion. Opacity 0.5 keeps the text on top readable; brighter pieces are dimmed further (see `even`
  * below) so every piece sits at about the same darkness behind the text.
  * Computers only (a mouse and at least 768px wide): phones keep the starfield, as Yousef asked
@@ -144,10 +144,6 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
   }
 
   /* Computers show the art in place of the starfield; phones keep the starfield. */
-  :global(:root[data-mode='light']) .ascii-backdrop {
-    display: none;
-  }
-
   @media (hover: none), (max-width: 767px) {
     .ascii-backdrop {
       display: none;
