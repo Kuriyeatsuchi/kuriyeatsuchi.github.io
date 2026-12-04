@@ -158,11 +158,5 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     :global(:root:not([data-mode='light']) .starfield) {
       display: none;
     }
-
-    /* The menu sits on a plain strip in the page colour, so it reads over any piece. */
-    :global(:root:not([data-mode='light']) .site-header) {
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
   }
 </style>

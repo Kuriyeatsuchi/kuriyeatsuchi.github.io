@@ -189,7 +189,7 @@ visitor's pick is saved as 'art-<theme>'), with still previews in `public/ascii/
 their own player, self-hosted in `public/ascii/` (never load their script from ascii-magic.com).
 Drawn at 1 canvas pixel per CSS pixel, stretched by the pixel ratio (max 2x); each piece's own dot size at opacity 0.5,
 lowered (down to 0.2) for bright pieces so all sit at about the same darkness (measured from the canvas shortly after a piece
-starts). On computers the header sits on a solid strip in the page colour so the menu reads over any piece (Yousef 2026-12-04).
+starts). No solid strip behind the menu: Yousef tried it and disliked it (2026-12-04).
 `public/ascii/runtime/canvas.js` has one marked change (`opts.levels`): the tone range is measured on the
 first frame and held, so the dots don't swell and shrink as the scene changes. Keep it when updating their files.
 Their source repo: github.com/kailashsr38/ascii-magic-art
