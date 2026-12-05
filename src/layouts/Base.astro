@@ -33,7 +33,7 @@ const extra: Record<string, (MenuLink | null)[]> = {
     mizan.codeUrl ? { label: ui.mizan.code, href: mizan.codeUrl } : null,
   ],
   retina: [
-    { label: ui.retinaGate.heading, href: '/retina#gate' },
+    retina.liveAppUrl ? { label: ui.retina.liveApp, href: retina.liveAppUrl } : null,
     retina.repoUrl ? { label: ui.retina.code, href: retina.repoUrl } : null,
   ],
   hcgcc: [
@@ -773,7 +773,8 @@ const themes = [
     position: absolute;
     top: 100%;
     left: 50%;
-    width: min(760px, calc(100vw - 2 * var(--gutter)));
+    width: max-content; /* hugs the two columns, so the gap between them is the same everywhere */
+    max-width: calc(100vw - 2 * var(--gutter));
     padding-top: var(--space-3); /* a bridge, so moving down to the menu keeps it open */
     transform: translate(-50%, -6px);
     opacity: 0;
@@ -822,10 +823,11 @@ const themes = [
     }
   }
 
+  /* Two columns of two: VeriSight and Mizan on top, Retina and Beyond the Streak under them. */
   .projects-menu__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(2, max-content);
+    gap: var(--space-6) var(--space-7);
     list-style: none;
   }
 
@@ -882,8 +884,10 @@ const themes = [
   }
 
   .site-nav .projects-menu__all {
-    display: inline-block;
+    display: block;
+    width: fit-content;
     margin-top: var(--space-5);
+    margin-inline-start: auto; /* bottom right corner */
     font-size: var(--step--1);
   }
 
