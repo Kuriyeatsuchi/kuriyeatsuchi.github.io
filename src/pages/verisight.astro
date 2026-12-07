@@ -22,6 +22,7 @@ const { verisight, ui } = content(lang);
           {verisight.bullets.map((b) => <li>{b}</li>)}
         </ul>
         {verisight.myRole && <p class="block">{verisight.myRole}</p>}
+        {verisight.results && <p class="block">{verisight.results}</p>}
         {
           verisight.stack.length > 0 && (
             <div class="block">

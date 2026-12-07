@@ -75,6 +75,8 @@ export const verisight: Verisight = {
   ],
   // Arabic spelling of Hassan Sultan's name: PROPOSED, needs Yousef's check.
   teamCredit: 'الفريق: حسن سلطان، يوسف الشريف',
+  results:
+    'في التقييم الذي أجراه الفريق على 1,764 صورة أشعة سينية للصدر محجوزة للاختبار، بلغت دقة VeriSight ‏99.26% وحساسيته 96.95% وAUROC ‏98.90%. وخفّض الاسترداد التكيفي حالات السل الفائتة إلى النصف مع بقاء النوعية 99.50%، وقلّل الأخطاء الإجمالية بنسبة 27.78%.',
   workstationNote: 'منصة الموثوقية المباشرة تعمل بأوزان غير مدرّبة: فهي تعرض طريقة عمل النظام، لا نتائج اختباره.',
   disclaimer: 'نموذج بحثي أولي فقط. ليس جهازًا طبيًا.',
 };
@@ -125,6 +127,7 @@ export const hcgcc: Hcgcc = {
 export const competitiveProgramming: CompetitiveProgramming = cpEn;
 
 export const achievements: readonly Achievement[] = [
+  { date: 'ديسمبر 2026', title: 'WAICY ‏2026، الجائزة الفضية عالميًا، مسار عرض الذكاء الاصطناعي للمرحلة الثانوية (VeriSight AI)', detail: null },
   { date: 'نوفمبر 2026', title: 'HCGCC ‏2026، ضمن أفضل 50 فريقًا عالميًا', detail: null },
   {
     date: 'يناير 2026',
@@ -182,7 +185,7 @@ export const ui: Ui = {
     liveApp: 'التطبيق المباشر',
   },
   verisight: {
-    meta: 'مشروع فريق في WAICY ‏2026',
+    meta: 'WAICY ‏2026 · الجائزة الفضية عالميًا',
     code: 'الكود على GitHub',
     liveApp: 'التطبيق المباشر',
     stack: 'الأدوات',
