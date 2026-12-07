@@ -284,6 +284,15 @@ const { identity, proofChips, ui } = content(lang);
     margin-top: var(--space-5);
   }
 
+  /* Computers: the four highlights stay on one line (Yousef, 2026-12-07). A touch smaller so it
+     fits the text column on wide screens; on narrower ones it runs into the empty space beside it. */
+  @media (min-width: 960px) {
+    .hero__proof {
+      white-space: nowrap;
+      font-size: 0.9375rem;
+    }
+  }
+
   /* Keep each item whole when the line wraps. */
   .hero__item {
     white-space: nowrap;
