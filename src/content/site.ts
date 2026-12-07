@@ -216,6 +216,8 @@ export interface Verisight {
   bullets: readonly string[];
   teamCredit: string;
   myRole: string | null;
+  /** The team's reported benchmark results (project description), or null. */
+  results: string | null;
   /** The workstation runs untrained weights; said plainly on the page. */
   workstationNote: string;
   stack: readonly string[];
@@ -238,7 +240,9 @@ export const verisight: Verisight = {
   ],
   teamCredit: 'Team: Hassan Sultan, Yousef Alsharif',
   myRole: null, // TODO(content): my role
-  // TODO(content): results. The report's benchmark numbers are marked unverified in the repo; Yousef will confirm them.
+  // From the WAICY project description Yousef sent (2026-12-07); worded as the team's reported evaluation. PROPOSED.
+  results:
+    "In the team's reported evaluation on 1,764 held-out chest X-rays, VeriSight reached 99.26% accuracy, 96.95% sensitivity and 98.90% AUROC. Adaptive recovery halved missed tuberculosis cases at an unchanged 99.50% specificity and cut overall errors by 27.78%.",
   workstationNote:
     'The live Reliability Workstation uses untrained weights: it shows how the system works, not its test results.',
   stack: ['Python', 'PyTorch', 'Streamlit'],
@@ -283,6 +287,8 @@ export interface Achievement {
 
 /** Newest first. ONLY the items in CONTENT.md. */
 export const achievements: readonly Achievement[] = [
+  // Results page screenshot (Yousef, 2026-12-07); month is when the results came out.
+  { date: 'Dec 2026', title: 'WAICY 2026, Global Silver Award, High School AI Showcase Track (VeriSight AI)', detail: null },
   { date: 'Nov 2026', title: 'HCGCC 2026, Top 50 teams globally', detail: null },
   {
     date: 'Jan 2026',
@@ -365,7 +371,7 @@ export const ui = {
   },
   // PROPOSED (2026-12-04)
   verisight: {
-    meta: 'WAICY 2026 team project',
+    meta: 'WAICY 2026 · Global Silver Award', // Global Silver, High School AI Showcase Track (Yousef, 2026-12-07)
     code: 'Code on GitHub',
     liveApp: 'Live app',
     stack: 'Stack',
