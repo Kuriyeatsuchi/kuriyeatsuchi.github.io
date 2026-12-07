@@ -45,6 +45,7 @@ export const identity: Identity = {
 export const aboutBio: string | null = null; // TODO(content): About text (hidden on site for now)
 
 export const proofChips: readonly string[] = [
+  'فضية WAICY العالمية 2026',
   'برونزية أذكى 2024',
   'متأهل لنهائيات نسمو 2026',
   'تميّز موهبة، دفعة 2028',

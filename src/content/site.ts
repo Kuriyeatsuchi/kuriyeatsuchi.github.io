@@ -56,6 +56,7 @@ export const aboutBio: string | null = null; // TODO(content): About text (hidde
 /* ------------------------------------------------------------------ */
 
 export const proofChips: readonly string[] = [
+  "WAICY '26 Global Silver", // Yousef, 2026-12-07
   "ATHKA '24 Bronze",
   "NSMO '26 Finalist",
   "Tamayuz Scholar '28",

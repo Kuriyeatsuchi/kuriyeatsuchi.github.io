@@ -133,7 +133,7 @@ Amber is for links, the main button and focus states only.
 ## Site structure
 
 `/` (home):
-1. **Hero**: name, tagline, 3 proof chips, "View work" and "Download CV", and the project objects
+1. **Hero**: name, tagline, 4 proof chips (WAICY Silver added 2026-12-07), "View work" and "Download CV", and the project objects
 2. **Projects**: a short list; each row links to that project's page
 3. **Competitive Programming**: problem write-ups, Codeforces profile, USACO (shown only once a
    write-up exists)
