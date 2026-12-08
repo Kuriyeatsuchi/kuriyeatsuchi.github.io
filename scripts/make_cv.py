@@ -24,7 +24,7 @@ WIDTH = A4[0] - LEFT - RIGHT
 name = ParagraphStyle("name", fontName="Times-Bold", fontSize=18, leading=22, alignment=TA_CENTER)
 contact = ParagraphStyle("contact", fontName="Times-Roman", fontSize=10, leading=13, alignment=TA_CENTER)
 heading = ParagraphStyle("heading", fontName="Times-Bold", fontSize=11, leading=13, leftIndent=6)
-title = ParagraphStyle("title", fontName="Times-Roman", fontSize=10, leading=12.2)
+title = ParagraphStyle("title", fontName="Times-Roman", fontSize=10, leading=11.8)
 date = ParagraphStyle("date", parent=title, alignment=TA_RIGHT)
 bullet = ParagraphStyle("bullet", parent=title, leftIndent=16, bulletIndent=6, bulletFontName="Times-Roman")
 plain = ParagraphStyle("plain", parent=title, leftIndent=6)
@@ -46,7 +46,7 @@ def link(text, url):
 
 
 def section(label):
-    return [Spacer(1, 4), Paragraph(label, heading), Rule()]
+    return [Spacer(1, 2), Paragraph(label, heading), Rule()]
 
 
 def entry(left, right="", bullets=()):
@@ -61,6 +61,9 @@ def entry(left, right="", bullets=()):
 MIZAN_CODE = "https://github.com/Kuriyeatsuchi/Mizan"
 MIZAN_APP = "https://mizan-trends.streamlit.app"
 RETINA_CODE = "https://github.com/Kuriyeatsuchi/retinal-image-quality-sorter"
+RETINA_APP = "https://retinal-image-quality-sorter.streamlit.app"
+VERISIGHT_CODE = "https://github.com/Kuriyeatsuchi/VeriSight-AI"
+VERISIGHT_APP = "https://verisight-ai.streamlit.app"
 
 story = [
     Paragraph("Yousef Alsharif", name),
@@ -76,6 +79,7 @@ story = [
     ]),
 
     *section("COMPETITIONS AND AWARDS"),
+    *entry("<b>WAICY 2026</b>: Global Silver Award, High School AI Showcase Track (project: VeriSight AI)", "Dec 2026"),
     *entry("<b>ATHKA, National Olympiad for Programming and AI</b>: Bronze Medal, intermediate division", "Apr 2024", [
         "One of 70 medalists nationally from 260,000+ registrants; 298 students reached the final in Riyadh",
     ]),
@@ -88,6 +92,13 @@ story = [
     *entry("<b>Bebras Informatics Challenge</b>: Bronze Medal", "2025"),
 
     *section("RESEARCH AND PROJECTS"),
+    *entry("<b>VeriSight AI</b>, WAICY 2026 team project, Global Silver Award ("
+           + link("code", VERISIGHT_CODE) + ", " + link("live app", VERISIGHT_APP) + ")", "Nov 2026", [
+        "Framework (CEVR-Net) that checks the evidence behind a chest X-ray prediction (Predict, Challenge, Correct): "
+        "feature interventions form a reliability signature, and a cost-sensitive policy reassesses only when it pays off",
+        "Team-reported evaluation on 1,764 held-out TBX11K chest X-rays: 96.95% sensitivity at 99.50% specificity, AUROC "
+        "98.90%; adaptive recovery halved missed tuberculosis cases and cut overall errors by 27.78%",
+    ]),
     *entry("<b>Mizan: Is the Trend Real?</b> NASA Space Apps team project ("
            + link("code", MIZAN_CODE) + ", " + link("live app", MIZAN_APP) + ")", "Nov 2026", [
         "Web app that tests whether a change in NASA POWER climate data since 1981 is a real trend, an abrupt shift, or noise",
@@ -96,7 +107,8 @@ story = [
         "Across 525 tests in 15 areas of Saudi Arabia, air temperature rose in all 15 (0.24 to 0.49 &#176;C per decade); in 10 of 15 "
         "areas the sunlight trend fit equally well as a jump at NASA's 2001 data-source change",
     ]),
-    *entry("<b>Retinal Image Quality Sorter</b> (" + link("code", RETINA_CODE) + ")", "2024 to present", [
+    *entry("<b>Retinal Image Quality Sorter</b> (" + link("code", RETINA_CODE) + ", " + link("live app", RETINA_APP) + ")",
+           "2024 to present", [
         "Sorts retinal fundus photos into gradeable and ungradeable using brightness, contrast, resolution and sharpness inside "
         "the retina, and flags duplicate files",
         "Built on 1,450 clinician-graded photos from a private clinical dataset; the quality limits pass 98.5% of them and "
@@ -124,17 +136,16 @@ story = [
     ]),
 
     *section("CERTIFICATIONS"),
-    Paragraph("KAUST AI Summer Program, 60 hours (2026)", bullet, bulletText="•"),
-    Paragraph("NVIDIA Deep Learning Institute: Fundamentals of Deep Learning (2024)", bullet, bulletText="•"),
+    Paragraph("KAUST AI Summer Program, 60 hours (2026); NVIDIA Deep Learning Institute: Fundamentals of Deep Learning "
+              "(2024)", plain),
 
     *section("SKILLS AND LANGUAGES"),
-    Paragraph("<b>Programming:</b> C++, Python", plain),
-    Paragraph("<b>Libraries:</b> scikit-learn, NumPy, pandas, OpenCV, SciPy, Streamlit, Plotly", plain),
+    Paragraph("<b>Programming:</b> C++, Python | <b>Libraries:</b> PyTorch, scikit-learn, NumPy, pandas, OpenCV, SciPy, Streamlit, Plotly", plain),
     Paragraph("<b>Languages:</b> Arabic (native), English (fluent), French (elementary)", plain),
 ]
 
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "public" / "cv.pdf"
-doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=LEFT, rightMargin=RIGHT, topMargin=40, bottomMargin=30,
+doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=LEFT, rightMargin=RIGHT, topMargin=30, bottomMargin=22,
                         title="Yousef Alsharif - CV", author="Yousef Alsharif")
 doc.build(story)
 print(f"wrote {out}")
