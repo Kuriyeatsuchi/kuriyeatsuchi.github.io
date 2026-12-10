@@ -435,6 +435,26 @@ export const ui = {
     nextProject: 'Next project',
     navLabel: 'Projects',
   },
+  verisightDemo: {
+    // PROPOSED: labels written by Claude from CONTENT.md "Project 4"; awaiting Yousef's approval.
+    heading: 'How CEVR-Net checks a prediction',
+    intro:
+      'The three stages, step by step, on a chest X-ray drawn by code. No model runs here: it shows how the system works, not its results.',
+    imageLabel: 'A chest X-ray drawn by code, with the current stage drawn over it',
+    stages: { predict: 'Predict', challenge: 'Challenge', correct: 'Correct' },
+    stagesLabel: 'Stage',
+    predictText: 'A shared ResNet-18 encoder gives a disease score and a 32 × 32 evidence map of where the model looked.',
+    challengeText:
+      'Three feature interventions each hide one part of the picture. How the prediction responds forms a 520-dimensional reliability signature.',
+    interventions: { context: 'Suppress context', evidence: 'Suppress evidence', control: 'Shifted control' },
+    interventionsLabel: 'Intervention',
+    signature: 'Reliability signature, 520 values',
+    correctText:
+      'A 520–64–32–10 recovery network estimates whether a reassessment would fix or introduce an error. A cost-sensitive policy reassesses only when the expected benefit passes a calibrated threshold.',
+    network: 'Recovery network, 520–64–32–10',
+    newExample: 'New example',
+    noscript: 'Turn on JavaScript to see the walk-through.',
+  },
   mizanLab: {
     heading: 'The false-alarm lab',
     intro:

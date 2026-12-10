@@ -149,9 +149,12 @@ Charts are SVG or canvas built from numbers in CONTENT.md only.
   autocorrelation-corrected Mann-Kendall, simulated in the browser, `src/lib/mizan/`).
 - `/hcgcc`: the case, the plan, the 3 headline numbers, team credit, deck + a plan builder.
 - `/verisight` (WAICY 2026, team: Hassan Sultan and Yousef): one line, Predict / Challenge /
-  Correct bullets, stack, the note that the live workstation runs untrained weights, links.
+  Correct bullets, stack, the note that the live workstation runs untrained weights, links,
+  and a walk-through demo (`src/lib/verisight/demo.ts`): the three stages drawn on a code-made
+  chest X-ray (evidence map, the three interventions, signature, 520-64-32-10 network). No model
+  runs and nothing shown is a result. Labels PROPOSED.
   **No performance numbers** until Yousef confirms them (the repo marks them "team-reported,
-  unverified"). No demo yet. Copy PROPOSED (CONTENT.md "Project 4").
+  unverified"). Copy PROPOSED (CONTENT.md "Project 4").
 - `/status` (prototype; phones too since 2026-12-04): live GitHub and Codeforces
   activity, fetched in the visitor's browser from public APIs (`src/lib/status/`; no keys; cached in
   localStorage; saved copy shown if a fetch fails). GitHub: open PRs, merged PRs and their repos
