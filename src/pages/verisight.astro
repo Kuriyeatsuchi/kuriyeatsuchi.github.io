@@ -1,6 +1,6 @@
 ---
 // VeriSight AI (WAICY 2026). All text comes from content(lang): CONTENT.md "Project 4" (PROPOSED).
-// No performance numbers yet: the report's benchmark values are unconfirmed (see CONTENT.md).
+// The demo (src/lib/verisight/demo.ts) draws the stages on a code-made X-ray; it shows no results.
 import Base from '../layouts/Base.astro';
 import ProjectNav from '../components/ProjectNav.astro';
 import { content, langOf, localize } from '../content/i18n';
@@ -8,6 +8,9 @@ import { content, langOf, localize } from '../content/i18n';
 const lang = langOf(Astro.url);
 const L = (path: string): string => localize(path, lang);
 const { verisight, ui } = content(lang);
+const D = ui.verisightDemo;
+const stageKeys = ['predict', 'challenge', 'correct'] as const;
+const interventionKeys = ['context', 'evidence', 'control'] as const;
 ---
 <Base title={`${verisight.title} · ${ui.meta.title}`} description={verisight.oneLine} canonicalPath="/verisight">
   <article>
@@ -45,9 +48,120 @@ const { verisight, ui } = content(lang);
       </div>
     </header>
 
+    <section class="section" aria-labelledby="demo-title">
+      <div class="container">
+        <h2 id="demo-title" class="section-title">{D.heading}</h2>
+        <p class="intro">{D.intro}</p>
+
+        <div class="demo wide" data-vs-demo>
+          <canvas class="demo__image" width="256" height="256" data-vs-image role="img" aria-label={D.imageLabel}></canvas>
+
+          <div class="demo__side">
+            <div class="row-buttons" role="group" aria-label={D.stagesLabel}>
+              {stageKeys.map((k) => <button type="button" class="btn-line" data-vs-stage={k} aria-pressed={k === 'predict' ? 'true' : 'false'}>{D.stages[k]}</button>)}
+            </div>
+
+            <div data-vs-panel="predict">
+              <p class="demo__text">{D.predictText}</p>
+            </div>
+            <div data-vs-panel="challenge" hidden>
+              <p class="demo__text">{D.challengeText}</p>
+              <div class="row-buttons" role="group" aria-label={D.interventionsLabel}>
+                {interventionKeys.map((k) => <button type="button" class="btn-line" data-vs-int={k} aria-pressed={k === 'context' ? 'true' : 'false'}>{D.interventions[k]}</button>)}
+              </div>
+              <p class="demo__name">{D.signature}</p>
+              <canvas class="demo__signature" data-vs-signature aria-hidden="true"></canvas>
+            </div>
+            <div data-vs-panel="correct" hidden>
+              <p class="demo__text">{D.correctText}</p>
+              <p class="demo__name">{D.network}</p>
+              <canvas class="demo__network" data-vs-network aria-hidden="true"></canvas>
+            </div>
+
+            <div class="row-buttons">
+              <button type="button" class="btn-line" data-vs-new>{D.newExample}</button>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="dim">{D.noscript}</p></noscript>
+      </div>
+    </section>
+
     <ProjectNav current="verisight" />
   </article>
 </Base>
+
+<script>
+  import { drawImage, drawNetwork, drawSignature, makeExample, type Intervention } from '../lib/verisight/demo';
+
+  const root = document.querySelector<HTMLElement>('[data-vs-demo]');
+  if (root) {
+    const q = <T extends Element>(s: string): T => root.querySelector<T>(s) as T;
+    const image = q<HTMLCanvasElement>('[data-vs-image]');
+    const sig = q<HTMLCanvasElement>('[data-vs-signature]');
+    const net = q<HTMLCanvasElement>('[data-vs-network]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seed = 7;
+    let ex = makeExample(seed);
+    let stage: 'predict' | 'challenge' | 'correct' = 'predict';
+    let intervention: Intervention = 'context';
+    let netT = 0;
+    let anim = 0;
+
+    const colors = () => {
+      const css = getComputedStyle(document.documentElement);
+      const v = (n: string): string => css.getPropertyValue(n).trim();
+      return { bg: v('--bg'), text: v('--text'), dim: v('--text-dim'), border: v('--border'), accent: v('--accent'), mono: v('--font-mono') };
+    };
+
+    const draw = (): void => {
+      const col = colors();
+      drawImage(image, ex, { evidence: stage === 'predict', intervention: stage === 'challenge' ? intervention : undefined }, col);
+      if (stage === 'challenge') drawSignature(sig, ex, 520, col);
+      if (stage === 'correct') drawNetwork(net, netT, col, col.mono);
+    };
+
+    // The network lights up once, left to right, each time the visitor opens Correct.
+    const playNetwork = (): void => {
+      cancelAnimationFrame(anim);
+      if (reduced) { netT = 1; draw(); return; }
+      const t0 = performance.now();
+      const step = (now: number): void => {
+        netT = Math.min(1, (now - t0) / 900);
+        draw();
+        if (netT < 1) anim = requestAnimationFrame(step);
+      };
+      netT = 0;
+      anim = requestAnimationFrame(step);
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-vs-stage]').forEach((b) =>
+      b.addEventListener('click', () => {
+        stage = b.dataset.vsStage as typeof stage;
+        root.querySelectorAll<HTMLButtonElement>('[data-vs-stage]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        root.querySelectorAll<HTMLElement>('[data-vs-panel]').forEach((p) => (p.hidden = p.dataset.vsPanel !== stage));
+        if (stage === 'correct') playNetwork();
+        else draw();
+      }),
+    );
+    root.querySelectorAll<HTMLButtonElement>('[data-vs-int]').forEach((b) =>
+      b.addEventListener('click', () => {
+        intervention = b.dataset.vsInt as Intervention;
+        root.querySelectorAll<HTMLButtonElement>('[data-vs-int]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        draw();
+      }),
+    );
+    q<HTMLButtonElement>('[data-vs-new]').addEventListener('click', () => {
+      seed += 1;
+      ex = makeExample(seed);
+      if (stage === 'correct') playNetwork();
+      else draw();
+    });
+    document.addEventListener('themechange', draw);
+    new ResizeObserver(draw).observe(root);
+    draw();
+  }
+</script>
 
 <style>
   .team {
@@ -63,5 +177,57 @@ const { verisight, ui } = content(lang);
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-5);
     list-style: none;
+  }
+
+  .demo {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-7);
+  }
+
+  @media (min-width: 960px) {
+    .demo {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+  }
+
+  .demo__image {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 1;
+    image-rendering: auto;
+    border: 1px solid var(--border);
+  }
+
+  .demo__text {
+    margin-top: var(--space-5);
+  }
+
+  .demo__name {
+    font-weight: 600;
+    margin-top: var(--space-6);
+  }
+
+  .demo__signature {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    aspect-ratio: 52 / 10;
+    margin-top: var(--space-3);
+  }
+
+  .demo__network {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: 220px;
+    margin-top: var(--space-3);
+  }
+
+  .demo__side > .row-buttons:last-child {
+    margin-top: var(--space-6);
   }
 </style>
