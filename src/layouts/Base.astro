@@ -60,6 +60,19 @@ const alternates = canonicalPath
     ]
   : [];
 const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : null;
+// Home page only: tells search engines who the site belongs to (facts from identity only).
+const personLd =
+  canonicalPath === '/' && Astro.site
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: identity.name,
+        url: abs('/'),
+        description: identity.tagline ?? undefined,
+        homeLocation: { '@type': 'Place', name: identity.location },
+        sameAs: [identity.githubUrl, identity.linkedinUrl],
+      })
+    : null;
 const goatcounter = identity.goatcounterCode;
 // Themes in the moon menu; the current design stays first. Swatch colours only.
 const themes = [
@@ -122,6 +135,7 @@ const themes = [
     <meta property="og:image:alt" content={ui.meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {personLd && <script type="application/ld+json" set:html={personLd} />}
 
     <link rel="preload" href="/fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -236,7 +250,7 @@ const themes = [
       <div class="container site-footer__row">
         <p>{ui.footer}</p>
         {/* Yousef's private "coming soon" list (/soon, English only, noindex). Quiet on purpose. */}
-        <a class="site-footer__soon" href="/soon/" aria-label="Coming soon">?</a>
+        <a class="site-footer__soon" href="/soon/" rel="nofollow" aria-label="Coming soon">?</a>
       </div>
     </footer>
   </body>
