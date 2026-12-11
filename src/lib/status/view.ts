@@ -271,7 +271,7 @@ export function startStatus(): void {
             ...g.repos.map((r) => h('li', {}, h('a', { href: r.url, class: 'mono' }, r.repo), ' ', num(r.merged, 'mono dim'))),
           ),
           h3(S.latestMerged),
-          prList(g.merged.slice(0, 5)),
+          prList(g.merged.slice(0, 3)),
         ),
       ),
     );
@@ -327,7 +327,7 @@ export function startStatus(): void {
         fig(num(g.open.length, 'mono st-fig-n'), S.open),
       ),
       h3(S.latestMerged),
-      prList(g.merged.slice(0, 5)),
+      prList(g.merged.slice(0, 3)),
       h3(S.mergedInto),
       h('p', { class: 'st-repo-line' }, ...g.repos.flatMap((r, i) => [i ? ' · ' : '', h('a', { href: r.url, class: 'mono', 'data-scramble': '' }, r.repo)])),
       h3(S.openPrs),
