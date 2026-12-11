@@ -359,7 +359,6 @@ export const ui = {
     otherLanguageLabel: 'Arabic version',
   },
   hero: {
-    viewWork: 'View work',
     downloadCv: 'Download CV',
   },
   projects: {

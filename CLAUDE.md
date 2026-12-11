@@ -125,7 +125,7 @@ a pill/badge or label above the headline, hype words, centered layouts, fake rev
 4-item feature grids, pill-shaped corners (2–4px radius max), Inter, stat banners,
 tiny all-caps labels, icon boxes, cards, bouncing/bouncy animation.
 
-**Main button:** the hero says what I do, and "View work" is the only filled button.
+**Main button:** the hero says what I do. "View work" was removed (Yousef, 2026-12-12: it only scrolled to Projects); the hero keeps the "Download CV" link.
 Amber is for links, the main button and focus states only.
 
 ---
@@ -133,7 +133,7 @@ Amber is for links, the main button and focus states only.
 ## Site structure
 
 `/` (home):
-1. **Hero**: name, tagline, 4 proof chips (WAICY Silver added 2026-12-07), "View work" and "Download CV", and the project objects
+1. **Hero**: name, tagline, 4 proof chips (WAICY Silver added 2026-12-07), "Download CV", and the project objects
 2. **Projects**: a short list; each row links to that project's page
 3. **Competitive Programming**: problem write-ups, Codeforces profile, USACO (shown only once a
    write-up exists)
