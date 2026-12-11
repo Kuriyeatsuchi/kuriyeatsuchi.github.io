@@ -174,7 +174,6 @@ export const ui: Ui = {
     otherLanguageLabel: 'النسخة الإنجليزية',
   },
   hero: {
-    viewWork: 'شاهد الأعمال',
     downloadCv: 'تحميل السيرة الذاتية',
   },
   projects: {
