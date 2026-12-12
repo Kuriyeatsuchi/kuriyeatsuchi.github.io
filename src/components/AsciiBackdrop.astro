@@ -15,7 +15,9 @@
  * below) so every piece sits at about the same darkness behind the text.
  * On every screen since 2026-12-04 (phones had only the starfield before). On touch screens the art
  * re-fits only when the width changes, so the address bar sliding away while scrolling doesn't
- * zoom it. If no piece can play, the element is removed and "backdropgone" lets the starfield start.
+ * zoom it. Once the visitor scrolls past most of the first screen the art fades to 40% of its
+ * opacity, so the reading text below sits on a calmer background (review fix, 2026-12-12).
+ * If no piece can play, the element is removed and "backdropgone" lets the starfield start.
  */
 import { backdrops } from '../content/backdrops';
 
@@ -136,6 +138,16 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     });
     show();
     evenSoon();
+    // Past most of the first screen, dim the art so body text reads cleanly over it.
+    let dimTick = 0;
+    const dim = () => {
+      dimTick = 0;
+      host.classList.toggle('is-dim', scrollY > innerHeight * 0.6);
+    };
+    addEventListener('scroll', () => {
+      if (!dimTick) dimTick = requestAnimationFrame(dim);
+    }, { passive: true });
+    dim();
   }
 </script>
 
@@ -149,6 +161,10 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     pointer-events: none;
     opacity: var(--backdrop-opacity, 0.5); /* dimmed so the text on top stays readable; brighter pieces lower */
     transition: opacity 400ms ease;
+  }
+
+  .ascii-backdrop.is-dim {
+    opacity: calc(var(--backdrop-opacity, 0.5) * 0.4);
   }
 
   .ascii-backdrop :global(canvas) {
