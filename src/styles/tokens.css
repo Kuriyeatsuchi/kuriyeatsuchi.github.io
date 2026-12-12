@@ -52,6 +52,19 @@
 /* Frost: the same dark page with ice-blue links and buttons, faintly ice-tinted lines and
    cool white text (Yousef, 2026-11-24). All text passes 4.5:1 (body 16.9:1, secondary 7.5:1,
    links 9.1:1). No blur or glow. */
+/* The formal page (/formal): black on white, whatever theme is saved. */
+:root[data-formal],
+:root[data-formal][data-theme] {
+  --bg: #ffffff;
+  --surface: #f3f3f3;
+  --text: #111111; /* 18.9:1 on white */
+  --text-dim: #555555; /* 7.5:1 on white */
+  --accent: #111111;
+  --border: #dddddd;
+  --border-strong: #999999;
+  color-scheme: light;
+}
+
 :root[data-theme='frost'] {
   --text: #eaf0f5;
   --text-dim: #94a3b3;

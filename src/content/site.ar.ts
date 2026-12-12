@@ -261,6 +261,20 @@ export const ui: Ui = {
     newExample: 'مثال جديد',
     noscript: 'فعّل JavaScript لرؤية الشرح.',
   },
+  formal: {
+    // PROPOSED (2026-12-12): Arabic labels for the formal page.
+    link: 'النسخة الرسمية',
+    title: 'النسخة الرسمية',
+    tabsLabel: 'الأقسام',
+    about: 'نبذة',
+    openSource: 'المصادر المفتوحة',
+    openSourceNote: 'طلبات دمج مقبولة في مشاريع أخرى، تُجلب مباشرة من GitHub.',
+    loading: 'جارٍ التحميل من GitHub…',
+    failed: 'تعذّر الوصول إلى GitHub الآن.',
+    seeOnGithub: 'شاهدها على GitHub',
+    merged: 'دُمج',
+    fullSite: 'الموقع الكامل',
+  },
   mizanLab: {
     heading: 'مختبر الإنذارات الكاذبة',
     intro:

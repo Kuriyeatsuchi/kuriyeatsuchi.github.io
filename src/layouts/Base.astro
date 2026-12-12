@@ -18,9 +18,11 @@ interface Props {
   noindex?: boolean;
   /** The 404 page: GitHub Pages serves one 404.html for every missing address. */
   notFound?: boolean;
+  /** The formal page: black on white, no header, menus, background art or footer. */
+  plain?: boolean;
 }
 
-const { title, description, canonicalPath, noindex = false, notFound = false } = Astro.props;
+const { title, description, canonicalPath, noindex = false, notFound = false, plain = false } = Astro.props;
 
 // Projects menu: each project's page plus its own links (only the ones that exist).
 const extra = projectLinks(content(lang));
@@ -66,7 +68,7 @@ const themes = [
 ] as const;
 ---
 <!doctype html>
-<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-formal={plain ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -87,7 +89,7 @@ const themes = [
         </script>
       )
     }
-    <meta name="theme-color" content="#0B0D12" data-theme-color />
+    <meta name="theme-color" content={plain ? '#FFFFFF' : '#0B0D12'} data-theme-color />
     {/* The theme, before first paint so the page never flashes. The site is always dark. */}
     <script is:inline>
       // Theme, before first paint so the page never flashes. Default unless chosen.
@@ -136,10 +138,11 @@ const themes = [
     }
   </head>
   <body>
-    <StarField />
-    <AsciiBackdrop />
+    {!plain && <StarField />}
+    {!plain && <AsciiBackdrop />}
     <a class="skip-link" href="#main">{ui.skipLink}</a>
 
+    {!plain && (
     <header class="site-header">
       <div class="container site-header__inner">
         <div class="theme-menu" data-theme-menu>
@@ -230,24 +233,29 @@ const themes = [
         </div>
       </div>
     </header>
+    )}
 
     <main id="main" tabindex="-1">
       <slot />
     </main>
 
+    {!plain && (
     <footer class="site-footer">
       <div class="container site-footer__row">
         <p>{ui.footer}</p>
+        <a class="site-footer__formal" href={L('/formal')}>{ui.formal.link}</a>
         {/* Yousef's private "coming soon" list (/soon, English only, noindex). Quiet on purpose. */}
         <a class="site-footer__soon" href="/soon/" rel="nofollow" aria-label="Coming soon">?</a>
       </div>
     </footer>
+    )}
   </body>
 </html>
 
 <script>
   // The browser bar colour follows the page background (always the dark page).
   const syncMetaColor = (): void => {
+    if (document.documentElement.dataset.formal !== undefined) return; // the formal page is white
     document.querySelector<HTMLMetaElement>('[data-theme-color]')?.setAttribute('content', '#0B0D12');
   };
 
@@ -953,6 +961,15 @@ const themes = [
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
+  }
+
+  .site-footer__formal {
+    margin-inline-start: auto;
+    color: var(--text-dim);
+  }
+
+  .site-footer__formal:hover {
+    color: var(--text);
   }
 
   /* The "?" uses the theme colour and stays small, so only Yousef knows to press it. */

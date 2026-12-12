@@ -11,6 +11,16 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/" />
   </url>
   <url>
+    <loc>https://yousefalsharif.me/formal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/formal/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/formal/" />
+  </url>
+  <url>
+    <loc>https://yousefalsharif.me/ar/formal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/formal/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/formal/" />
+  </url>
+  <url>
     <loc>https://yousefalsharif.me/projects/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/projects/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/projects/" />

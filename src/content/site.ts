@@ -455,6 +455,20 @@ export const ui = {
     newExample: 'New example',
     noscript: 'Turn on JavaScript to see the walk-through.',
   },
+  formal: {
+    // PROPOSED (2026-12-12): the formal page's labels.
+    link: 'Formal version',
+    title: 'Formal version',
+    tabsLabel: 'Sections',
+    about: 'About',
+    openSource: 'Open source',
+    openSourceNote: 'Merged pull requests to other projects, loaded live from GitHub.',
+    loading: 'Loading from GitHub…',
+    failed: "Couldn't reach GitHub right now.",
+    seeOnGithub: 'See them on GitHub',
+    merged: 'merged',
+    fullSite: 'Full site',
+  },
   mizanLab: {
     heading: 'The false-alarm lab',
     intro:
