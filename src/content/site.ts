@@ -670,7 +670,7 @@ export interface ProjectPage {
   title: string;
   meta: string;
   line: string;
-  /** One result, shown under the line on the home page (review fix, 2026-12-12). From CONTENT.md. */
+  /** One result, shown under the line on the home page (2026-12-12). From CONTENT.md. */
   result: string | null;
 }
 
