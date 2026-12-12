@@ -3,10 +3,9 @@
  *
  * How it works: the buttons start spread over their box (a seeded random, so it looks the same on
  * every visit) and drift slowly in straight lines, turning back at the edges; two that touch push
- * apart and swap directions, so they never overlap. Each button has a little stamina (3 dashes).
- * When the pointer comes close, the button dashes away from it, flapping fast, and the dash slows
- * back to a drift. With no stamina left it is tired: it stops where it is, folds its wings and can
- * be clicked. After 4 s without a dash it is rested again.
+ * apart and swap directions, so they never overlap. When the mouse comes close, the button turns
+ * and flaps away from it at a gentle pace (Yousef, 2026-12-12: "slowly flap away"), faster wings,
+ * slow body; a quick hand catches it. Once the mouse is far enough it eases back to a drift.
  * Sleepy: leave the mouse still for 6 s and they fly over to perch in a row on top of the name and
  * fall asleep (wings folded, a "z" floats up). Move the mouse and they wake and scatter.
  * Keyboard users are never chased: while a button has focus, everything stops.
@@ -24,17 +23,11 @@ interface Body {
   vy: number;
   w: number;
   h: number;
-  stamina: number;
-  /** Seconds until it can dash again. */
-  cool: number;
-  /** Seconds since its last dash. */
-  rest: number;
 }
 
 const DRIFT = 22; // pixels per second
-const DASH = 520; // pixels per second at the start of a dash
-const NEAR = 90; // how close the pointer may come (pixels from the button's edge)
-const STAMINA = 3;
+const FLEE = 110; // pixels per second when flying away from the mouse
+const NEAR = 110; // how close the mouse may come (pixels from the button's edge)
 const SLEEP_AFTER = 6; // seconds without the mouse moving
 
 export function startDrift(box: HTMLElement): void {
@@ -72,9 +65,6 @@ export function startDrift(box: HTMLElement): void {
         y: Math.min(Math.max(0, cy * H - h / 2 + (rng() - 0.5) * H * 0.15), H - h),
         vx: Math.cos(a) * DRIFT,
         vy: Math.sin(a) * DRIFT,
-        stamina: STAMINA,
-        cool: 0,
-        rest: 0,
       };
     });
     place();
@@ -84,8 +74,7 @@ export function startDrift(box: HTMLElement): void {
     for (const b of bodies) {
       b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px)`;
       const speed = Math.hypot(b.vx, b.vy);
-      b.el.classList.toggle('is-dashing', speed > DRIFT * 3);
-      b.el.classList.toggle('is-tired', b.stamina === 0);
+      b.el.classList.toggle('is-fleeing', speed > DRIFT * 2);
     }
   };
 
@@ -96,7 +85,7 @@ export function startDrift(box: HTMLElement): void {
     const r = box.getBoundingClientRect();
     // Side by side from the start of the name, with room for the wings between them.
     let x = n.left - r.left + 24;
-    for (let k = 0; k < i; k++) x += bodies[k].w + 56;
+    for (let k = 0; k < i; k++) x += bodies[k].w + 80;
     return { x, y: n.top - r.top - b.h - 14 };
   };
 
@@ -119,41 +108,34 @@ export function startDrift(box: HTMLElement): void {
       return;
     }
     for (const b of bodies) {
-      b.cool = Math.max(0, b.cool - dt);
-      b.rest += dt;
-      if (b.rest > 4 && b.stamina < STAMINA) b.stamina = STAMINA;
-      // Close to the pointer: dash away from it (if it still can).
-      if (pointer && b.stamina > 0 && b.cool === 0) {
+      // Steer toward a wanted velocity: away from a nearby mouse, else its own drift direction.
+      let wx = b.vx;
+      let wy = b.vy;
+      const speed = Math.hypot(b.vx, b.vy) || 1;
+      let near = false;
+      if (pointer) {
         const nx = Math.max(b.x, Math.min(pointer.x, b.x + b.w));
         const ny = Math.max(b.y, Math.min(pointer.y, b.y + b.h));
         if (Math.hypot(pointer.x - nx, pointer.y - ny) < NEAR) {
+          near = true;
           let dx = b.x + b.w / 2 - pointer.x;
           let dy = b.y + b.h / 2 - pointer.y;
           // Pinned against a wall: slip sideways along it instead.
-          if ((b.x < 4 && dx < 0) || (b.x > W - b.w - 4 && dx > 0)) dx = -dx * 0.3;
-          if ((b.y < 4 && dy < 0) || (b.y > H - b.h - 4 && dy > 0)) dy = -dy * 0.3;
-          const len = Math.hypot(dx, dy) || 1;
-          const a = Math.atan2(dy / len, dx / len) + (rng() - 0.5) * 0.8;
-          b.vx = Math.cos(a) * DASH;
-          b.vy = Math.sin(a) * DASH;
-          b.stamina -= 1;
-          b.cool = 0.45;
-          b.rest = 0;
+          if ((b.x < 4 && dx < 0) || (b.x > W - b.w - 4 && dx > 0)) dx = 0;
+          if ((b.y < 4 && dy < 0) || (b.y > H - b.h - 4 && dy > 0)) dy = 0;
+          if (dx === 0 && dy === 0) dy = b.y > H / 2 ? -1 : 1;
+          const len = Math.hypot(dx, dy);
+          wx = (dx / len) * FLEE;
+          wy = (dy / len) * FLEE;
         }
       }
-      const tired = b.stamina === 0;
-      // A dash slows back down to a drift; a tired button stops.
-      const speed = Math.hypot(b.vx, b.vy);
-      const target = tired ? 0 : DRIFT;
-      if (speed > 0.01) {
-        const next = speed + (target - speed) * Math.min(1, dt * (speed > DRIFT ? 3 : 2));
-        b.vx *= next / speed;
-        b.vy *= next / speed;
-      } else if (!tired) {
-        const a = rng() * Math.PI * 2;
-        b.vx = Math.cos(a) * DRIFT;
-        b.vy = Math.sin(a) * DRIFT;
+      if (!near) {
+        wx = (b.vx / speed) * DRIFT;
+        wy = (b.vy / speed) * DRIFT;
       }
+      const k = Math.min(1, dt * (near ? 2.5 : 1.2));
+      b.vx += (wx - b.vx) * k;
+      b.vy += (wy - b.vy) * k;
       const pace = focused ? 0 : 1;
       b.x += b.vx * dt * pace;
       b.y += b.vy * dt * pace;
@@ -164,7 +146,7 @@ export function startDrift(box: HTMLElement): void {
       if (b.y > H - b.h) b.vy = -Math.abs(b.vy);
     }
     // Keep a small gap between buttons.
-    const gap = 56; // room for the wings
+    const gap = 80; // room for the wings
     for (let i = 0; i < bodies.length; i++) {
       for (let j = i + 1; j < bodies.length; j++) {
         const a = bodies[i];
@@ -211,7 +193,7 @@ export function startDrift(box: HTMLElement): void {
       bodies = [];
       for (const el of buttons) {
         el.style.transform = '';
-        el.classList.remove('is-dashing', 'is-tired', 'is-asleep');
+        el.classList.remove('is-fleeing', 'is-asleep');
       }
     }
   };
@@ -232,10 +214,8 @@ export function startDrift(box: HTMLElement): void {
     for (const b of bodies) {
       b.el.classList.remove('is-asleep');
       const a = Math.atan2(H * (0.2 + rng() * 0.6) - b.y, W * (0.2 + rng() * 0.6) - b.x);
-      b.vx = Math.cos(a) * DASH;
-      b.vy = Math.sin(a) * DASH;
-      b.cool = 0.6;
-      b.stamina = STAMINA;
+      b.vx = Math.cos(a) * FLEE * 1.5;
+      b.vy = Math.sin(a) * FLEE * 1.5;
     }
   });
   box.addEventListener('pointerleave', () => (pointer = null));

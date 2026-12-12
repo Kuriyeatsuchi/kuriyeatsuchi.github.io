@@ -4,6 +4,10 @@ import { content, langOf, localize } from '../content/i18n';
 const lang = langOf(Astro.url);
 const L = (path: string): string => localize(path, lang);
 const { identity, proofChips, ui } = content(lang);
+// Fun mode's pixel wings (a feathered wing, 22 x 16 pixels; light, mid and dark feathers).
+const wingL = '<svg viewBox="0 0 22 16" shape-rendering="crispEdges" aria-hidden="true"><g><path class="wa" d="M11 0h5v1h-5zM8 1h10v1h-10zM6 2h14v1h-14zM4 3h5v1h-5zM15 3h6v1h-6zM3 4h3v1h-3zM17 4h5v1h-5zM2 5h2v1h-2zM18 5h4v1h-4zM1 6h2v1h-2zM19 6h3v1h-3zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM14 7h1v1h-1zM19 7h2v1h-2zM0 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1z"/><path class="wb" d="M9 3h6v1h-6zM6 4h11v1h-11zM4 5h3v1h-3zM8 5h4v1h-4zM13 5h5v1h-5zM3 6h2v1h-2zM6 6h3v1h-3zM10 6h4v1h-4zM15 6h4v1h-4zM2 7h2v1h-2zM6 7h2v1h-2zM10 7h3v1h-3zM15 7h4v1h-4zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h3v1h-3zM14 8h4v1h-4zM1 9h1v1h-1zM4 9h2v1h-2zM8 9h2v1h-2zM12 9h4v1h-4zM0 10h1v1h-1zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h3v1h-3zM2 11h2v1h-2zM6 11h2v1h-2zM10 11h2v1h-2zM2 12h1v1h-1zM5 12h2v1h-2zM9 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1z"/><path class="wc" d="M7 5h1v1h-1zM12 5h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM9 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1z"/></g></svg>';
+const wingR = '<svg viewBox="0 0 22 16" shape-rendering="crispEdges" aria-hidden="true"><g transform="translate(22 0) scale(-1 1)"><path class="wa" d="M11 0h5v1h-5zM8 1h10v1h-10zM6 2h14v1h-14zM4 3h5v1h-5zM15 3h6v1h-6zM3 4h3v1h-3zM17 4h5v1h-5zM2 5h2v1h-2zM18 5h4v1h-4zM1 6h2v1h-2zM19 6h3v1h-3zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM14 7h1v1h-1zM19 7h2v1h-2zM0 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1z"/><path class="wb" d="M9 3h6v1h-6zM6 4h11v1h-11zM4 5h3v1h-3zM8 5h4v1h-4zM13 5h5v1h-5zM3 6h2v1h-2zM6 6h3v1h-3zM10 6h4v1h-4zM15 6h4v1h-4zM2 7h2v1h-2zM6 7h2v1h-2zM10 7h3v1h-3zM15 7h4v1h-4zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h3v1h-3zM14 8h4v1h-4zM1 9h1v1h-1zM4 9h2v1h-2zM8 9h2v1h-2zM12 9h4v1h-4zM0 10h1v1h-1zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h3v1h-3zM2 11h2v1h-2zM6 11h2v1h-2zM10 11h2v1h-2zM2 12h1v1h-1zM5 12h2v1h-2zM9 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1z"/><path class="wc" d="M7 5h1v1h-1zM12 5h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM9 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1z"/></g></svg>';
+const wings = `<span class="fun__wing fun__wing--l">${wingL}</span><span class="fun__wing fun__wing--r">${wingR}</span>`;
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container">
@@ -70,11 +74,11 @@ const { identity, proofChips, ui } = content(lang);
 
       <!-- Fun mode only (moon menu): buttons that float where the shapes would be. -->
       <nav class="fun" data-fun-box aria-label={ui.nav.funMode}>
-        <a class="fun__btn" data-fun-btn href={L('/projects')}>{ui.nav.projects}<span class="fun__z" aria-hidden="true">z</span></a>
-        <a class="fun__btn" data-fun-btn href="#achievements">{ui.nav.achievements}<span class="fun__z" aria-hidden="true">z</span></a>
-        <a class="fun__btn" data-fun-btn href={L('/library')}>{ui.nav.library}<span class="fun__z" aria-hidden="true">z</span></a>
-        <a class="fun__btn" data-fun-btn href={L('/status')}>{ui.nav.status}<span class="fun__z" aria-hidden="true">z</span></a>
-        <a class="fun__btn" data-fun-btn href="#contact">{ui.nav.contact}<span class="fun__z" aria-hidden="true">z</span></a>
+        <a class="fun__btn" data-fun-btn href={L('/projects')}>{ui.nav.projects}<span class="fun__z" aria-hidden="true">z</span><Fragment set:html={wings} /></a>
+        <a class="fun__btn" data-fun-btn href="#achievements">{ui.nav.achievements}<span class="fun__z" aria-hidden="true">z</span><Fragment set:html={wings} /></a>
+        <a class="fun__btn" data-fun-btn href={L('/library')}>{ui.nav.library}<span class="fun__z" aria-hidden="true">z</span><Fragment set:html={wings} /></a>
+        <a class="fun__btn" data-fun-btn href={L('/status')}>{ui.nav.status}<span class="fun__z" aria-hidden="true">z</span><Fragment set:html={wings} /></a>
+        <a class="fun__btn" data-fun-btn href="#contact">{ui.nav.contact}<span class="fun__z" aria-hidden="true">z</span><Fragment set:html={wings} /></a>
       </nav>
       <dialog class="fun-pop" data-fun-pop>
         <button type="button" class="fun-pop__close" data-fun-pop-close aria-label={ui.library.close}>
@@ -227,8 +231,8 @@ const { identity, proofChips, ui } = content(lang);
   :global(html[data-fun]) .fun {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-6) 64px;
-    padding: var(--space-5) 32px 0; /* room for the wings */
+    gap: var(--space-7) 112px;
+    padding: var(--space-6) 56px 0; /* room for the wings */
   }
 
   .fun__btn {
@@ -253,74 +257,58 @@ const { identity, proofChips, ui } = content(lang);
     color: var(--accent);
   }
 
-  /* Wings: one each side, flapping; fast while dashing away, folded once caught (drift.ts). */
+  /* Wings: pixel feathers each side, flapping slowly; faster while flying away from the mouse,
+     folded while asleep (drift.ts). */
   .fun__btn {
     position: relative;
   }
 
-  .fun__btn::before,
-  .fun__btn::after {
-    content: '';
+  :global(.fun__wing) {
     position: absolute;
-    top: -16px;
-    width: 42px;
-    height: 30px;
-    background: var(--text-dim);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M40 21C31 3 15 0 0 4c7 3 9 6 5 9 8 0 11 2 7 6 8-1 12 1 10 6 8-3 13-3 18-4z'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M40 21C31 3 15 0 0 4c7 3 9 6 5 9 8 0 11 2 7 6 8-1 12 1 10 6 8-3 13-3 18-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    top: -30px;
+    width: 66px;
+    height: 48px;
     pointer-events: none;
-    animation: fun-flap-l 0.55s ease-in-out infinite alternate;
+    animation: fun-flap-l 0.7s ease-in-out infinite alternate;
   }
 
-  .fun__btn::before {
+  :global(.fun__wing svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.fun__wing .wa) { fill: var(--text); }
+  :global(.fun__wing .wb) { fill: var(--text-dim); }
+  :global(.fun__wing .wc) { fill: var(--border-strong); }
+
+  :global(.fun__wing--l) {
     right: calc(100% - 12px);
-    transform-origin: 100% 80%;
+    transform-origin: 100% 40%;
   }
 
-  .fun__btn::after {
+  :global(.fun__wing--r) {
     left: calc(100% - 12px);
-    transform-origin: 100% 80%;
+    transform-origin: 0% 40%;
     animation-name: fun-flap-r;
   }
 
-  .fun__btn:hover::before,
-  .fun__btn:hover::after {
-    background: var(--accent);
+  .fun__btn:global(.is-fleeing) :global(.fun__wing),
+  .fun__btn:global(.is-hop) :global(.fun__wing) {
+    animation-duration: 0.22s;
   }
 
-  .fun__btn:global(.is-dashing)::before,
-  .fun__btn:global(.is-dashing)::after,
-  .fun__btn:global(.is-hop)::before,
-  .fun__btn:global(.is-hop)::after {
-    animation-duration: 0.11s;
-  }
-
-  .fun__btn:global(.is-tired)::before,
-  .fun__btn:global(.is-tired)::after {
+  .fun__btn:global(.is-asleep) :global(.fun__wing) {
     animation: none;
-    opacity: 0.6;
+    opacity: 0.7;
   }
 
-  .fun__btn:global(.is-tired)::before {
-    transform: rotate(-35deg);
+  .fun__btn:global(.is-asleep) :global(.fun__wing--l) {
+    transform: rotate(-30deg);
   }
 
-  .fun__btn:global(.is-tired)::after {
-    transform: translateX(-100%) scaleX(-1) rotate(-35deg);
-  }
-
-  .fun__btn:global(.is-asleep)::before,
-  .fun__btn:global(.is-asleep)::after {
-    animation: none;
-    opacity: 0.6;
-  }
-
-  .fun__btn:global(.is-asleep)::before {
-    transform: rotate(-35deg);
-  }
-
-  .fun__btn:global(.is-asleep)::after {
-    transform: translateX(-100%) scaleX(-1) rotate(-35deg);
+  .fun__btn:global(.is-asleep) :global(.fun__wing--r) {
+    transform: rotate(30deg);
   }
 
   /* Asleep on the name: a small "z" drifts up from each button. */
@@ -345,14 +333,13 @@ const { identity, proofChips, ui } = content(lang);
   }
 
   @keyframes fun-flap-l {
-    from { transform: rotate(-22deg); }
-    to { transform: rotate(18deg); }
+    from { transform: rotate(-20deg); }
+    to { transform: rotate(16deg); }
   }
 
-  /* The right wing is the left one mirrored. */
   @keyframes fun-flap-r {
-    from { transform: translateX(-100%) scaleX(-1) rotate(-22deg); }
-    to { transform: translateX(-100%) scaleX(-1) rotate(18deg); }
+    from { transform: rotate(20deg); }
+    to { transform: rotate(-16deg); }
   }
 
   /* Phones: the first tap makes a button hop away (drift.ts); the second follows the link. */
@@ -366,13 +353,8 @@ const { identity, proofChips, ui } = content(lang);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fun__btn::before,
-    .fun__btn::after {
+    :global(.fun__wing) {
       animation: none;
-    }
-
-    .fun__btn::after {
-      transform: translateX(-100%) scaleX(-1);
     }
   }
 
