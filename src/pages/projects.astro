@@ -1,0 +1,119 @@
+---
+// All projects on one page: each project's title, meta, line and own links, with its 3D shape
+// turning beside it (src/lib/scene/miniViewer.ts). Text comes from projectPages and projectLinks.
+import Base from '../layouts/Base.astro';
+import { content, langOf, localize } from '../content/i18n';
+import { projectLinks } from '../content/projectLinks';
+
+const lang = langOf(Astro.url);
+const L = (path: string): string => localize(path, lang);
+const c = content(lang);
+const { projectPages, ui } = c;
+const links = projectLinks(c);
+const description = projectPages.map((p) => p.title).join(' · ');
+---
+<Base title={`${ui.projects.heading} · ${ui.meta.title}`} description={description} canonicalPath="/projects">
+  <section class="page-head">
+    <div class="container">
+      <h1 class="page-title">{ui.projects.heading}</h1>
+      <ol class="all-projects wide">
+        {
+          projectPages.map((p) => (
+            <li class="all-projects__item" data-mini-row>
+              <canvas class="all-projects__shape" data-mini={p.slug} aria-hidden="true"></canvas>
+              <div class="all-projects__text">
+                <h2 class="all-projects__title"><a href={L(`/${p.slug}`)}>{p.title}</a></h2>
+                <p class="dim">{p.meta}</p>
+                <p class="all-projects__line">{p.line}</p>
+                {(links[p.slug] ?? []).length > 0 && (
+                  <ul class="links">
+                    {(links[p.slug] ?? []).map((l) => <li><a href={L(l.href)}>{l.label}</a></li>)}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const canvases = [...document.querySelectorAll<HTMLCanvasElement>('[data-mini]')];
+  const start = (): void => {
+    void import('../lib/scene/miniViewer').then((m) => m.mountMini(canvases));
+  };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 2000 });
+  else setTimeout(start, 200);
+</script>
+
+<style>
+  .all-projects {
+    list-style: none;
+    margin-top: var(--space-7);
+    border-top: 1px solid var(--border);
+  }
+
+  .all-projects__item {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: center;
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .all-projects__item:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 960px) {
+    .all-projects__item {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 479px) {
+    .all-projects__item {
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .all-projects__shape {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .all-projects__title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    line-height: 1.2;
+  }
+
+  .all-projects__title a {
+    text-decoration: none;
+  }
+
+  .all-projects__title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .all-projects__text > p {
+    margin-top: var(--space-2);
+  }
+
+  .all-projects__line {
+    max-width: 62ch;
+  }
+
+  .all-projects .links {
+    margin-top: var(--space-4);
+  }
+</style>

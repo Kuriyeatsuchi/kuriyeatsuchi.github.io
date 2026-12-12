@@ -11,6 +11,16 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/" />
   </url>
   <url>
+    <loc>https://yousefalsharif.me/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/projects/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/projects/" />
+  </url>
+  <url>
+    <loc>https://yousefalsharif.me/ar/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/projects/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/projects/" />
+  </url>
+  <url>
     <loc>https://yousefalsharif.me/verisight/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://yousefalsharif.me/verisight/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://yousefalsharif.me/ar/verisight/" />

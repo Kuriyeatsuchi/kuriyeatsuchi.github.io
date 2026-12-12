@@ -4,9 +4,10 @@ import StarField from '../components/StarField.astro';
 import AsciiBackdrop from '../components/AsciiBackdrop.astro';
 import { backdrops } from '../content/backdrops';
 import { content, langOf, localize } from '../content/i18n';
+import { projectLinks } from '../content/projectLinks';
 
 const lang = langOf(Astro.url);
-const { hcgcc, identity, mizan, projectPages, retina, ui, verisight } = content(lang);
+const { hcgcc, identity, projectPages, ui } = content(lang);
 const L = (path: string): string => localize(path, lang);
 
 interface Props {
@@ -22,30 +23,12 @@ interface Props {
 const { title, description, canonicalPath, noindex = false, notFound = false } = Astro.props;
 
 // Projects menu: each project's page plus its own links (only the ones that exist).
-type MenuLink = { label: string; href: string };
-const extra: Record<string, (MenuLink | null)[]> = {
-  verisight: [
-    verisight.liveAppUrl ? { label: ui.verisight.liveApp, href: verisight.liveAppUrl } : null,
-    verisight.codeUrl ? { label: ui.verisight.code, href: verisight.codeUrl } : null,
-  ],
-  mizan: [
-    mizan.liveAppUrl ? { label: ui.mizan.liveApp, href: mizan.liveAppUrl } : null,
-    mizan.codeUrl ? { label: ui.mizan.code, href: mizan.codeUrl } : null,
-  ],
-  retina: [
-    retina.liveAppUrl ? { label: ui.retina.liveApp, href: retina.liveAppUrl } : null,
-    retina.repoUrl ? { label: ui.retina.code, href: retina.repoUrl } : null,
-  ],
-  hcgcc: [
-    hcgcc.deckHref ? { label: ui.hcgcc.openDeck, href: hcgcc.deckHref } : null,
-    { label: ui.hcgccBuilder.heading, href: '/hcgcc#build-title' },
-  ],
-};
+const extra = projectLinks(content(lang));
 // In the menu every project's line must fit on one line on a phone, so HCGCC uses its short name.
 const menu = projectPages.map((p) => ({
   ...p,
   meta: p.slug === 'hcgcc' ? `${hcgcc.competitionShort} · ${hcgcc.result}` : p.meta,
-  links: (extra[p.slug] ?? []).filter((l): l is MenuLink => l !== null),
+  links: extra[p.slug] ?? [],
 }));
 const other = lang === 'ar' ? 'en' : 'ar';
 const abs = (path: string): string | null => (Astro.site ? new URL(path, Astro.site).href : null);
