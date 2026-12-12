@@ -17,7 +17,7 @@
 
   /* Type */
   --font-heading: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;
 
   --step--1: 0.875rem;
@@ -108,6 +108,6 @@
 :root[lang='ar'] {
   --font-heading: 'Instrument Sans', 'IBM Plex Sans Arabic', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic',
     'Segoe UI', Tahoma, system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic',
+  --font-body: 'Instrument Sans', 'IBM Plex Sans Arabic', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic',
     'Segoe UI', Tahoma, system-ui, sans-serif;
 }
