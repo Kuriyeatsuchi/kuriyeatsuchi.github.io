@@ -115,7 +115,7 @@ story = [
         "Built on 1,450 clinician-graded photos from a private clinical dataset; the quality limits pass 98.5% of them and "
         "reject 97% of the same photos blurred by 2 px",
         "Grades diabetic retinopathy with pretrained ResNet18 features and logistic regression: AUC 0.997 (any retinopathy) "
-        "and 0.942 (referable) on a 279-photo held-out split, reported with cross-validation confidence intervals",
+        "and 0.942 (referable) on a 279-photo held-out split",
     ]),
     *entry("<b>Beyond the Streak</b>, Harvard Crimson Global Case Competition 2026, team Fortune", "Nov 2026", [
         "Case: Duolingo's daily users grew 23% but bookings grew only 8%",
