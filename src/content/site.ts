@@ -82,10 +82,10 @@ export interface Mizan {
 export const mizan: Mizan = {
   title: 'Mizan: Is the Trend Real?',
   bullets: [
-    'Web app that tests whether a change in NASA POWER climate data since 1981 is a real trend, an abrupt shift, or noise',
-    'Methods: Theil-Sen slopes, Mann-Kendall test with autocorrelation correction, step-vs-trend check, false discovery rate control',
-    'Calibrated on simulated data: about 5% false alarms on pure noise, compared with up to 44% for a plain trend line',
-    "Across 525 tests in 15 areas of Saudi Arabia, air temperature rose in all 15 (0.24 to 0.49 °C per decade); in 10 of 15 areas the sunlight trend fit equally well as a jump at NASA's 2001 data-source change",
+    'Web app that tests whether a change in NASA POWER climate data since 1981 is a real trend, an abrupt shift, or noise.',
+    'Methods: Theil-Sen slopes, Mann-Kendall test with autocorrelation correction, step-vs-trend check, false discovery rate control.',
+    'Calibrated on simulated data: about 5% false alarms on pure noise, compared with up to 44% for a plain trend line.',
+    "Across 525 tests in 15 areas of Saudi Arabia, air temperature rose in all 15 (0.24 to 0.49 °C per decade); in 10 of 15 areas the sunlight trend fit equally well as a jump at NASA's 2001 data-source change.",
   ],
   codeUrl: 'https://github.com/Kuriyeatsuchi/Mizan',
   liveAppUrl: 'https://mizan-trends.streamlit.app',
@@ -238,11 +238,11 @@ export const verisight: Verisight = {
   oneLine:
     'A WAICY research project exploring how AI checks the evidence behind chest X-ray predictions and decides when to reassess them.',
   bullets: [
-    'A framework, CEVR-Net, that checks the evidence behind a medical image prediction and decides whether to reassess it, in three stages: Predict, Challenge, Correct',
-    'Predict: a shared ResNet-18 encoder with classification and localization heads gives a disease score and an evidence map',
-    'Challenge: three feature interventions suppress the context, the suspected disease evidence and a shifted control; the responses form a 520-dimensional reliability signature',
-    'Correct: a 520–64–32–10 recovery network estimates whether each reassessment would fix or introduce an error, and a cost-sensitive policy reassesses only when the expected benefit passes a calibrated threshold',
-    'Proof of concept: active tuberculosis screening on 8,260 TBX11K chest X-rays, with 1,764 held out for the final test',
+    'A framework, CEVR-Net, that checks the evidence behind a medical image prediction and decides whether to reassess it, in three stages: Predict, Challenge, Correct.',
+    'Predict: a shared ResNet-18 encoder with classification and localization heads gives a disease score and an evidence map.',
+    'Challenge: three feature interventions suppress the context, the suspected disease evidence and a shifted control; the responses form a 520-dimensional reliability signature.',
+    'Correct: a 520–64–32–10 recovery network estimates whether each reassessment would fix or introduce an error, and a cost-sensitive policy reassesses only when the expected benefit passes a calibrated threshold.',
+    'Proof of concept: active tuberculosis screening on 8,260 TBX11K chest X-rays, with 1,764 held out for the final test.',
   ],
   teamCredit: 'Team: Hassan Sultan, Yousef Alsharif',
   myRole: null, // TODO(content): my role
