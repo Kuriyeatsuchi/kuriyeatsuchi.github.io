@@ -133,7 +133,8 @@ export const retina: Retina = {
   stage1:
     'brightness, contrast, resolution and sharpness measured inside the retina; exact duplicate files flagged.',
   stage2: 'pretrained ResNet18 as a feature extractor + logistic regression.',
-  data: null, // TODO(content): dataset size, patient split, permission to describe publicly
+  // Counts and permission from CONTENT.md (Data); wording PROPOSED (2026-12-12). Patient split still TODO.
+  data: 'Private clinical dataset: 1,450 photos (train 1,051 · validation 120 · held-out test 279).',
   results: {
     anyRetinopathyAuc: 0.997,
     anyRetinopathyCi: null, // TODO(content): 95% CI
@@ -391,6 +392,7 @@ export const ui = {
     testSet: 'Held-out test set: 279 photos, 106 with retinopathy (84 referable).',
     stage1: 'Stage 1, quality',
     stage2: 'Stage 2, grading',
+    data: 'Data', // PROPOSED (2026-12-12)
     stack: 'Stack',
     code: 'Code on GitHub',
     liveApp: 'Live app',

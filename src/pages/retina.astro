@@ -35,6 +35,15 @@ const samples = [
         </div>
 
         {
+          retina.data && (
+            <div class="block">
+              <h2 class="subhead">{ui.retina.data}</h2>
+              <p class="cap">{retina.data}</p>
+            </div>
+          )
+        }
+
+        {
           retina.results && (
             <div class="block">
               <h2 class="subhead">{ui.retina.results}</h2>
