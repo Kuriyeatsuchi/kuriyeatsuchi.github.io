@@ -68,30 +68,24 @@ const description = projectPages.map((p) => p.title).join(' · ');
     border-bottom: 0;
   }
 
-  /* Computers: one rectangle split into four quarters by hairlines (Yousef, 2026-12-12; an
-     exception to the "no 4-item grids" rule he asked for). Each quarter: shape left, text right. */
+  /* Computers: the four projects in two columns that use the whole width of the window, with no
+     box or lines (Yousef, 2026-12-12; his exception to "no 4-item grids"). Shape left of each. */
   @media (min-width: 960px) {
     .all-projects {
+      --span: min(100vw - 2 * var(--gutter), 1800px);
+      width: var(--span);
+      margin-inline-start: calc((100% - var(--span)) / 2);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      gap: var(--space-8) clamp(48px, 6vw, 120px);
+      border-top: 0;
     }
 
     .all-projects__item {
-      grid-template-columns: 140px minmax(0, 1fr);
+      grid-template-columns: clamp(140px, 12vw, 220px) minmax(0, 1fr);
       gap: var(--space-6);
       align-items: start;
-      padding: var(--space-7) var(--space-6);
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    .all-projects__item:nth-child(odd) {
-      border-inline-end: 1px solid var(--border-strong);
-    }
-
-    .all-projects__item:nth-last-child(-n + 2):nth-child(odd),
-    .all-projects__item:last-child {
+      padding: var(--space-6) 0;
       border-bottom: 0;
     }
 
