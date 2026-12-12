@@ -39,6 +39,15 @@ const { identity, proofChips, ui } = content(lang);
           )
         }
 
+        <div class="hero__actions">
+          {
+            identity.cvHref && (
+              <a class="btn btn-primary hero__cv" href={identity.cvHref} download>
+                {ui.hero.downloadCv}
+              </a>
+            )
+          }
+        </div>
         <div class="hero__samples" data-eye-samples>
           <p class="hero__drop">
             <span class="hero__drop-mouse">{ui.eyeGate.hint}</span>
@@ -55,16 +64,6 @@ const { identity, proofChips, ui } = content(lang);
               ))
             }
           </ul>
-        </div>
-
-        <div class="hero__actions">
-          {
-            identity.cvHref && (
-              <a class="hero__cv" href={identity.cvHref} download>
-                {ui.hero.downloadCv}
-              </a>
-            )
-          }
         </div>
       </div>
 
@@ -301,8 +300,9 @@ const { identity, proofChips, ui } = content(lang);
     white-space: nowrap;
   }
 
+  /* The example photos come after the CV button, quieter (review fix, 2026-12-12). */
   .hero__samples {
-    margin-top: var(--space-6);
+    margin-top: var(--space-7);
   }
 
   .hero__drop {
@@ -360,10 +360,7 @@ const { identity, proofChips, ui } = content(lang);
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3) var(--space-6);
-    margin-top: var(--space-7);
+    margin-top: var(--space-6);
   }
 
-  .hero__cv {
-    font-weight: 600;
-  }
 </style>
