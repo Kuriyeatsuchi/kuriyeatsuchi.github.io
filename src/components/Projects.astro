@@ -15,7 +15,10 @@ const { projectPages, ui } = content(lang);
             <a class="project-row" href={L(`/${p.slug}`)} data-project={p.slug}>
               <span class="project-row__title">{p.title}</span>
               <span class="project-row__meta dim">{p.meta}</span>
-              <span class="project-row__line">{p.line}</span>
+              <span class="project-row__body">
+                <span class="project-row__line">{p.line}</span>
+                {p.result && <span class="project-row__result">{p.result}</span>}
+              </span>
               <span class="project-row__slot" data-slot={`row-${p.slug}`} aria-hidden="true"></span>
             </a>
           </li>
@@ -80,7 +83,9 @@ const { projectPages, ui } = content(lang);
   @media (min-width: 960px) {
     .project-row {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 180px;
-      grid-template-areas: 'title line slot' 'meta line slot';
+      grid-template-rows: auto auto 1fr;
+      /* The text and the shape span the flexible last row, so the meta sits right under the title. */
+      grid-template-areas: 'title body slot' 'meta body slot' '. body slot';
       align-items: start;
     }
 
@@ -92,8 +97,8 @@ const { projectPages, ui } = content(lang);
       grid-area: meta;
     }
 
-    .project-row__line {
-      grid-area: line;
+    .project-row__body {
+      grid-area: body;
     }
 
     .project-row__slot {
@@ -122,5 +127,17 @@ const { projectPages, ui } = content(lang);
 
   .project-row__line {
     color: var(--text);
+  }
+
+  .project-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .project-row__result {
+    color: var(--text);
+    font-weight: 600;
+    font-size: var(--step--1);
   }
 </style>

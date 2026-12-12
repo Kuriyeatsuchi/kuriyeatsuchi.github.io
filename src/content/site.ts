@@ -670,13 +670,15 @@ export interface ProjectPage {
   title: string;
   meta: string;
   line: string;
+  /** One result, shown under the line on the home page (review fix, 2026-12-12). From CONTENT.md. */
+  result: string | null;
 }
 
 export const projectPages: readonly ProjectPage[] = [
-  { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine },
-  { slug: 'mizan', title: mizan.title, meta: ui.mizan.meta, line: mizan.bullets[0] ?? '' },
-  { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine },
-  { slug: 'hcgcc', title: hcgcc.title, meta: `${hcgcc.competition} · ${hcgcc.result}`, line: hcgcc.theCase },
+  { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine, result: null },
+  { slug: 'mizan', title: mizan.title, meta: ui.mizan.meta, line: mizan.bullets[0] ?? '', result: mizan.bullets[2] ?? null },
+  { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine, result: retina.results ? `${ui.retina.anyRetinopathy}: AUC ${retina.results.anyRetinopathyAuc} · ${ui.retina.referable}: AUC ${retina.results.referableAuc}` : null },
+  { slug: 'hcgcc', title: hcgcc.title, meta: `${hcgcc.competition} · ${hcgcc.result}`, line: hcgcc.theCase, result: hcgcc.headlineNumbers[1] ? `${hcgcc.headlineNumbers[1].value} ${hcgcc.headlineNumbers[1].label}` : null },
 ];
 
 /** Modeled revenue by part (CONTENT.md "Our answer" and "Model"), in $M. */
