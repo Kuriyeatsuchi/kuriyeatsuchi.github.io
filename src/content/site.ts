@@ -342,8 +342,9 @@ export const ui = {
     title: 'Yousef Alsharif',
     // PROPOSED (alt text of the link-preview image)
     ogImageAlt: 'A 3D eye made of points, looking straight ahead, on a dark starry background', // PROPOSED
+    // PROPOSED (2026-12-12): the tagline plus the existing line, so search results say what he does.
     description:
-      'Yousef Alsharif, student at Abdulrahman Fakieh Model Schools in Jeddah, Saudi Arabia. Projects, competitions and contact.',
+      'Yousef Alsharif, high school student in computer science and machine learning at Abdulrahman Fakieh Model Schools, Jeddah, Saudi Arabia. Projects, competitions and contact.',
   },
   /** Two lines, rendered one per line. */
   heroSubline: ['Jeddah, Saudi Arabia', 'Abdulrahman Fakieh Model Schools · Class of 2028'],
