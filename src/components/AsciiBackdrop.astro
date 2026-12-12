@@ -16,7 +16,8 @@
  * On every screen since 2026-12-04 (phones had only the starfield before). On touch screens the art
  * re-fits only when the width changes, so the address bar sliding away while scrolling doesn't
  * zoom it. Once the visitor scrolls past most of the first screen the art fades to 40% of its
- * opacity, so the reading text below sits on a calmer background (2026-12-12).
+ * opacity, so the reading text below sits on a calmer background; on every page but home it starts
+ * dimmed (2026-12-12).
  * If no piece can play, the element is removed and "backdropgone" lets the starfield start.
  */
 import { backdrops } from '../content/backdrops';
@@ -163,7 +164,10 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     transition: opacity 400ms ease;
   }
 
-  .ascii-backdrop.is-dim {
+  /* Dimmed after scrolling on the home page, and from the start on every other page, where
+     text sits on the first screen (2026-12-12). */
+  .ascii-backdrop.is-dim,
+  :global(body:not(:has(.site-header[data-home]))) .ascii-backdrop {
     opacity: calc(var(--backdrop-opacity, 0.5) * 0.4);
   }
 
