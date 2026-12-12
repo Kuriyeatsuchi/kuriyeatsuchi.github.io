@@ -218,6 +218,8 @@ const themes = [
           </ul>
         </nav>
         <div class="site-header__tools">
+          {/* The way into the formal page, on every page (Yousef, 2026-12-12). */}
+          <a class="lang-switch" href={L('/formal')}>{ui.formal.link}</a>
           {
             otherPath && (
               <a class="lang-switch" href={otherPath} lang={other} hreflang={other} aria-label={ui.nav.otherLanguageLabel}>
