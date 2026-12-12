@@ -138,7 +138,6 @@ export const competitiveProgramming: CompetitiveProgramming = cpEn;
 export const achievements: readonly Achievement[] = [
   { date: 'ديسمبر 2026', title: 'WAICY ‏2026، الجائزة الفضية عالميًا، مسار عرض الذكاء الاصطناعي للمرحلة الثانوية (VeriSight AI)', detail: null },
   { date: 'نوفمبر 2026', title: 'HCGCC ‏2026، ضمن أفضل 50 فريقًا عالميًا', detail: null },
-  { date: 'نوفمبر 2026', title: 'تحدي ناسا الدولي لتطبيقات الفضاء، شهادة Galactic Problem Solver (ميزان)', detail: null },
   {
     date: 'يناير 2026',
     title: 'متأهل لنهائيات أولمبياد العلوم والرياضيات الوطني «نسمو» (NSMO)، المعلوماتية',
@@ -153,7 +152,7 @@ export const achievements: readonly Achievement[] = [
   {
     date: null,
     title: 'برنامج تميّز (موهبة)، دفعة 2028',
-    detail: 'برنامج موهبة الانتقائي للصف الحادي عشر للالتحاق بالجامعات النخبوية، ويشمل القبول فيه مقابلة. طالب موهوب في موهبة منذ 2019 (درجة مقياس موهبة: 1604).',
+    detail: 'برنامج موهبة الانتقائي للصف الحادي عشر للالتحاق بالجامعات النخبوية. طالب موهوب في موهبة منذ 2019 (درجة مقياس موهبة: 1604).',
   },
 ];
 

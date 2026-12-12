@@ -303,8 +303,6 @@ export const achievements: readonly Achievement[] = [
   // Results page screenshot (Yousef, 2026-12-07); month is when the results came out.
   { date: 'Dec 2026', title: 'WAICY 2026, Global Silver Award, High School AI Showcase Track (VeriSight AI)', detail: null },
   { date: 'Nov 2026', title: 'HCGCC 2026, Top 50 teams globally', detail: null },
-  // From the CV (Yousef OK'd CV facts on the site, 2026-12-12).
-  { date: 'Nov 2026', title: 'NASA International Space Apps Challenge, Galactic Problem Solver (Mizan)', detail: null },
   {
     date: 'Jan 2026',
     title: 'National Math & Science Olympiad (NSMO) Finalist, Informatics',
@@ -324,7 +322,7 @@ export const achievements: readonly Achievement[] = [
     title: 'Tamayuz Scholar (Mawhiba), Class of 2028',
     // Yousef's explanation + CV fact (2026-12-12); wording PROPOSED. Admission count unconfirmed, left out.
     detail:
-      "Mawhiba's selective grade-11 program for elite universities; admission includes an interview. Mawhiba gifted student since 2019 (MMCAT score: 1604).",
+      "Mawhiba's selective grade-11 program for elite universities. Mawhiba gifted student since 2019 (MMCAT score: 1604).",
   },
   // TODO(content): USACO
 ];
