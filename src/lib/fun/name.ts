@@ -33,6 +33,8 @@ export function startName(name: HTMLElement): void {
   );
   name.classList.add('is-playful');
   const spans = Array.from(name.querySelectorAll<HTMLElement>('.fun-letter'));
+  // Each letter waves a little after the one before it during the party (party.ts).
+  spans.forEach((s, i) => s.style.setProperty('animation-delay', `${-i * 0.07}s`));
   let letters: Letter[] = [];
   let raf = 0;
   let t = 0;

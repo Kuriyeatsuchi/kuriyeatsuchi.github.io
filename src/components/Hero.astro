@@ -108,6 +108,8 @@ const { identity, proofChips, ui } = content(lang);
     if (pop) void import('../lib/fun/popup').then((m) => m.startPopup(funBox, pop));
     const name = document.getElementById('hero-title');
     if (name) void import('../lib/fun/name').then((m) => m.startName(name));
+    void import('../lib/fun/party').then((m) => m.startParty());
+    if (matchMedia('(hover: none)').matches) void import('../lib/fun/dust').then((m) => m.startDust());
   }
 </script>
 
@@ -158,6 +160,24 @@ const { identity, proofChips, ui } = content(lang);
   .hero__name:global(.is-falling) {
     position: relative;
     z-index: 20;
+  }
+
+  /* ↑ ↑ ↓ ↓ (party.ts): the buttons spin and the name's letters wave for 4 s. */
+  :global(html.fun-party) .fun__btn {
+    animation: fun-spin 0.8s linear infinite;
+  }
+
+  :global(html.fun-party) .hero__name :global(.fun-letter) {
+    animation: fun-wave 0.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes fun-spin {
+    to { rotate: 360deg; }
+  }
+
+  @keyframes fun-wave {
+    from { translate: 0 6px; }
+    to { translate: 0 -10px; }
   }
 
   /* Achievements and Contact open in the pop-up instead (popup.ts). */
