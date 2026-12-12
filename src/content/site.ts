@@ -469,6 +469,7 @@ export const ui = {
     loading: 'Loading from GitHub…',
     failed: "Couldn't reach GitHub right now.",
     seeOnGithub: 'See them on GitHub',
+    showMore: 'Show more',
     merged: 'merged',
     fullSite: 'Full site',
   },

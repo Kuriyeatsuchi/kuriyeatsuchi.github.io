@@ -275,6 +275,7 @@ export const ui: Ui = {
     loading: 'جارٍ التحميل من GitHub…',
     failed: 'تعذّر الوصول إلى GitHub الآن.',
     seeOnGithub: 'شاهدها على GitHub',
+    showMore: 'عرض المزيد',
     merged: 'دُمج',
     fullSite: 'الموقع الكامل',
   },

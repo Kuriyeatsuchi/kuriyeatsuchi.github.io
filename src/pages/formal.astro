@@ -97,6 +97,7 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
       <p class="formal__dim">{F.openSourceNote}</p>
       <p class="formal__status" data-oss-status aria-live="polite">{F.loading}</p>
       <ol class="formal__oss" data-oss-list hidden></ol>
+      <p class="formal__more" data-oss-more hidden><button type="button" class="formal__more-btn">{F.showMore}</button></p>
       <p class="formal__more"><a href={prSearch}>{F.seeOnGithub}</a></p>
     </section>
 
@@ -120,11 +121,13 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
     mail.hidden = false;
   }
 
-  // Open source: merged pull requests to other people's projects, newest first.
+  // Open source: merged pull requests to other people's projects, newest first. The first 3 show;
+  // each "Show more" click reveals 10 more, and the button goes once all are visible.
   const oss = document.querySelector<HTMLElement>('[data-oss]');
   const status = oss?.querySelector<HTMLElement>('[data-oss-status]');
   const list = oss?.querySelector<HTMLOListElement>('[data-oss-list]');
-  if (oss && status && list && oss.dataset.github) {
+  const more = oss?.querySelector<HTMLElement>('[data-oss-more]');
+  if (oss && status && list && more && oss.dataset.github) {
     const fmt = new Intl.DateTimeFormat(oss.dataset.lang === 'ar' ? 'ar' : 'en', { month: 'short', year: 'numeric' });
     void loadGithub(oss.dataset.github).then((got) => {
       const merged = got?.data.merged ?? [];
@@ -146,6 +149,19 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
         li.append(title, meta);
         list.append(li);
       }
+      const rows = [...list.children] as HTMLElement[];
+      let shown = 0;
+      const reveal = (n: number): void => {
+        shown = Math.min(rows.length, shown + n);
+        rows.forEach((r, i) => (r.hidden = i >= shown));
+        more.hidden = shown >= rows.length;
+      };
+      reveal(3);
+      more.querySelector('button')?.addEventListener('click', () => {
+        const first = rows[shown];
+        reveal(10);
+        first?.querySelector('a')?.focus({ preventScroll: true });
+      });
       status.hidden = true;
       list.hidden = false;
     });
@@ -345,6 +361,20 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
 
   .formal__more {
     margin-top: var(--space-4);
+  }
+
+  .formal__more-btn {
+    font: inherit;
+    color: var(--text);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-1) var(--space-4);
+    cursor: pointer;
+  }
+
+  .formal__more-btn:hover {
+    border-color: var(--text);
   }
 
   .formal__foot {
