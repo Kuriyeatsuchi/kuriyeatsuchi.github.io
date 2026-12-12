@@ -4,9 +4,9 @@ import { content, langOf, localize } from '../content/i18n';
 const lang = langOf(Astro.url);
 const L = (path: string): string => localize(path, lang);
 const { identity, proofChips, ui } = content(lang);
-// Fun mode's pixel wings (a feathered wing, 22 x 16 pixels; light, mid and dark feathers).
-const wingL = '<svg viewBox="0 0 22 16" shape-rendering="crispEdges" aria-hidden="true"><g><path class="wa" d="M11 0h5v1h-5zM8 1h10v1h-10zM6 2h14v1h-14zM4 3h5v1h-5zM15 3h6v1h-6zM3 4h3v1h-3zM17 4h5v1h-5zM2 5h2v1h-2zM18 5h4v1h-4zM1 6h2v1h-2zM19 6h3v1h-3zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM14 7h1v1h-1zM19 7h2v1h-2zM0 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1z"/><path class="wb" d="M9 3h6v1h-6zM6 4h11v1h-11zM4 5h3v1h-3zM8 5h4v1h-4zM13 5h5v1h-5zM3 6h2v1h-2zM6 6h3v1h-3zM10 6h4v1h-4zM15 6h4v1h-4zM2 7h2v1h-2zM6 7h2v1h-2zM10 7h3v1h-3zM15 7h4v1h-4zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h3v1h-3zM14 8h4v1h-4zM1 9h1v1h-1zM4 9h2v1h-2zM8 9h2v1h-2zM12 9h4v1h-4zM0 10h1v1h-1zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h3v1h-3zM2 11h2v1h-2zM6 11h2v1h-2zM10 11h2v1h-2zM2 12h1v1h-1zM5 12h2v1h-2zM9 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1z"/><path class="wc" d="M7 5h1v1h-1zM12 5h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM9 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1z"/></g></svg>';
-const wingR = '<svg viewBox="0 0 22 16" shape-rendering="crispEdges" aria-hidden="true"><g transform="translate(22 0) scale(-1 1)"><path class="wa" d="M11 0h5v1h-5zM8 1h10v1h-10zM6 2h14v1h-14zM4 3h5v1h-5zM15 3h6v1h-6zM3 4h3v1h-3zM17 4h5v1h-5zM2 5h2v1h-2zM18 5h4v1h-4zM1 6h2v1h-2zM19 6h3v1h-3zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM14 7h1v1h-1zM19 7h2v1h-2zM0 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1z"/><path class="wb" d="M9 3h6v1h-6zM6 4h11v1h-11zM4 5h3v1h-3zM8 5h4v1h-4zM13 5h5v1h-5zM3 6h2v1h-2zM6 6h3v1h-3zM10 6h4v1h-4zM15 6h4v1h-4zM2 7h2v1h-2zM6 7h2v1h-2zM10 7h3v1h-3zM15 7h4v1h-4zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h3v1h-3zM14 8h4v1h-4zM1 9h1v1h-1zM4 9h2v1h-2zM8 9h2v1h-2zM12 9h4v1h-4zM0 10h1v1h-1zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h3v1h-3zM2 11h2v1h-2zM6 11h2v1h-2zM10 11h2v1h-2zM2 12h1v1h-1zM5 12h2v1h-2zM9 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1z"/><path class="wc" d="M7 5h1v1h-1zM12 5h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM9 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1z"/></g></svg>';
+// Fun mode's wings: layered feathers drawn by scripts/fun-wing.py (root at the inner edge).
+const wingL = '<svg viewBox="-27 7 127 90" aria-hidden="true"><g><path class="wb" d="M100.0 62.0C91.8 73.1 90.5 92.5 96.4 95.8C103.0 93.8 105.7 74.6 100.0 62.0ZM95.3 58.0C85.4 69.7 81.2 91.5 86.7 96.0C93.6 94.3 99.2 72.9 95.3 58.0ZM90.7 54.0C78.9 65.6 71.4 88.7 76.3 94.1C83.6 93.1 92.4 70.4 90.7 54.0ZM86.0 50.0C72.3 61.1 61.3 84.9 65.5 91.1C73.0 90.7 85.3 67.6 86.0 50.0ZM81.3 46.0C65.8 56.3 51.1 80.0 54.4 86.9C62.1 87.3 78.0 64.3 81.3 46.0ZM76.7 42.0C59.3 51.1 40.8 74.2 43.2 81.6C51.0 82.8 70.6 60.7 76.7 42.0ZM72.0 38.0C52.9 45.6 30.6 67.4 32.0 75.3C39.8 77.2 63.1 56.5 72.0 38.0ZM67.3 34.0C46.6 39.7 20.7 59.6 21.0 67.9C28.7 70.7 55.6 52.0 67.3 34.0ZM62.7 30.0C40.6 33.6 11.1 51.0 10.3 59.4C17.9 63.1 48.1 47.0 62.7 30.0ZM58.0 26.0C34.8 27.2 2.1 41.6 0.2 50.0C7.5 54.5 40.7 41.5 58.0 26.0ZM53.3 22.0C29.3 20.6 -6.2 31.4 -9.4 39.6C-2.4 45.0 33.5 35.7 53.3 22.0ZM48.7 18.0C24.1 13.8 -13.9 20.5 -18.1 28.4C-11.7 34.6 26.5 29.5 48.7 18.0ZM44.0 14.0C19.2 6.9 -20.6 9.1 -26.0 16.4C-20.1 23.4 19.8 22.9 44.0 14.0Z"/><path class="wm" d="M100.0 62.0C90.7 67.8 87.2 81.1 92.6 84.8C99.2 84.9 104.1 72.2 100.0 62.0ZM94.8 57.6C84.6 63.3 79.2 77.5 84.1 82.0C90.8 82.6 97.5 69.0 94.8 57.6ZM89.7 53.2C78.6 58.4 71.2 73.0 75.6 78.1C82.3 79.3 91.0 65.4 89.7 53.2ZM84.5 48.8C72.6 53.4 63.2 68.0 67.0 73.6C73.7 75.3 84.3 61.6 84.5 48.8ZM79.4 44.3C66.6 48.1 55.2 62.5 58.4 68.6C65.0 70.9 77.5 57.5 79.4 44.3ZM74.2 39.9C60.7 42.8 47.3 56.5 49.8 63.1C56.2 66.0 70.7 53.3 74.2 39.9ZM69.1 35.5C54.9 37.3 39.5 50.2 41.3 57.1C47.5 60.5 63.8 48.8 69.1 35.5ZM63.9 31.1C49.2 31.7 31.9 43.4 32.9 50.6C38.9 54.6 57.0 44.1 63.9 31.1ZM58.8 26.7C43.6 26.0 24.4 36.3 24.7 43.6C30.3 48.2 50.1 39.2 58.8 26.7ZM53.6 22.3C38.1 20.2 17.3 28.8 16.7 36.2C22.0 41.3 43.3 34.1 53.6 22.3ZM48.5 17.8C32.7 14.3 10.4 21.1 9.0 28.4C13.9 34.0 36.6 28.7 48.5 17.8Z"/><path class="wa" d="M100.0 62.0C92.1 62.4 88.7 69.0 93.1 73.0C98.6 75.2 103.1 69.3 100.0 62.0ZM94.0 56.9C85.8 57.2 81.5 64.2 85.5 68.6C90.9 71.1 96.3 64.8 94.0 56.9ZM88.1 51.8C79.6 51.8 74.4 59.0 78.1 63.7C83.3 66.6 89.6 60.2 88.1 51.8ZM82.2 46.7C73.4 46.3 67.3 53.6 70.6 58.6C75.7 61.7 82.8 55.4 82.2 46.7ZM76.2 41.6C67.3 40.9 60.3 48.0 63.1 53.3C68.1 56.7 76.0 50.5 76.2 41.6ZM70.2 36.5C61.2 35.3 53.3 42.3 55.7 47.8C60.4 51.5 69.1 45.6 70.2 36.5ZM64.3 31.4C55.1 29.7 46.3 36.4 48.3 42.1C52.8 46.1 62.3 40.6 64.3 31.4ZM58.4 26.3C49.0 24.1 39.4 30.4 40.9 36.3C45.2 40.6 55.5 35.4 58.4 26.3ZM52.4 21.2C43.0 18.5 32.5 24.3 33.6 30.3C37.6 34.8 48.6 30.2 52.4 21.2Z"/><path class="wa" d="M100 55Q76.0 22.0 38 13Q42 21 50 19Q82.0 38.0 100 69Z"/></g></svg>';
+const wingR = '<svg viewBox="-27 7 127 90" aria-hidden="true"><g transform="translate(73 0) scale(-1 1)"><path class="wb" d="M100.0 62.0C91.8 73.1 90.5 92.5 96.4 95.8C103.0 93.8 105.7 74.6 100.0 62.0ZM95.3 58.0C85.4 69.7 81.2 91.5 86.7 96.0C93.6 94.3 99.2 72.9 95.3 58.0ZM90.7 54.0C78.9 65.6 71.4 88.7 76.3 94.1C83.6 93.1 92.4 70.4 90.7 54.0ZM86.0 50.0C72.3 61.1 61.3 84.9 65.5 91.1C73.0 90.7 85.3 67.6 86.0 50.0ZM81.3 46.0C65.8 56.3 51.1 80.0 54.4 86.9C62.1 87.3 78.0 64.3 81.3 46.0ZM76.7 42.0C59.3 51.1 40.8 74.2 43.2 81.6C51.0 82.8 70.6 60.7 76.7 42.0ZM72.0 38.0C52.9 45.6 30.6 67.4 32.0 75.3C39.8 77.2 63.1 56.5 72.0 38.0ZM67.3 34.0C46.6 39.7 20.7 59.6 21.0 67.9C28.7 70.7 55.6 52.0 67.3 34.0ZM62.7 30.0C40.6 33.6 11.1 51.0 10.3 59.4C17.9 63.1 48.1 47.0 62.7 30.0ZM58.0 26.0C34.8 27.2 2.1 41.6 0.2 50.0C7.5 54.5 40.7 41.5 58.0 26.0ZM53.3 22.0C29.3 20.6 -6.2 31.4 -9.4 39.6C-2.4 45.0 33.5 35.7 53.3 22.0ZM48.7 18.0C24.1 13.8 -13.9 20.5 -18.1 28.4C-11.7 34.6 26.5 29.5 48.7 18.0ZM44.0 14.0C19.2 6.9 -20.6 9.1 -26.0 16.4C-20.1 23.4 19.8 22.9 44.0 14.0Z"/><path class="wm" d="M100.0 62.0C90.7 67.8 87.2 81.1 92.6 84.8C99.2 84.9 104.1 72.2 100.0 62.0ZM94.8 57.6C84.6 63.3 79.2 77.5 84.1 82.0C90.8 82.6 97.5 69.0 94.8 57.6ZM89.7 53.2C78.6 58.4 71.2 73.0 75.6 78.1C82.3 79.3 91.0 65.4 89.7 53.2ZM84.5 48.8C72.6 53.4 63.2 68.0 67.0 73.6C73.7 75.3 84.3 61.6 84.5 48.8ZM79.4 44.3C66.6 48.1 55.2 62.5 58.4 68.6C65.0 70.9 77.5 57.5 79.4 44.3ZM74.2 39.9C60.7 42.8 47.3 56.5 49.8 63.1C56.2 66.0 70.7 53.3 74.2 39.9ZM69.1 35.5C54.9 37.3 39.5 50.2 41.3 57.1C47.5 60.5 63.8 48.8 69.1 35.5ZM63.9 31.1C49.2 31.7 31.9 43.4 32.9 50.6C38.9 54.6 57.0 44.1 63.9 31.1ZM58.8 26.7C43.6 26.0 24.4 36.3 24.7 43.6C30.3 48.2 50.1 39.2 58.8 26.7ZM53.6 22.3C38.1 20.2 17.3 28.8 16.7 36.2C22.0 41.3 43.3 34.1 53.6 22.3ZM48.5 17.8C32.7 14.3 10.4 21.1 9.0 28.4C13.9 34.0 36.6 28.7 48.5 17.8Z"/><path class="wa" d="M100.0 62.0C92.1 62.4 88.7 69.0 93.1 73.0C98.6 75.2 103.1 69.3 100.0 62.0ZM94.0 56.9C85.8 57.2 81.5 64.2 85.5 68.6C90.9 71.1 96.3 64.8 94.0 56.9ZM88.1 51.8C79.6 51.8 74.4 59.0 78.1 63.7C83.3 66.6 89.6 60.2 88.1 51.8ZM82.2 46.7C73.4 46.3 67.3 53.6 70.6 58.6C75.7 61.7 82.8 55.4 82.2 46.7ZM76.2 41.6C67.3 40.9 60.3 48.0 63.1 53.3C68.1 56.7 76.0 50.5 76.2 41.6ZM70.2 36.5C61.2 35.3 53.3 42.3 55.7 47.8C60.4 51.5 69.1 45.6 70.2 36.5ZM64.3 31.4C55.1 29.7 46.3 36.4 48.3 42.1C52.8 46.1 62.3 40.6 64.3 31.4ZM58.4 26.3C49.0 24.1 39.4 30.4 40.9 36.3C45.2 40.6 55.5 35.4 58.4 26.3ZM52.4 21.2C43.0 18.5 32.5 24.3 33.6 30.3C37.6 34.8 48.6 30.2 52.4 21.2Z"/><path class="wa" d="M100 55Q76.0 22.0 38 13Q42 21 50 19Q82.0 38.0 100 69Z"/></g></svg>';
 const wings = `<span class="fun__wing fun__wing--l">${wingL}</span><span class="fun__wing fun__wing--r">${wingR}</span>`;
 ---
 <section class="hero" aria-labelledby="hero-title">
@@ -265,9 +265,11 @@ const wings = `<span class="fun__wing fun__wing--l">${wingL}</span><span class="
 
   :global(.fun__wing) {
     position: absolute;
-    top: -30px;
-    width: 66px;
-    height: 48px;
+    /* The wing's root (61% down its box) sits on the button's side at half height, overlapping
+       the edge by 3px so it reads as attached; the feathers sweep up and outward. */
+    top: calc(50% - 31px);
+    width: 72px;
+    height: 51px;
     pointer-events: none;
     animation: fun-flap-l 0.7s ease-in-out infinite alternate;
   }
@@ -276,20 +278,26 @@ const wings = `<span class="fun__wing fun__wing--l">${wingL}</span><span class="
     display: block;
     width: 100%;
     height: 100%;
+    overflow: visible;
+  }
+
+  :global(.fun__wing path) {
+    stroke: var(--border-strong);
+    stroke-width: 0.9;
   }
 
   :global(.fun__wing .wa) { fill: var(--text); }
+  :global(.fun__wing .wm) { fill: color-mix(in srgb, var(--text) 60%, var(--text-dim)); }
   :global(.fun__wing .wb) { fill: var(--text-dim); }
-  :global(.fun__wing .wc) { fill: var(--border-strong); }
 
   :global(.fun__wing--l) {
-    right: calc(100% - 12px);
-    transform-origin: 100% 40%;
+    right: calc(100% - 3px);
+    transform-origin: 100% 61%;
   }
 
   :global(.fun__wing--r) {
-    left: calc(100% - 12px);
-    transform-origin: 0% 40%;
+    left: calc(100% - 3px);
+    transform-origin: 0% 61%;
     animation-name: fun-flap-r;
   }
 
@@ -304,11 +312,11 @@ const wings = `<span class="fun__wing fun__wing--l">${wingL}</span><span class="
   }
 
   .fun__btn:global(.is-asleep) :global(.fun__wing--l) {
-    transform: rotate(-30deg);
+    transform: rotate(40deg) scaleY(0.7);
   }
 
   .fun__btn:global(.is-asleep) :global(.fun__wing--r) {
-    transform: rotate(30deg);
+    transform: rotate(-40deg) scaleY(0.7);
   }
 
   /* Asleep on the name: a small "z" drifts up from each button. */
@@ -333,13 +341,13 @@ const wings = `<span class="fun__wing fun__wing--l">${wingL}</span><span class="
   }
 
   @keyframes fun-flap-l {
-    from { transform: rotate(-20deg); }
-    to { transform: rotate(16deg); }
+    from { transform: rotate(18deg) scaleY(0.8); }
+    to { transform: rotate(-8deg); }
   }
 
   @keyframes fun-flap-r {
-    from { transform: rotate(20deg); }
-    to { transform: rotate(-16deg); }
+    from { transform: rotate(-18deg) scaleY(0.8); }
+    to { transform: rotate(8deg); }
   }
 
   /* Phones: the first tap makes a button hop away (drift.ts); the second follows the link. */

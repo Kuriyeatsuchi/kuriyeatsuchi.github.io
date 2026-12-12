@@ -85,7 +85,7 @@ export function startDrift(box: HTMLElement): void {
     const r = box.getBoundingClientRect();
     // Side by side from the start of the name, with room for the wings between them.
     let x = n.left - r.left + 24;
-    for (let k = 0; k < i; k++) x += bodies[k].w + 80;
+    for (let k = 0; k < i; k++) x += bodies[k].w + 120;
     return { x, y: n.top - r.top - b.h - 14 };
   };
 
@@ -146,7 +146,7 @@ export function startDrift(box: HTMLElement): void {
       if (b.y > H - b.h) b.vy = -Math.abs(b.vy);
     }
     // Keep a small gap between buttons.
-    const gap = 80; // room for the wings
+    const gap = 130; // room for the wings
     for (let i = 0; i < bodies.length; i++) {
       for (let j = i + 1; j < bodies.length; j++) {
         const a = bodies[i];
