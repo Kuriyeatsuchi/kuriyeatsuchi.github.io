@@ -56,6 +56,7 @@
 :root[data-formal],
 :root[data-formal][data-theme] {
   --bg: #ffffff;
+  --thumb-bg: #0b0d12; /* project pictures keep the main site's dark background */
   --surface: #f3f3f3;
   --text: #111111; /* 18.9:1 on white */
   --text-dim: #555555; /* 7.5:1 on white */

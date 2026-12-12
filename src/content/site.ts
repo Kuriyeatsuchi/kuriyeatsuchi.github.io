@@ -465,8 +465,6 @@ export const ui = {
     research: 'Research interests',
     link: 'Formal version',
     title: 'Formal version',
-    tabsLabel: 'Sections',
-    about: 'About',
     openSource: 'Open source',
     openSourceNote: 'Merged pull requests to other projects, loaded live from GitHub.',
     loading: 'Loading from GitHub…',

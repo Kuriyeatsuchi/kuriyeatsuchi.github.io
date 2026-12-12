@@ -271,8 +271,6 @@ export const ui: Ui = {
     research: 'الاهتمامات البحثية',
     link: 'النسخة الرسمية',
     title: 'النسخة الرسمية',
-    tabsLabel: 'الأقسام',
-    about: 'نبذة',
     openSource: 'المصادر المفتوحة',
     openSourceNote: 'طلبات دمج مقبولة في مشاريع أخرى، تُجلب مباشرة من GitHub.',
     loading: 'جارٍ التحميل من GitHub…',

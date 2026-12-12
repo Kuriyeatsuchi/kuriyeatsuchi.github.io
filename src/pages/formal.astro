@@ -1,9 +1,9 @@
 ---
-// The formal version (Yousef, 2026-12-12): black on white, read like an extended CV. Name, line and
-// links on the left; About / Projects / Achievements / Open source as tabs on the right. Every fact
-// comes from the same content files as the main site. Without JavaScript, and when printed, all four
-// sections show one after another. Open source is loaded live from GitHub (the same cached loader as
-// /status), so it is never out of date.
+// The formal version (Yousef, 2026-12-12), laid out like Jon Barron's academic page: one plain
+// column, black on white, everything visible at once (no tabs). Name, bio, research interests and
+// links at the top; then each project with a picture of its 3D shape (public/formal/, screenshots
+// of the shapes from /projects), achievements and training, and open source, which is loaded live
+// from GitHub (the same cached loader as /status). Every fact comes from the main site's content.
 import Base from '../layouts/Base.astro';
 import { content, langOf, localize } from '../content/i18n';
 import { projectLinks } from '../content/projectLinks';
@@ -11,112 +11,98 @@ import { projectLinks } from '../content/projectLinks';
 const lang = langOf(Astro.url);
 const L = (path: string): string => localize(path, lang);
 const c = content(lang);
-const { aboutBio, achievements, identity, projectPages, proofChips, researchInterests, training, ui } = c;
+const { aboutBio, achievements, identity, projectPages, researchInterests, training, ui } = c;
 const F = ui.formal;
 const links = projectLinks(c);
 const github = identity.githubUrl.replace(/\/+$/, '').split('/').pop() ?? '';
 const prSearch = `https://github.com/pulls?q=${encodeURIComponent(`is:pr author:${github} is:merged`)}`;
-const display = (url: string): string => url.replace(/^https?:\/\/(www\.)?/, '');
-const tabs = [
-  { id: 'about', label: F.about },
-  { id: 'projects', label: ui.nav.projects },
-  { id: 'achievements', label: ui.nav.achievements },
-  { id: 'open-source', label: F.openSource },
-] as const;
+const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
 ---
 <Base title={`${identity.name} · ${F.title}`} description={ui.meta.description} canonicalPath="/formal" plain>
   <div class="formal">
-    <aside class="formal__side">
-      <h1 class="formal__name">{identity.name}</h1>
-      {identity.tagline && <p class="formal__tagline">{identity.tagline}</p>}
-      {researchInterests && (
-        <p class="formal__research"><span class="formal__label">{F.research}</span>{researchInterests}</p>
-      )}
-      <p class="formal__where">
-        {ui.heroSubline.map((line) => <span>{line}</span>)}
-      </p>
-      <ul class="formal__links">
-        <li><a data-email-user={identity.emailReversed.user} data-email-domain={identity.emailReversed.domain} hidden></a></li>
-        <li><a href={identity.githubUrl}>{display(identity.githubUrl)}</a></li>
-        <li><a href={identity.linkedinUrl}>{display(identity.linkedinUrl)}</a></li>
-        {identity.cvHref && <li><a href={identity.cvHref} download>{ui.hero.downloadCv}</a></li>}
-      </ul>
-      <a class="formal__full" href={L('/')}>{F.fullSite}</a>
-    </aside>
-
-    <div class="formal__main">
-      <div class="formal__tabs" role="tablist" aria-label={F.tabsLabel} data-tabs hidden>
-        {tabs.map((t, i) => (
-          <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      <section id="about" class="formal__panel" role="tabpanel" aria-labelledby="tab-about" data-panel>
-        <h2 class="formal__heading">{F.about}</h2>
-        {aboutBio && <p class="formal__lede">{aboutBio}</p>}
-        {proofChips.length > 0 && (
-          <ul class="formal__chips">
-            {proofChips.map((chip) => <li>{chip}</li>)}
-          </ul>
+    <header class="formal__top">
+      <div class="formal__intro">
+        <h1 class="formal__name">{identity.name}</h1>
+        {aboutBio ? <p>{aboutBio}</p> : identity.tagline && <p>{identity.tagline}</p>}
+        {researchInterests && (
+          <p><span class="formal__label">{F.research}:</span> {researchInterests}</p>
         )}
-      </section>
+        <p class="formal__dim">{ui.heroSubline.join(' · ')}</p>
+        <p class="formal__links">
+          <a data-email-user={identity.emailReversed.user} data-email-domain={identity.emailReversed.domain} hidden>{ui.contact.email}</a>
+          {identity.cvHref && <a href={identity.cvHref} download>{ui.contact.downloadCv}</a>}
+          <a href={identity.githubUrl}>{ui.contact.github}</a>
+          <a href={identity.linkedinUrl}>{ui.contact.linkedin}</a>
+        </p>
+      </div>
+      {/* TODO(content): a front-facing photo goes here once Yousef sends one (identity.headshotSrc). */}
+      {identity.headshotSrc && <img class="formal__photo" src={identity.headshotSrc} alt="" width="200" height="200" />}
+    </header>
 
-      <section id="projects" class="formal__panel" role="tabpanel" aria-labelledby="tab-projects" data-panel>
-        <h2 class="formal__heading">{ui.nav.projects}</h2>
-        <ol class="formal__list">
-          {projectPages.map((p) => (
-            <li>
-              <h3 class="formal__item-title"><a href={L(`/${p.slug}`)}>{p.title}</a></h3>
-              <p class="formal__dim">{p.meta}</p>
+    <section aria-labelledby="f-projects">
+      <h2 id="f-projects" class="formal__heading">{ui.nav.projects}</h2>
+      <ol class="formal__projects">
+        {projectPages.map((p) => (
+          <li class="formal__project">
+            {thumbs.has(p.slug) ? (
+              <img class="formal__thumb" src={`/formal/${p.slug}.jpg`} alt="" width="160" height="160" loading="lazy" />
+            ) : (
+              <span class="formal__thumb" aria-hidden="true"></span>
+            )}
+            <div>
+              <h3 class="formal__title"><a href={L(`/${p.slug}`)}>{p.title}</a></h3>
+              <p class="formal__meta">{p.meta}</p>
               <p>{p.line}</p>
               {(links[p.slug] ?? []).length > 0 && (
-                <ul class="formal__inline">
-                  {(links[p.slug] ?? []).map((l) => <li><a href={L(l.href)}>{l.label}</a></li>)}
-                </ul>
+                <p class="formal__links">
+                  {(links[p.slug] ?? []).map((l) => <a href={L(l.href)}>{l.label}</a>)}
+                </p>
               )}
-            </li>
-          ))}
-        </ol>
-      </section>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-      <section id="achievements" class="formal__panel" role="tabpanel" aria-labelledby="tab-achievements" data-panel>
-        <h2 class="formal__heading">{ui.nav.achievements}</h2>
-        <ol class="formal__list">
-          {achievements.map((a) => (
-            <li class="formal__dated">
-              <span class="formal__date">{a.date ?? ''}</span>
-              <div>
-                <p class="formal__item-title">{a.title}</p>
-                {a.detail && <p class="formal__dim">{a.detail}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-        {training.length > 0 && (
-          <>
-            <h3 class="formal__subheading">{ui.achievements.training}</h3>
-            <ol class="formal__list">
-              {training.map((t) => (
-                <li class="formal__dated">
-                  <span class="formal__date">{t.dates}</span>
-                  <p>{t.name}</p>
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
-      </section>
+    <section aria-labelledby="f-achievements">
+      <h2 id="f-achievements" class="formal__heading">{ui.nav.achievements}</h2>
+      <ol class="formal__dated">
+        {achievements.map((a) => (
+          <li>
+            <span class="formal__date">{a.date ?? ''}</span>
+            <div>
+              <p class="formal__strong">{a.title}</p>
+              {a.detail && <p class="formal__dim">{a.detail}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {training.length > 0 && (
+        <>
+          <h3 class="formal__subheading">{ui.achievements.training}</h3>
+          <ol class="formal__dated">
+            {training.map((t) => (
+              <li>
+                <span class="formal__date">{t.dates}</span>
+                <p>{t.name}</p>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </section>
 
-      <section id="open-source" class="formal__panel" role="tabpanel" aria-labelledby="tab-open-source" data-panel data-oss data-github={github} data-lang={lang}>
-        <h2 class="formal__heading">{F.openSource}</h2>
-        <p class="formal__dim">{F.openSourceNote}</p>
-        <p class="formal__status" data-oss-status aria-live="polite">{F.loading}</p>
-        <ol class="formal__list" data-oss-list hidden></ol>
-        <p class="formal__more"><a href={prSearch}>{F.seeOnGithub}</a></p>
-      </section>
-    </div>
+    <section aria-labelledby="f-oss" data-oss data-github={github} data-lang={lang}>
+      <h2 id="f-oss" class="formal__heading">{F.openSource}</h2>
+      <p class="formal__dim">{F.openSourceNote}</p>
+      <p class="formal__status" data-oss-status aria-live="polite">{F.loading}</p>
+      <ol class="formal__oss" data-oss-list hidden></ol>
+      <p class="formal__more"><a href={prSearch}>{F.seeOnGithub}</a></p>
+    </section>
+
+    <footer class="formal__foot">
+      <a href={L('/')}>{F.fullSite}</a>
+    </footer>
   </div>
 </Base>
 
@@ -130,53 +116,8 @@ const tabs = [
   const mail = document.querySelector<HTMLAnchorElement>('.formal [data-email-user]');
   const reverse = (s: string): string => [...s].reverse().join('');
   if (mail?.dataset.emailUser && mail.dataset.emailDomain) {
-    const address = `${reverse(mail.dataset.emailUser)}@${reverse(mail.dataset.emailDomain)}`;
-    mail.href = `mailto:${address}`;
-    mail.textContent = address;
+    mail.href = `mailto:${reverse(mail.dataset.emailUser)}@${reverse(mail.dataset.emailDomain)}`;
     mail.hidden = false;
-  }
-
-  // Tabs: one section at a time, kept in the address (#projects), arrow keys move between tabs.
-  const bar = document.querySelector<HTMLElement>('[data-tabs]');
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
-  const select = (id: string, focus = false): void => {
-    const tab = tabs.find((t) => t.dataset.tab === id) ?? tabs[0];
-    if (!tab) return;
-    for (const t of tabs) {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-    }
-    for (const p of panels) p.hidden = p.id !== tab.dataset.tab;
-    if (focus) tab.focus();
-  };
-  if (bar && tabs.length) {
-    bar.hidden = false;
-    document.documentElement.classList.add('formal-tabs');
-    select(location.hash.slice(1));
-    // A link to a tab (#projects) shouldn't scroll past the tabs: the browser jumps to the section.
-    if (tabs.some((t) => `#${t.dataset.tab}` === location.hash)) requestAnimationFrame(() => window.scrollTo(0, 0));
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => {
-        select(t.dataset.tab ?? '');
-        history.replaceState(null, '', `#${t.dataset.tab}`);
-      });
-      t.addEventListener('keydown', (e) => {
-        const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
-        let j = -1;
-        if (e.key === 'ArrowRight') j = i + dir;
-        else if (e.key === 'ArrowLeft') j = i - dir;
-        else if (e.key === 'Home') j = 0;
-        else if (e.key === 'End') j = tabs.length - 1;
-        if (j < 0 && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-        e.preventDefault();
-        const next = tabs[(j + tabs.length) % tabs.length];
-        select(next?.dataset.tab ?? '', true);
-        history.replaceState(null, '', `#${next?.dataset.tab}`);
-      });
-    });
-    window.addEventListener('hashchange', () => select(location.hash.slice(1)));
   }
 
   // Open source: merged pull requests to other people's projects, newest first.
@@ -194,7 +135,7 @@ const tabs = [
       for (const pr of merged) {
         const li = document.createElement('li');
         const title = document.createElement('p');
-        title.className = 'formal__item-title';
+        title.className = 'formal__strong';
         const a = document.createElement('a');
         a.href = pr.url;
         a.textContent = pr.title;
@@ -212,26 +153,13 @@ const tabs = [
 </script>
 
 <style>
+  /* One column, about the width of Jon Barron's page. */
   .formal {
-    display: grid;
-    gap: var(--space-7);
-    width: min(100% - 2 * var(--gutter), 1080px);
+    width: min(100% - 2 * var(--gutter), 820px);
     margin-inline: auto;
-    padding-block: clamp(32px, 6vw, 72px);
+    padding-block: clamp(32px, 6vw, 64px);
     color: var(--text);
-  }
-
-  @media (min-width: 880px) {
-    .formal {
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: var(--space-8);
-      align-items: start;
-    }
-
-    .formal__side {
-      position: sticky;
-      top: clamp(32px, 6vw, 72px);
-    }
+    line-height: 1.6;
   }
 
   .formal a {
@@ -240,127 +168,64 @@ const tabs = [
     text-underline-offset: 0.2em;
   }
 
+  .formal section {
+    margin-top: var(--space-8);
+  }
+
+  .formal__top {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .formal__top:has(.formal__photo) {
+      grid-template-columns: minmax(0, 1fr) 200px;
+      align-items: center;
+    }
+  }
+
+  .formal__intro > * + * {
+    margin-top: var(--space-3);
+  }
+
+  .formal__photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
   .formal__name {
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: clamp(2rem, 4vw, 2.5rem);
     line-height: 1.1;
-  }
-
-  .formal__tagline {
-    margin-top: var(--space-4);
-  }
-
-  .formal__research {
-    display: grid;
-    gap: var(--space-1);
-    margin-top: var(--space-4);
+    margin-bottom: var(--space-4);
   }
 
   .formal__label {
-    color: var(--text-dim);
-    font-size: var(--step--1);
-  }
-
-  .formal__where {
-    display: grid;
-    gap: var(--space-1);
-    margin-top: var(--space-4);
-    color: var(--text-dim);
-    font-size: var(--step--1);
-  }
-
-  .formal__links {
-    display: grid;
-    gap: var(--space-2);
-    margin-top: var(--space-5);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--border);
-    list-style: none;
-    font-size: var(--step--1);
-  }
-
-  .formal__links li:has(> [hidden]) {
-    display: none;
-  }
-
-  .formal__full {
-    display: inline-block;
-    margin-top: var(--space-6);
-    font-size: var(--step--1);
-  }
-
-  .formal .formal__full {
-    color: var(--text-dim);
-  }
-
-  /* Tabs: plain words with a line under the open one. */
-  .formal__tabs {
-    display: flex;
-    gap: var(--space-6);
-    overflow-x: auto;
-    border-bottom: 1px solid var(--border);
-    scrollbar-width: none;
-  }
-
-  .formal__tabs button {
-    flex: none;
-    padding: var(--space-3) 0;
-    margin-bottom: -1px;
-    background: none;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    color: var(--text-dim);
-    font: inherit;
     font-weight: 600;
-    cursor: pointer;
   }
 
-  @media (max-width: 479px) {
-    .formal__tabs {
-      gap: var(--space-3);
-    }
-
-    .formal__tabs button {
-      font-size: var(--step--1);
-    }
+  /* Links in a row, split by slashes, the way academic pages list them. */
+  .formal__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
   }
 
-  .formal__tabs button:hover {
-    color: var(--text);
-  }
-
-  .formal__tabs button[aria-selected='true'] {
-    color: var(--text);
-    border-bottom-color: var(--text);
-  }
-
-  .formal__panel {
-    padding-top: var(--space-6);
-  }
-
-  .formal__panel + .formal__panel {
-    margin-top: var(--space-7);
-  }
-
-  /* With tabs, each section's own heading would repeat the tab's name. */
-  :global(.formal-tabs) .formal__heading {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  :global(.formal-tabs) .formal__panel + .formal__panel {
-    margin-top: 0;
+  .formal__links > :not([hidden]) ~ :not([hidden])::before {
+    content: '/';
+    margin-inline-end: var(--space-2);
+    color: var(--text-dim);
+    display: inline-block;
   }
 
   .formal__heading {
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: var(--step-2);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
   }
 
   .formal__subheading {
@@ -368,78 +233,83 @@ const tabs = [
     font-weight: 600;
     font-size: var(--step-1);
     margin-top: var(--space-7);
+    margin-bottom: var(--space-3);
   }
 
-  .formal__lede {
-    font-size: var(--step-1);
-    max-width: 60ch;
-    margin-bottom: var(--space-5);
+  .formal ol {
+    list-style: none;
   }
 
-  .formal__chips {
-    font-size: var(--step-1);
-  }
-
-  .formal__chips {
+  /* A picture beside each project. */
+  .formal__project {
     display: grid;
-    gap: var(--space-2);
-    list-style: none;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
   }
 
-  .formal__list {
-    list-style: none;
+  .formal__project + .formal__project {
+    margin-top: var(--space-7);
   }
 
-  .formal__list > li {
-    padding-block: var(--space-5);
-    border-bottom: 1px solid var(--border);
+  .formal__project p + p {
+    margin-top: var(--space-2);
   }
 
-  .formal__list > li:first-child {
-    padding-top: var(--space-3);
+  .formal__thumb {
+    display: block;
+    width: 160px;
+    height: 160px;
+    border-radius: var(--radius);
+    background: var(--thumb-bg); /* the main site's background, matching the pictures */
   }
 
-  .formal__list > li:last-child {
-    border-bottom: 0;
+  @media (max-width: 559px) {
+    .formal__project {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .formal__thumb {
+      width: 96px;
+      height: 96px;
+    }
   }
 
-  .formal__list p + p {
-    margin-top: var(--space-1);
-  }
-
-  .formal__item-title {
-    font-weight: 600;
-  }
-
-  h3.formal__item-title {
+  .formal__title {
     font-family: var(--font-heading);
+    font-weight: 600;
     font-size: var(--step-1);
+    line-height: 1.3;
+  }
+
+  .formal__meta {
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .formal__strong {
+    font-weight: 600;
   }
 
   .formal__dim {
     color: var(--text-dim);
-    font-size: var(--step--1);
   }
 
-  .formal__inline {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    margin-top: var(--space-3);
-    list-style: none;
-    font-size: var(--step--1);
-  }
-
-  .formal__dated {
+  .formal__dated > li {
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
+    grid-template-columns: 160px minmax(0, 1fr);
     gap: var(--space-4);
   }
 
+  .formal__dated > li + li {
+    margin-top: var(--space-4);
+  }
+
   @media (max-width: 479px) {
-    .formal__dated {
+    .formal__dated > li {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-1);
+      gap: 0;
     }
   }
 
@@ -447,55 +317,48 @@ const tabs = [
     font-family: var(--font-mono);
     font-size: var(--step--1);
     color: var(--text-dim);
-    padding-top: 0.15em;
+    padding-top: 0.2em;
   }
 
   /* The open source rows are built in the browser, so they need unscoped selectors. */
-  [data-oss-list] > :global(li) {
-    padding-block: var(--space-4);
-    border-bottom: 1px solid var(--border);
+  [data-oss-list] {
+    margin-top: var(--space-4);
   }
 
-  [data-oss-list] > :global(li:last-child) {
-    border-bottom: 0;
+  [data-oss-list] > :global(li + li) {
+    margin-top: var(--space-4);
   }
 
-  [data-oss-list] :global(.formal__item-title) {
+  [data-oss-list] :global(.formal__strong) {
     font-weight: 600;
   }
 
   [data-oss-list] :global(.formal__dim) {
-    margin-top: var(--space-1);
     color: var(--text-dim);
     font-size: var(--step--1);
   }
 
   .formal__status {
-    margin-top: var(--space-5);
+    margin-top: var(--space-4);
     color: var(--text-dim);
   }
 
   .formal__more {
-    margin-top: var(--space-5);
+    margin-top: var(--space-4);
+  }
+
+  .formal__foot {
+    margin-top: var(--space-8);
     font-size: var(--step--1);
   }
 
-  /* Printing: every section, no tabs, no links underlined. */
+  .formal__foot a {
+    color: var(--text-dim);
+  }
+
   @media print {
-    .formal__tabs,
-    .formal__full {
+    .formal__foot {
       display: none;
-    }
-
-    .formal__panel[hidden] {
-      display: block;
-    }
-
-    :global(.formal-tabs) .formal__heading {
-      position: static;
-      width: auto;
-      height: auto;
-      clip-path: none;
     }
 
     .formal a {
