@@ -106,6 +106,8 @@ const { identity, proofChips, ui } = content(lang);
     const pop = document.querySelector<HTMLDialogElement>('[data-fun-pop]');
     void import('../lib/fun/drift').then((m) => m.startDrift(funBox));
     if (pop) void import('../lib/fun/popup').then((m) => m.startPopup(funBox, pop));
+    const name = document.getElementById('hero-title');
+    if (name) void import('../lib/fun/name').then((m) => m.startName(name));
   }
 </script>
 
@@ -139,6 +141,23 @@ const { identity, proofChips, ui } = content(lang);
   :global(html[data-fun]) .hero__samples,
   :global(html[data-fun]) .hero__shapes-hint {
     display: none !important;
+  }
+
+  /* The name in fun mode: click it and the letters fall (name.ts). */
+  .hero__name:global(.is-playful) {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .hero__name :global(.fun-letter) {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .hero__name:global(.is-falling) {
+    position: relative;
+    z-index: 20;
   }
 
   /* Achievements and Contact open in the pop-up instead (popup.ts). */
