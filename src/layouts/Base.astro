@@ -100,7 +100,7 @@ const themes = [
         // Always dark (Yousef, 2026-12-03: light mode removed); forget an older saved choice.
         if (mode || theme === 'light') { localStorage.removeItem('mode'); if (theme === 'light') theme = 'default'; }
         if (theme === 'frost' || theme === 'aurora' || theme === 'ember') r.dataset.theme = theme;
-        if (localStorage.getItem('fun') === '1') r.dataset.fun = '';
+        localStorage.removeItem('fun'); // fun mode was removed (Yousef, 2026-12-12)
       } catch (e) {}
     </script>
     <link rel="icon" href="/favicon.ico?v=moon" sizes="48x48" />
@@ -178,11 +178,6 @@ const themes = [
                   ))
                 }
               </ul>
-              {/* Fun mode (Yousef, 2026-12-12): the home page swaps its 3D shapes for floating buttons. */}
-              <button type="button" class="theme-menu__choice theme-menu__fun" data-fun-toggle aria-pressed="false">
-                <span class="theme-menu__fun-box" aria-hidden="true"></span>
-                {ui.nav.funMode}
-              </button>
             </div>
           </div>
         </div>
@@ -258,28 +253,6 @@ const themes = [
     if (document.documentElement.dataset.formal !== undefined) return; // the formal page is white
     document.querySelector<HTMLMetaElement>('[data-theme-color]')?.setAttribute('content', '#0B0D12');
   };
-
-  // Fun mode switch in the moon menu: saved in localStorage ('fun'). Turning it on opens the home
-  // page (the only page it changes); on the home page either way reloads it.
-  const funToggle = document.querySelector<HTMLButtonElement>('[data-fun-toggle]');
-  if (funToggle) {
-    const on = (): boolean => document.documentElement.dataset.fun !== undefined;
-    funToggle.setAttribute('aria-pressed', String(on()));
-    funToggle.addEventListener('click', () => {
-      const next = !on();
-      try {
-        if (next) localStorage.setItem('fun', '1');
-        else localStorage.removeItem('fun');
-      } catch (e) {}
-      const home = document.documentElement.lang === 'ar' ? '/ar/' : '/';
-      if (location.pathname === home) location.reload();
-      else if (next) location.href = home;
-      else {
-        delete document.documentElement.dataset.fun;
-        funToggle.setAttribute('aria-pressed', 'false');
-      }
-    });
-  }
 
   // Theme menu (computers): hover on the moon for a moment, or focus it with the keyboard, and
   // the list opens with a small wiggle of the moon. Picking a theme recolours the page, is remembered, and tells the starfield and the 3D scene (a "themechange" event).
@@ -636,25 +609,6 @@ const themes = [
     border-color: var(--accent);
   }
 
-  .theme-menu__fun {
-    margin-top: var(--space-2);
-    border-top: 1px solid var(--border);
-    border-radius: 0 0 var(--radius) var(--radius);
-  }
-
-  .theme-menu__fun-box {
-    flex: none;
-    width: 14px;
-    height: 14px;
-    border: 1px solid var(--text-dim);
-    border-radius: 2px;
-  }
-
-  .theme-menu__fun[aria-pressed='true'] .theme-menu__fun-box {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
   .theme-menu__choice:hover,
   .theme-menu__choice[aria-pressed='true'] {
     background: var(--surface);
@@ -776,11 +730,6 @@ const themes = [
      logo's row and the menu gets a full row of its own. */
   .site-header nav {
     margin-inline-start: auto;
-  }
-
-  /* Fun mode on the home page: the flying buttons are the menu, so the header's links go. */
-  :global(html[data-fun]) .site-header[data-home] nav {
-    display: none;
   }
 
   .site-header__tools {

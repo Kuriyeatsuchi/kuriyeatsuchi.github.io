@@ -354,7 +354,6 @@ export const ui = {
     achievements: 'Achievements',
     contact: 'Contact',
     // PROPOSED (theme menu under the moon)
-    funMode: 'Fun mode', // PROPOSED (2026-12-12)
     themes: 'Themes',
     themeNames: { default: 'Default', frost: 'Frost', aurora: 'Aurora', ember: 'Ember' },
     backgrounds: 'Backgrounds',

@@ -170,7 +170,6 @@ export const ui: Ui = {
     status: 'الحالة',
     achievements: 'الإنجازات',
     contact: 'تواصل',
-    funMode: 'الوضع المرح', // PROPOSED (2026-12-12)
     themes: 'المظاهر',
     themeNames: { default: 'الافتراضي', frost: 'صقيع', aurora: 'الشفق', ember: 'الجمر' },
     backgrounds: 'الخلفيات',
