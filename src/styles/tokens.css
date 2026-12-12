@@ -110,4 +110,7 @@
     'Segoe UI', Tahoma, system-ui, sans-serif;
   --font-body: 'Instrument Sans', 'IBM Plex Sans Arabic', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic',
     'Segoe UI', Tahoma, system-ui, sans-serif;
+  /* Digits stay in Plex Mono; Arabic month names fall through to a proportional Arabic font. */
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic',
+    'Segoe UI', Tahoma, sans-serif;
 }
