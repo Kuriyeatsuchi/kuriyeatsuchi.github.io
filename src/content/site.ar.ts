@@ -47,7 +47,7 @@ export const aboutBio: string | null =
   'طالب ثانوي في جدة، يركّز على تعلّم الآلة في التصوير الطبي وعلى البرمجة التنافسية.';
 
 /** PROPOSED: Arabic translation of Yousef's research interests (2026-12-12). */
-export const researchInterests: string | null = 'التصوير الطبي والذكاء الاصطناعي التشغيلي';
+export const researchInterests: string | null = 'التصوير الطبي';
 
 export const proofChips: readonly string[] = [
   'فضية WAICY العالمية 2026',
