@@ -161,13 +161,18 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
         const li = document.createElement('li');
         const title = document.createElement('p');
         title.className = 'formal__strong';
+        // dir="auto" sits on inline parts only, so English titles keep their punctuation in place on
+        // Arabic pages while the lines keep the page's alignment.
         const a = document.createElement('a');
         a.href = pr.url;
-        a.textContent = pr.title;
+        a.textContent = pr.title.replace(/`/g, ''); // code backticks read as noise here
+        a.dir = 'auto';
         title.append(a);
         const meta = document.createElement('p');
         meta.className = 'formal__dim';
-        meta.textContent = `${pr.repo} #${pr.number}${pr.merged ? ` · ${F.merged} ${fmt.format(pr.merged)}` : ''}`;
+        const ref = document.createElement('bdi');
+        ref.textContent = `${pr.repo} #${pr.number}`;
+        meta.append(ref, pr.merged ? ` · ${F.merged} ${fmt.format(pr.merged)}` : '');
         li.append(title, meta);
         list.append(li);
       }
