@@ -15,7 +15,7 @@ const next = projectPages[(i + 1) % projectPages.length];
 ---
 <nav class="section project-nav" aria-label={ui.pages.navLabel}>
   <div class="container project-nav__inner">
-    <a href={L('/#projects')}>{ui.pages.allProjects}</a>
+    <a href={L('/projects')}>{ui.pages.allProjects}</a>
     {next && next.slug !== current && (
       <a class="project-nav__next" href={L(`/${next.slug}`)}>
         <span class="dim">{ui.pages.nextProject}</span>
