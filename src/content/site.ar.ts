@@ -276,6 +276,7 @@ export const ui: Ui = {
     failed: 'تعذّر الوصول إلى GitHub الآن.',
     seeOnGithub: 'شاهدها على GitHub',
     showMore: 'عرض المزيد',
+    count: 'طلبات دمج مقبولة: {prs} · في {repos} مشاريع أخرى',
     merged: 'دُمج',
     fullSite: 'الموقع الكامل',
   },

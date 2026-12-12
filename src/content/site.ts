@@ -470,6 +470,8 @@ export const ui = {
     failed: "Couldn't reach GitHub right now.",
     seeOnGithub: 'See them on GitHub',
     showMore: 'Show more',
+    // PROPOSED (2026-12-12): the live count on the home page's Open source section.
+    count: '{prs} merged pull requests to {repos} other projects',
     merged: 'merged',
     fullSite: 'Full site',
   },

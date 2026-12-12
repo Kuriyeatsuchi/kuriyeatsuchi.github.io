@@ -1,0 +1,100 @@
+---
+// Open source on the home page (review fix, 2026-12-12): the 3 latest pull requests merged into
+// other people's projects, plus a live count, loaded from GitHub in the browser with the same
+// cached loader as /status and /formal. Labels are shared with /formal (ui.formal).
+import { content, langOf } from '../content/i18n';
+
+const lang = langOf(Astro.url);
+const { identity, ui } = content(lang);
+const F = ui.formal;
+const github = identity.githubUrl.replace(/\/+$/, '').split('/').pop() ?? '';
+const prSearch = `https://github.com/pulls?q=${encodeURIComponent(`is:pr author:${github} is:merged`)}`;
+---
+<section id="open-source" class="section" aria-labelledby="open-source-title" data-home-oss data-github={github} data-lang={lang}>
+  <div class="container">
+    <h2 id="open-source-title" class="section-title">{F.openSource}</h2>
+    <p class="oss__count" data-oss-count hidden></p>
+    <p class="oss__status dim" data-oss-status aria-live="polite">{F.loading}</p>
+    <ol class="oss__list" data-oss-list hidden></ol>
+    <p class="oss__more"><a href={prSearch}>{F.seeOnGithub}</a></p>
+  </div>
+</section>
+
+<script>
+  import { loadGithub } from '../lib/status/data';
+  import { content, pageLang } from '../content/i18n';
+
+  const F = content(pageLang()).ui.formal;
+  const box = document.querySelector<HTMLElement>('[data-home-oss]');
+  const status = box?.querySelector<HTMLElement>('[data-oss-status]');
+  const list = box?.querySelector<HTMLOListElement>('[data-oss-list]');
+  const count = box?.querySelector<HTMLElement>('[data-oss-count]');
+  if (box && status && list && count && box.dataset.github) {
+    const fmt = new Intl.DateTimeFormat(box.dataset.lang === 'ar' ? 'ar' : 'en', { month: 'short', year: 'numeric' });
+    void loadGithub(box.dataset.github).then((got) => {
+      const merged = got?.data.merged ?? [];
+      if (!merged.length) {
+        status.textContent = F.failed;
+        return;
+      }
+      const repos = new Set(merged.map((p) => p.repo)).size;
+      count.textContent = F.count.replace('{prs}', String(merged.length)).replace('{repos}', String(repos));
+      count.hidden = false;
+      for (const pr of merged.slice(0, 3)) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = pr.url;
+        a.textContent = pr.title;
+        const meta = document.createElement('span');
+        meta.className = 'dim';
+        meta.textContent = `${pr.repo} #${pr.number}${pr.merged ? ` · ${F.merged} ${fmt.format(pr.merged)}` : ''}`;
+        li.append(a, meta);
+        list.append(li);
+      }
+      status.hidden = true;
+      list.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .oss__count {
+    margin-top: var(--space-4);
+    font-weight: 600;
+  }
+
+  .oss__status {
+    margin-top: var(--space-4);
+  }
+
+  .oss__list {
+    list-style: none;
+    margin-top: var(--space-5);
+  }
+
+  .oss__list :global(li) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .oss__list :global(li:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .oss__list :global(a) {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .oss__list :global(.dim) {
+    font-size: var(--step--1);
+  }
+
+  .oss__more {
+    margin-top: var(--space-6);
+    font-weight: 600;
+  }
+</style>
