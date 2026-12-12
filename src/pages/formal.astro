@@ -16,7 +16,8 @@ const { aboutBio, achievements, identity, projectPages, researchInterests, train
 const F = ui.formal;
 const links = projectLinks(c);
 const github = identity.githubUrl.replace(/\/+$/, '').split('/').pop() ?? '';
-const prSearch = `https://github.com/pulls?q=${encodeURIComponent(`is:pr author:${github} is:merged`)}`;
+// Public search (works without a GitHub login); own repos left out, as in the list.
+const prSearch = `https://github.com/search?q=${encodeURIComponent(`is:pr author:${github} is:merged -user:${github}`)}&type=pullrequests`;
 const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
 ---
 <Base title={`${identity.name} · ${F.title}`} description={ui.meta.description} canonicalPath="/formal" plain>
