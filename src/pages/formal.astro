@@ -2,7 +2,7 @@
 // The formal version (Yousef, 2026-12-12), laid out like Jon Barron's academic page: one plain
 // column, black on white, everything visible at once (no tabs). Name, bio, research interests and
 // links at the top; then each project with a picture of its 3D shape (public/formal/, screenshots
-// of the shapes from /projects), achievements and training, and open source, which is loaded live
+// of the shapes from /projects; hovering swaps in the live shape), achievements and training, and open source, which is loaded live
 // from GitHub (the same cached loader as /status). Every fact comes from the main site's content.
 import Base from '../layouts/Base.astro';
 import { content, langOf, localize } from '../content/i18n';
@@ -43,9 +43,12 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
       <h2 id="f-projects" class="formal__heading">{ui.nav.projects}</h2>
       <ol class="formal__projects">
         {projectPages.map((p) => (
-          <li class="formal__project">
+          <li class="formal__project" data-mini-row>
             {thumbs.has(p.slug) ? (
-              <img class="formal__thumb" src={`/formal/${p.slug}.jpg`} alt="" width="160" height="160" loading="lazy" />
+              <span class="formal__thumb formal__thumbbox">
+                <img src={`/formal/${p.slug}.jpg`} alt="" width="160" height="160" loading="lazy" />
+                <canvas class="formal__mini" data-mini={p.slug} aria-hidden="true"></canvas>
+              </span>
             ) : (
               <span class="formal__thumb" aria-hidden="true"></span>
             )}
@@ -119,6 +122,22 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
   if (mail?.dataset.emailUser && mail.dataset.emailDomain) {
     mail.href = `mailto:${reverse(mail.dataset.emailUser)}@${reverse(mail.dataset.emailDomain)}`;
     mail.hidden = false;
+  }
+
+  // Project pictures: on computers, the first time the mouse moves the live 3D shapes load (the
+  // same viewers as /projects, see lib/scene/miniViewer), and hovering a project fades its still
+  // picture into the turning shape, which plays its hover effect. Phones and reduced motion keep
+  // the still pictures.
+  const minis = [...document.querySelectorAll<HTMLCanvasElement>('.formal [data-mini]')];
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (minis.length && canHover && !still) {
+    window.addEventListener('pointermove', () => {
+      void import('../lib/scene/miniViewer').then((m) => {
+        m.mountMini(minis);
+        document.documentElement.classList.add('formal-live');
+      });
+    }, { once: true, passive: true });
   }
 
   // Open source: merged pull requests to other people's projects, newest first. The first 3 show;
@@ -278,6 +297,36 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
     height: 160px;
     border-radius: var(--radius);
     background: var(--thumb-bg); /* the main site's background, matching the pictures */
+  }
+
+  /* The still picture, with the live shape stacked on top (hidden until hover). */
+  .formal__thumbbox {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .formal__thumbbox img,
+  .formal__mini {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    transition: opacity 0.35s ease;
+  }
+
+  .formal__mini {
+    opacity: 0;
+  }
+
+  :global(html.formal-live) .formal__project:hover .formal__mini,
+  :global(html.formal-live) .formal__project:focus-within .formal__mini {
+    opacity: 1;
+  }
+
+  :global(html.formal-live) .formal__project:hover .formal__thumbbox img,
+  :global(html.formal-live) .formal__project:focus-within .formal__thumbbox img {
+    opacity: 0;
   }
 
   @media (max-width: 559px) {
