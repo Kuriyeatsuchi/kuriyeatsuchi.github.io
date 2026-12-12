@@ -54,6 +54,8 @@ const lab = ui.mizanLab;
           </div>
 
           <div class="lab__side" aria-live="polite">
+            {/* The real calibration, so the point lands before anyone presses Run (CONTENT.md bullet 3). */}
+            {mizan.bullets[2] && <p class="lab__calibration">{mizan.bullets[2]}</p>}
             <div class="lab__grids">
               <div>
                 <p class="lab__name">{lab.plain}</p>
@@ -309,6 +311,11 @@ const lab = ui.mizanLab;
 
   .swatch--on {
     background: var(--text);
+  }
+
+  .lab__calibration {
+    font-weight: 600;
+    margin-bottom: var(--space-5);
   }
 
   .lab__side > p + p {
