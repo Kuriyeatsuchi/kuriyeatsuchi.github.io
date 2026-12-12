@@ -743,10 +743,21 @@ const themes = [
     font-size: var(--step--1);
   }
 
-  /* Phones: the menu wraps onto two lines instead of pushing the page wider than the screen. */
+  /* Phones: the menu stays on one line (it wrapped onto two and felt cramped, Yousef 2026-12-12);
+     if it is wider than the screen it scrolls sideways under the finger. */
   @media (max-width: 560px) {
     .site-nav {
+      flex-wrap: nowrap;
       gap: 0 var(--space-4);
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      white-space: nowrap;
+    }
+
+    .site-nav::-webkit-scrollbar {
+      display: none;
     }
   }
 

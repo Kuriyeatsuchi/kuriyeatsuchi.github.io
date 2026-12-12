@@ -434,6 +434,10 @@ const wings = `<span class="fun__wing fun__wing--l">${wingL}</span><span class="
 
   /* Phones: the eye in the middle and the other three shapes small along the top. */
   @media (max-width: 767px) {
+    .hero {
+      padding-bottom: var(--space-4); /* the next section brings its own space */
+    }
+
     .hero__slots {
       height: 420px;
     }

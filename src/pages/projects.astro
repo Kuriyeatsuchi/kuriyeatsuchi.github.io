@@ -94,10 +94,16 @@ const description = projectPages.map((p) => p.title).join(' · ');
     }
   }
 
-  @media (max-width: 479px) {
+  /* Phones: the shape sits small above its text, so the text gets the full width. */
+  @media (max-width: 559px) {
     .all-projects__item {
-      grid-template-columns: 84px minmax(0, 1fr);
-      gap: var(--space-4);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      padding-block: var(--space-6);
+    }
+
+    .all-projects__item .all-projects__shape {
+      width: 88px;
     }
   }
 
