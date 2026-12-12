@@ -76,6 +76,12 @@ const { identity, proofChips, ui } = content(lang);
         <a class="fun__btn" data-fun-btn href={L('/status')}>{ui.nav.status}</a>
         <a class="fun__btn" data-fun-btn href="#contact">{ui.nav.contact}</a>
       </nav>
+      <dialog class="fun-pop" data-fun-pop>
+        <button type="button" class="fun-pop__close" data-fun-pop-close aria-label={ui.library.close}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+        </button>
+        <div class="fun-pop__body" data-fun-pop-body></div>
+      </dialog>
 
       <!-- Empty slots; the project objects are drawn over them by ProjectScene. -->
       <div class="hero__slots" aria-hidden="true">
@@ -97,7 +103,9 @@ const { identity, proofChips, ui } = content(lang);
 <script>
   const funBox = document.querySelector<HTMLElement>('[data-fun-box]');
   if (funBox && document.documentElement.dataset.fun !== undefined) {
+    const pop = document.querySelector<HTMLDialogElement>('[data-fun-pop]');
     void import('../lib/fun/drift').then((m) => m.startDrift(funBox));
+    if (pop) void import('../lib/fun/popup').then((m) => m.startPopup(funBox, pop));
   }
 </script>
 
@@ -131,6 +139,50 @@ const { identity, proofChips, ui } = content(lang);
   :global(html[data-fun]) .hero__samples,
   :global(html[data-fun]) .hero__shapes-hint {
     display: none !important;
+  }
+
+  /* Achievements and Contact open in the pop-up instead (popup.ts). */
+  :global(html[data-fun] #achievements),
+  :global(html[data-fun] #contact) {
+    display: none;
+  }
+
+  .fun-pop {
+    width: min(720px, 100% - 2 * var(--gutter));
+    max-height: min(80vh, 760px);
+    padding: 0;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+
+  .fun-pop::backdrop {
+    background: var(--scrim);
+  }
+
+  .fun-pop__body {
+    max-height: inherit;
+    overflow-y: auto;
+    padding: var(--space-7) var(--space-6) var(--space-6);
+  }
+
+  .fun-pop__close {
+    position: absolute;
+    top: var(--space-3);
+    inset-inline-end: var(--space-3);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: 0;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+
+  .fun-pop__close:hover {
+    color: var(--text);
   }
 
   :global(html[data-fun]) .fun {
