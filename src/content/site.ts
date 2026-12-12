@@ -183,7 +183,7 @@ export const hcgcc: Hcgcc = {
   title: 'Beyond the Streak',
   competition: 'Harvard Crimson Global Case Competition 2026',
   competitionShort: 'HCGCC 2026',
-  result: 'Top 50 teams globally',
+  result: 'Top\u00a050 teams globally', // no-break space keeps "Top 50" on one line
   teamCredit:
     'Team Fortune: Abdulaziz Alsaghyir, Yousef Alsharif, Abdullah Alruwais, Ahmad Alhussain',
   theCase: "Duolingo's daily users grew 23% but bookings grew only 8%.",
