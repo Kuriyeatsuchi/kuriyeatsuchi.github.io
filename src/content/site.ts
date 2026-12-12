@@ -45,7 +45,7 @@ export const identity: Identity = {
   emailReversed: { user: 'keyfirahsla', domain: 'moc.liamg' },
   cvHref: '/cv.pdf',
   headshotSrc: null, // TODO(content): headshot (none for now)
-  goatcounterCode: null, // TODO(content): GoatCounter code
+  goatcounterCode: 'kuriyeatsuchi',
 };
 
 /** About bio (4–5 sentences). */
