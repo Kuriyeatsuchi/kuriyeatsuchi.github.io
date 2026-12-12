@@ -433,3 +433,8 @@ main,
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* Dates on their own line (timeline, training) still sit on the right, the start of an Arabic line. */
+:lang(ar) .mono {
+  text-align: right;
+}
