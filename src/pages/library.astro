@@ -340,12 +340,13 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : L.viewMany.repla
     position: sticky;
     top: 0;
     z-index: 5;
-    background: var(--bg);
     border-bottom: 1px solid transparent;
-    transition: border-color 200ms ease;
+    transition: border-color 200ms ease, background-color 200ms ease;
   }
 
+  /* See-through over the background art; solid only once it sticks, so the list can't show through. */
   .lib-bar:global(.is-stuck) {
+    background: var(--bg);
     border-bottom-color: var(--border);
   }
 
