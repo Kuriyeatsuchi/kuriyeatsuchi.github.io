@@ -46,12 +46,18 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     let stop = null;
     let meta = null;
     let cellW = 0.602;
+    const touch = matchMedia('(hover: none)').matches;
     const fit = () => {
       if (!meta) return;
       // One cell's width so the whole grid covers the window, at half size. Text-cell pieces
       // have cells taller than wide; square-cell pieces have square cells.
       const aspect = meta.cell === 'square' ? 1 : 1 / cellW;
-      const cell = Math.max(innerWidth / meta.cols, innerHeight / (meta.rows * aspect)) / SCALE;
+      // Touch screens: cover the full screen height, not just the current window, so the art still
+      // reaches the edges when the address bar slides away (it left black bands at top and bottom).
+      const long = Math.max(screen.width, screen.height);
+      const short = Math.min(screen.width, screen.height);
+      const tall = touch ? Math.max(innerHeight, innerWidth < innerHeight ? long : short) : innerHeight;
+      const cell = Math.max(innerWidth / meta.cols, tall / (meta.rows * aspect)) / SCALE;
       pre.style.fontSize = cell / cellW + 'px';
     };
     const show = async () => {
@@ -118,7 +124,6 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     };
     // Touch screens: the window gets taller and shorter as the address bar slides while
     // scrolling; re-fit only when the width changes so the art doesn't zoom in and out.
-    const touch = matchMedia('(hover: none)').matches;
     let fitWidth = innerWidth;
     addEventListener('resize', () => {
       if (touch && innerWidth === fitWidth) return;
@@ -138,6 +143,7 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
   .ascii-backdrop {
     position: fixed;
     inset: 0;
+    height: 100lvh; /* the tallest the window gets, with the phone's address bar hidden */
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
