@@ -213,7 +213,6 @@ const themes = [
             </li>
             <li><a href={L('/#achievements')}>{ui.nav.achievements}</a></li>
             <li><a href={L('/library')}>{ui.nav.library}</a></li>
-            <li><a href={L('/status')}>{ui.nav.status}</a></li>
             <li><a href={L('/#contact')}>{ui.nav.contact}</a></li>
           </ul>
         </nav>
@@ -240,7 +239,9 @@ const themes = [
     <footer class="site-footer">
       <div class="container site-footer__row">
         <p>{ui.footer}</p>
-        <a class="site-footer__formal" href={L('/formal')}>{ui.formal.link}</a>
+        {/* Status moved here from the header (review fix, 2026-12-12). */}
+        <a class="site-footer__link site-footer__status" href={L('/status')}>{ui.nav.status}</a>
+        <a class="site-footer__link" href={L('/formal')}>{ui.formal.link}</a>
         {/* Yousef's private "coming soon" list (/soon, English only, noindex). Quiet on purpose. */}
         <a class="site-footer__soon" href="/soon/" rel="nofollow" aria-label="Coming soon">?</a>
       </div>
@@ -930,12 +931,15 @@ const themes = [
     gap: var(--space-4);
   }
 
-  .site-footer__formal {
-    margin-inline-start: auto;
+  .site-footer__link {
     color: var(--text-dim);
   }
 
-  .site-footer__formal:hover {
+  .site-footer__status {
+    margin-inline-start: auto;
+  }
+
+  .site-footer__link:hover {
     color: var(--text);
   }
 
