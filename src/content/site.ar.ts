@@ -149,7 +149,11 @@ export const achievements: readonly Achievement[] = [
     detail: 'واحد من 70 فائزًا بميدالية من بين أكثر من 260,000 مسجّل، وتأهّل إلى النهائي في الرياض بين 298 طالبًا.',
   },
   // TODO(content): Tamayuz "since" date (month/year)
-  { date: null, title: 'برنامج تميّز (موهبة)، دفعة 2028', detail: null },
+  {
+    date: null,
+    title: 'برنامج تميّز (موهبة)، دفعة 2028',
+    detail: 'برنامج موهبة الانتقائي للصف الحادي عشر للالتحاق بالجامعات النخبوية، ويشمل القبول فيه مقابلة. طالب موهوب في موهبة منذ 2019 (درجة مقياس موهبة: 1604).',
+  },
 ];
 
 export const training: readonly TrainingItem[] = [

@@ -316,7 +316,13 @@ export const achievements: readonly Achievement[] = [
       'One of 70 medalists from 260,000+ registrants; reached the 298-student final in Riyadh.',
   },
   // TODO(content): Tamayuz "since" date (month/year)
-  { date: null, title: 'Tamayuz Scholar (Mawhiba), Class of 2028', detail: null },
+  {
+    date: null,
+    title: 'Tamayuz Scholar (Mawhiba), Class of 2028',
+    // Yousef's explanation + CV fact (2026-12-12); wording PROPOSED. Admission count unconfirmed, left out.
+    detail:
+      "Mawhiba's selective grade-11 program for elite universities; admission includes an interview. Mawhiba gifted student since 2019 (MMCAT score: 1604).",
+  },
   // TODO(content): USACO
 ];
 
