@@ -242,8 +242,6 @@ const themes = [
         {/* Status moved here from the header (review fix, 2026-12-12). */}
         <a class="site-footer__link site-footer__status" href={L('/status')}>{ui.nav.status}</a>
         <a class="site-footer__link" href={L('/formal')}>{ui.formal.link}</a>
-        {/* Yousef's private "coming soon" list (/soon, English only, noindex). Quiet on purpose. */}
-        <a class="site-footer__soon" href="/soon/" rel="nofollow" aria-label="Coming soon">?</a>
       </div>
     </footer>
     )}
@@ -941,22 +939,5 @@ const themes = [
 
   .site-footer__link:hover {
     color: var(--text);
-  }
-
-  /* The "?" uses the theme colour and stays small, so only Yousef knows to press it. */
-  .site-footer__soon {
-    display: inline-grid;
-    place-items: center;
-    min-width: 24px;
-    min-height: 24px;
-    color: var(--accent);
-    text-decoration: none;
-    opacity: 0.7;
-    transition: opacity 150ms ease;
-  }
-
-  .site-footer__soon:hover,
-  .site-footer__soon:focus-visible {
-    opacity: 1;
   }
 </style>
