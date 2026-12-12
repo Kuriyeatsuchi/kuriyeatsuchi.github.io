@@ -136,7 +136,8 @@ const { identity, proofChips, ui } = content(lang);
   :global(html[data-fun]) .fun {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
+    gap: var(--space-6) 64px;
+    padding: var(--space-5) 32px 0; /* room for the wings */
   }
 
   .fun__btn {
@@ -159,6 +160,94 @@ const { identity, proofChips, ui } = content(lang);
   .fun__btn:focus-visible {
     border-color: var(--accent);
     color: var(--accent);
+  }
+
+  /* Wings: one each side, flapping; fast while dashing away, folded once caught (drift.ts). */
+  .fun__btn {
+    position: relative;
+  }
+
+  .fun__btn::before,
+  .fun__btn::after {
+    content: '';
+    position: absolute;
+    top: -16px;
+    width: 42px;
+    height: 30px;
+    background: var(--text-dim);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M40 21C31 3 15 0 0 4c7 3 9 6 5 9 8 0 11 2 7 6 8-1 12 1 10 6 8-3 13-3 18-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M40 21C31 3 15 0 0 4c7 3 9 6 5 9 8 0 11 2 7 6 8-1 12 1 10 6 8-3 13-3 18-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+    animation: fun-flap-l 0.55s ease-in-out infinite alternate;
+  }
+
+  .fun__btn::before {
+    right: calc(100% - 12px);
+    transform-origin: 100% 80%;
+  }
+
+  .fun__btn::after {
+    left: calc(100% - 12px);
+    transform-origin: 100% 80%;
+    animation-name: fun-flap-r;
+  }
+
+  .fun__btn:hover::before,
+  .fun__btn:hover::after {
+    background: var(--accent);
+  }
+
+  .fun__btn:global(.is-dashing)::before,
+  .fun__btn:global(.is-dashing)::after,
+  .fun__btn:global(.is-hop)::before,
+  .fun__btn:global(.is-hop)::after {
+    animation-duration: 0.11s;
+  }
+
+  .fun__btn:global(.is-tired)::before,
+  .fun__btn:global(.is-tired)::after {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .fun__btn:global(.is-tired)::before {
+    transform: rotate(-35deg);
+  }
+
+  .fun__btn:global(.is-tired)::after {
+    transform: scaleX(-1) rotate(-35deg);
+  }
+
+  @keyframes fun-flap-l {
+    from { transform: rotate(-22deg); }
+    to { transform: rotate(18deg); }
+  }
+
+  /* The right wing is the left one mirrored. */
+  @keyframes fun-flap-r {
+    from { transform: translateX(-100%) scaleX(-1) rotate(-22deg); }
+    to { transform: translateX(-100%) scaleX(-1) rotate(18deg); }
+  }
+
+  /* Phones: the first tap makes a button hop away (drift.ts); the second follows the link. */
+  .fun__btn:global(.is-hop) {
+    animation: fun-hop 0.5s ease-out;
+  }
+
+  @keyframes fun-hop {
+    30% { transform: translate(14px, -16px) rotate(6deg); }
+    65% { transform: translate(-8px, -6px) rotate(-4deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fun__btn::before,
+    .fun__btn::after {
+      animation: none;
+    }
+
+    .fun__btn::after {
+      transform: translateX(-100%) scaleX(-1);
+    }
   }
 
   /* Computers and tablets: the buttons float in the box where the shapes sit (drift.ts). */
