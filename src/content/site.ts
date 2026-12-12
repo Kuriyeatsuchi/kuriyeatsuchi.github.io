@@ -462,8 +462,8 @@ export const ui = {
   formal: {
     // PROPOSED (2026-12-12): the formal page's labels.
     research: 'Research interests',
-    link: 'Formal',
-    title: 'Formal version',
+    link: 'Academic',
+    title: 'Academic page',
     openSource: 'Open source',
     openSourceNote: 'Merged pull requests to other projects, loaded live from GitHub.',
     loading: 'Loading from GitHub…',

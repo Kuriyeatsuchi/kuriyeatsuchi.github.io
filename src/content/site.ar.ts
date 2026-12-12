@@ -268,8 +268,8 @@ export const ui: Ui = {
   formal: {
     // PROPOSED (2026-12-12): Arabic labels for the formal page.
     research: 'الاهتمامات البحثية',
-    link: 'رسمي',
-    title: 'النسخة الرسمية',
+    link: 'أكاديمي',
+    title: 'الصفحة الأكاديمية',
     openSource: 'المصادر المفتوحة',
     openSourceNote: 'طلبات دمج مقبولة في مشاريع أخرى، تُجلب مباشرة من GitHub.',
     loading: 'جارٍ التحميل من GitHub…',
