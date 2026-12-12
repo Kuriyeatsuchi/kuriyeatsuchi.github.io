@@ -57,6 +57,7 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
               <h3 class="formal__title"><a href={L(`/${p.slug}`)}>{p.title}</a></h3>
               <p class="formal__meta">{p.meta}</p>
               <p>{p.line}</p>
+              {p.result && <p class="formal__strong">{p.result}</p>}
               {(links[p.slug] ?? []).length > 0 && (
                 <p class="formal__links">
                   {(links[p.slug] ?? []).map((l) => <a href={L(l.href)}>{l.label}</a>)}
