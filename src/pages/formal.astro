@@ -11,7 +11,7 @@ import { projectLinks } from '../content/projectLinks';
 const lang = langOf(Astro.url);
 const L = (path: string): string => localize(path, lang);
 const c = content(lang);
-const { aboutBio, achievements, identity, projectPages, proofChips, training, ui } = c;
+const { aboutBio, achievements, identity, projectPages, proofChips, researchInterests, training, ui } = c;
 const F = ui.formal;
 const links = projectLinks(c);
 const github = identity.githubUrl.replace(/\/+$/, '').split('/').pop() ?? '';
@@ -29,6 +29,9 @@ const tabs = [
     <aside class="formal__side">
       <h1 class="formal__name">{identity.name}</h1>
       {identity.tagline && <p class="formal__tagline">{identity.tagline}</p>}
+      {researchInterests && (
+        <p class="formal__research"><span class="formal__label">{F.research}</span>{researchInterests}</p>
+      )}
       <p class="formal__where">
         {ui.heroSubline.map((line) => <span>{line}</span>)}
       </p>
@@ -52,7 +55,6 @@ const tabs = [
 
       <section id="about" class="formal__panel" role="tabpanel" aria-labelledby="tab-about" data-panel>
         <h2 class="formal__heading">{F.about}</h2>
-        {/* TODO(content): About text. Until it exists, the highlights alone (the tagline is on the left). */}
         {aboutBio && <p class="formal__lede">{aboutBio}</p>}
         {proofChips.length > 0 && (
           <ul class="formal__chips">
@@ -247,6 +249,17 @@ const tabs = [
 
   .formal__tagline {
     margin-top: var(--space-4);
+  }
+
+  .formal__research {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-4);
+  }
+
+  .formal__label {
+    color: var(--text-dim);
+    font-size: var(--step--1);
   }
 
   .formal__where {

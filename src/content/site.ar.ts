@@ -42,7 +42,12 @@ export const identity: Identity = {
   tagline: 'طالب في المرحلة الثانوية مهتم بعلوم الحاسب وتعلّم الآلة.',
 };
 
-export const aboutBio: string | null = null; // TODO(content): About text (hidden on site for now)
+// PROPOSED: Arabic translation of Yousef's bio (2026-12-12).
+export const aboutBio: string | null =
+  'طالب ثانوي في جدة، يركّز على تعلّم الآلة في التصوير الطبي وعلى البرمجة التنافسية.';
+
+/** PROPOSED: Arabic translation of Yousef's research interests (2026-12-12). */
+export const researchInterests: string | null = 'التصوير الطبي والذكاء الاصطناعي التشغيلي';
 
 export const proofChips: readonly string[] = [
   'فضية WAICY العالمية 2026',
@@ -263,6 +268,7 @@ export const ui: Ui = {
   },
   formal: {
     // PROPOSED (2026-12-12): Arabic labels for the formal page.
+    research: 'الاهتمامات البحثية',
     link: 'النسخة الرسمية',
     title: 'النسخة الرسمية',
     tabsLabel: 'الأقسام',

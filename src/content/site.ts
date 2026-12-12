@@ -49,7 +49,12 @@ export const identity: Identity = {
 };
 
 /** About bio (4–5 sentences). */
-export const aboutBio: string | null = null; // TODO(content): About text (hidden on site for now)
+// Yousef, 2026-12-12 ("the bio you can use for now").
+export const aboutBio: string | null =
+  'High school student in Jeddah focused on machine learning for medical imaging and competitive programming.';
+
+/** Research interests (Yousef, 2026-12-12). */
+export const researchInterests: string | null = 'Medical imaging and Operational AI';
 
 /* ------------------------------------------------------------------ */
 /* Hero proof chips                                                    */
@@ -457,6 +462,7 @@ export const ui = {
   },
   formal: {
     // PROPOSED (2026-12-12): the formal page's labels.
+    research: 'Research interests',
     link: 'Formal version',
     title: 'Formal version',
     tabsLabel: 'Sections',
