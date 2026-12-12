@@ -13,9 +13,13 @@ const counts = Object.fromEntries(order.map((c) => [c, library.filter((e) => e.c
   number
 >;
 
-// Newest year first; undated entries last. Within a year, newest first.
+// Newest year first; undated entries last. Within a year: awards, competitions, programs, then
+// courses (2026-12-12, so the strongest items lead), and newest first within each.
+const rank = (e: LibraryEntry): number => order.indexOf(e.category);
+const byYearThenKind = (a: LibraryEntry, b: LibraryEntry): number =>
+  (b.year ?? -1) - (a.year ?? -1) || rank(a) - rank(b) || b.sort.localeCompare(a.sort);
 const groups = new Map<string, LibraryEntry[]>();
-for (const e of [...library].sort((a, b) => b.sort.localeCompare(a.sort))) {
+for (const e of [...library].sort(byYearThenKind)) {
   const key = e.year === null ? L.undated : String(e.year);
   groups.set(key, [...(groups.get(key) ?? []), e]);
 }
