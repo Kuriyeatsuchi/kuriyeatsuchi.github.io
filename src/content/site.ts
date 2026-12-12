@@ -78,12 +78,15 @@ export const proofChips: readonly string[] = [
 export interface Mizan {
   title: string;
   bullets: readonly string[];
+  /** Who built it (Yousef, 2026-12-12); wording PROPOSED. */
+  teamCredit: string | null;
   codeUrl: string | null;
   liveAppUrl: string | null;
 }
 
 export const mizan: Mizan = {
   title: 'Mizan: Is the Trend Real?',
+  teamCredit: 'Built by Yousef Jalal and Yousef Alsharif (team of four).',
   bullets: [
     'Web app that tests whether a change in NASA POWER climate data since 1981 is a real trend, an abrupt shift, or noise.',
     'Methods: Theil-Sen slopes, Mann-Kendall test with autocorrelation correction, step-vs-trend check, false discovery rate control.',

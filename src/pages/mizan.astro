@@ -16,6 +16,7 @@ const lab = ui.mizanLab;
         <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
         <h1 class="page-title">{mizan.title}</h1>
         <p class="meta">{ui.mizan.meta}</p>
+        {mizan.teamCredit && <p class="team dim">{mizan.teamCredit}</p>}
         <ul class="bullets page-bullets">
           {mizan.bullets.map((b) => <li>{b}</li>)}
         </ul>
@@ -311,6 +312,10 @@ const lab = ui.mizanLab;
 
   .swatch--on {
     background: var(--text);
+  }
+
+  .team {
+    margin-top: var(--space-2);
   }
 
   .lab__calibration {
