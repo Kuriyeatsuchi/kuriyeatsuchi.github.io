@@ -26,6 +26,10 @@ const { projectPages, ui } = content(lang);
 </section>
 
 <style>
+  /* Fun mode: the floating Projects button opens /projects instead. */
+  :global(html[data-fun]) #projects {
+    display: none;
+  }
 
   .project-list {
     list-style: none;

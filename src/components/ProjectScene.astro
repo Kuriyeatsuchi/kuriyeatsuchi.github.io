@@ -28,6 +28,7 @@ const { ui } = content(lang);
 <script>
   const canvas = document.querySelector<HTMLCanvasElement>('[data-project-scene]');
   const start = (): void => {
+    if (document.documentElement.dataset.fun !== undefined) return; // fun mode: no shapes
     if (canvas) void import('../lib/scene/projectScene').then((m) => m.mount(canvas));
   };
   if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 2000 });
