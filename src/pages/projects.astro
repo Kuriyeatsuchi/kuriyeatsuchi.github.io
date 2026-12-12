@@ -68,10 +68,35 @@ const description = projectPages.map((p) => p.title).join(' · ');
     border-bottom: 0;
   }
 
+  /* Computers: one rectangle split into four quarters by hairlines (Yousef, 2026-12-12; an
+     exception to the "no 4-item grids" rule he asked for). Each quarter: shape left, text right. */
   @media (min-width: 960px) {
+    .all-projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+    }
+
     .all-projects__item {
-      grid-template-columns: 200px minmax(0, 1fr);
-      gap: var(--space-8);
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+      padding: var(--space-7) var(--space-6);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .all-projects__item:nth-child(odd) {
+      border-inline-end: 1px solid var(--border-strong);
+    }
+
+    .all-projects__item:nth-last-child(-n + 2):nth-child(odd),
+    .all-projects__item:last-child {
+      border-bottom: 0;
+    }
+
+    .all-projects__title {
+      font-size: 1.5rem;
     }
   }
 
