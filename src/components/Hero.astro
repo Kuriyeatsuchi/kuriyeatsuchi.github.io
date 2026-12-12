@@ -29,10 +29,11 @@ const { identity, proofChips, ui } = content(lang);
         {
           proofChips.length > 0 && (
             <p class="hero__proof">
+              {/* The separator rides at the end of the item before it, so a wrapped line never starts with "·". */}
               {proofChips.map((item, i) => (
                 <>
-                  {i > 0 && <span class="hero__sep"> · </span>}
-                  <span class="hero__item">{item}</span>
+                  <span class="hero__item">{item}{i < proofChips.length - 1 && <span class="hero__sep"> ·</span>}</span>
+                  {i < proofChips.length - 1 && ' '}
                 </>
               ))}
             </p>
