@@ -7,6 +7,8 @@
  * When the pointer comes close, the button dashes away from it, flapping fast, and the dash slows
  * back to a drift. With no stamina left it is tired: it stops where it is, folds its wings and can
  * be clicked. After 4 s without a dash it is rested again.
+ * Sleepy: leave the mouse still for 6 s and they fly over to perch in a row on top of the name and
+ * fall asleep (wings folded, a "z" floats up). Move the mouse and they wake and scatter.
  * Keyboard users are never chased: while a button has focus, everything stops.
  * Phones (no hover): the buttons sit in a row; the first tap makes a button hop away, the second
  * catches it and follows the link. With reduced motion nothing moves and every tap works at once.
@@ -33,6 +35,7 @@ const DRIFT = 22; // pixels per second
 const DASH = 520; // pixels per second at the start of a dash
 const NEAR = 90; // how close the pointer may come (pixels from the button's edge)
 const STAMINA = 3;
+const SLEEP_AFTER = 6; // seconds without the mouse moving
 
 export function startDrift(box: HTMLElement): void {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,6 +46,9 @@ export function startDrift(box: HTMLElement): void {
   let bodies: Body[] = [];
   let focused = false;
   let pointer: { x: number; y: number } | null = null;
+  const name = document.getElementById('hero-title');
+  let idle = 0; // seconds since the mouse last moved
+  let asleep = false;
   let seen = true;
   let raf = 0;
   let last = 0;
@@ -83,9 +89,35 @@ export function startDrift(box: HTMLElement): void {
     }
   };
 
+  // Perches in a row on top of the name, in the box's coordinates.
+  const perch = (i: number, b: Body): { x: number; y: number } | null => {
+    if (!name) return null;
+    const n = name.getBoundingClientRect();
+    const r = box.getBoundingClientRect();
+    // Side by side from the start of the name, with room for the wings between them.
+    let x = n.left - r.left + 24;
+    for (let k = 0; k < i; k++) x += bodies[k].w + 56;
+    return { x, y: n.top - r.top - b.h - 14 };
+  };
+
   const step = (dt: number): void => {
     const W = box.clientWidth;
     const H = box.clientHeight;
+    idle += dt;
+    if (!asleep && idle > SLEEP_AFTER && !focused) asleep = true;
+    if (asleep) {
+      bodies.forEach((b, i) => {
+        const p = perch(i, b);
+        if (!p) return;
+        const k = Math.min(1, dt * 1.6);
+        b.vx = (p.x - b.x) * 1.6;
+        b.vy = (p.y - b.y) * 1.6;
+        b.x += (p.x - b.x) * k;
+        b.y += (p.y - b.y) * k;
+        b.el.classList.toggle('is-asleep', Math.hypot(p.x - b.x, p.y - b.y) < 3);
+      });
+      return;
+    }
     for (const b of bodies) {
       b.cool = Math.max(0, b.cool - dt);
       b.rest += dt;
@@ -125,10 +157,11 @@ export function startDrift(box: HTMLElement): void {
       const pace = focused ? 0 : 1;
       b.x += b.vx * dt * pace;
       b.y += b.vy * dt * pace;
-      if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx); }
-      if (b.y < 0) { b.y = 0; b.vy = Math.abs(b.vy); }
-      if (b.x > W - b.w) { b.x = W - b.w; b.vx = -Math.abs(b.vx); }
-      if (b.y > H - b.h) { b.y = H - b.h; b.vy = -Math.abs(b.vy); }
+      // Turn back at the edges (no snapping: after a nap they fly back in from the name).
+      if (b.x < 0) b.vx = Math.abs(b.vx);
+      if (b.y < 0) b.vy = Math.abs(b.vy);
+      if (b.x > W - b.w) b.vx = -Math.abs(b.vx);
+      if (b.y > H - b.h) b.vy = -Math.abs(b.vy);
     }
     // Keep a small gap between buttons.
     const gap = 56; // room for the wings
@@ -178,7 +211,7 @@ export function startDrift(box: HTMLElement): void {
       bodies = [];
       for (const el of buttons) {
         el.style.transform = '';
-        el.classList.remove('is-dashing', 'is-tired');
+        el.classList.remove('is-dashing', 'is-tired', 'is-asleep');
       }
     }
   };
@@ -187,6 +220,23 @@ export function startDrift(box: HTMLElement): void {
     if (e.pointerType !== 'mouse') return;
     const r = box.getBoundingClientRect();
     pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+  });
+  // Any mouse movement on the page wakes them: they scatter back into their box.
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    idle = 0;
+    if (!asleep) return;
+    asleep = false;
+    const W = box.clientWidth;
+    const H = box.clientHeight;
+    for (const b of bodies) {
+      b.el.classList.remove('is-asleep');
+      const a = Math.atan2(H * (0.2 + rng() * 0.6) - b.y, W * (0.2 + rng() * 0.6) - b.x);
+      b.vx = Math.cos(a) * DASH;
+      b.vy = Math.sin(a) * DASH;
+      b.cool = 0.6;
+      b.stamina = STAMINA;
+    }
   });
   box.addEventListener('pointerleave', () => (pointer = null));
   box.addEventListener('focusin', () => (focused = true));

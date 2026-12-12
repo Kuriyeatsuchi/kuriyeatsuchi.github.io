@@ -70,11 +70,11 @@ const { identity, proofChips, ui } = content(lang);
 
       <!-- Fun mode only (moon menu): buttons that float where the shapes would be. -->
       <nav class="fun" data-fun-box aria-label={ui.nav.funMode}>
-        <a class="fun__btn" data-fun-btn href={L('/projects')}>{ui.nav.projects}</a>
-        <a class="fun__btn" data-fun-btn href="#achievements">{ui.nav.achievements}</a>
-        <a class="fun__btn" data-fun-btn href={L('/library')}>{ui.nav.library}</a>
-        <a class="fun__btn" data-fun-btn href={L('/status')}>{ui.nav.status}</a>
-        <a class="fun__btn" data-fun-btn href="#contact">{ui.nav.contact}</a>
+        <a class="fun__btn" data-fun-btn href={L('/projects')}>{ui.nav.projects}<span class="fun__z" aria-hidden="true">z</span></a>
+        <a class="fun__btn" data-fun-btn href="#achievements">{ui.nav.achievements}<span class="fun__z" aria-hidden="true">z</span></a>
+        <a class="fun__btn" data-fun-btn href={L('/library')}>{ui.nav.library}<span class="fun__z" aria-hidden="true">z</span></a>
+        <a class="fun__btn" data-fun-btn href={L('/status')}>{ui.nav.status}<span class="fun__z" aria-hidden="true">z</span></a>
+        <a class="fun__btn" data-fun-btn href="#contact">{ui.nav.contact}<span class="fun__z" aria-hidden="true">z</span></a>
       </nav>
       <dialog class="fun-pop" data-fun-pop>
         <button type="button" class="fun-pop__close" data-fun-pop-close aria-label={ui.library.close}>
@@ -267,7 +267,42 @@ const { identity, proofChips, ui } = content(lang);
   }
 
   .fun__btn:global(.is-tired)::after {
-    transform: scaleX(-1) rotate(-35deg);
+    transform: translateX(-100%) scaleX(-1) rotate(-35deg);
+  }
+
+  .fun__btn:global(.is-asleep)::before,
+  .fun__btn:global(.is-asleep)::after {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .fun__btn:global(.is-asleep)::before {
+    transform: rotate(-35deg);
+  }
+
+  .fun__btn:global(.is-asleep)::after {
+    transform: translateX(-100%) scaleX(-1) rotate(-35deg);
+  }
+
+  /* Asleep on the name: a small "z" drifts up from each button. */
+  .fun__z {
+    display: none;
+  }
+
+  .fun__btn:global(.is-asleep) .fun__z {
+    display: block;
+    position: absolute;
+    top: -6px;
+    inset-inline-end: 6px;
+    color: var(--text-dim);
+    font-size: 0.875rem;
+    animation: fun-z 2.4s ease-out infinite;
+  }
+
+  @keyframes fun-z {
+    from { transform: translate(0, 0); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translate(10px, -26px); opacity: 0; }
   }
 
   @keyframes fun-flap-l {

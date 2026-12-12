@@ -21,7 +21,7 @@ export function startPopup(box: HTMLElement, dialog: HTMLDialogElement): void {
     copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
     copy.removeAttribute('id');
     body.replaceChildren(...Array.from(copy.childNodes));
-    dialog.setAttribute('aria-label', link.textContent?.trim() ?? '');
+    dialog.setAttribute('aria-label', link.firstChild?.textContent?.trim() ?? '');
     dialog.showModal();
     body.scrollTop = 0;
   });
