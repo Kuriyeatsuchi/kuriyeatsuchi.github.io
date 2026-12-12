@@ -33,6 +33,8 @@ export interface Identity {
   cvHref: string | null;
   headshotSrc: string | null;
   goatcounterCode: string | null;
+  /** Shown on the academic page's school line (CV fact, OK'd by Yousef 2026-12-12). */
+  gpa: string | null;
 }
 
 export const identity: Identity = {
@@ -46,6 +48,7 @@ export const identity: Identity = {
   cvHref: '/cv.pdf',
   headshotSrc: null, // TODO(content): headshot (none for now)
   goatcounterCode: 'kuriyeatsuchi',
+  gpa: 'GPA 4.0/4.0',
 };
 
 /** About bio (4–5 sentences). */
@@ -297,6 +300,8 @@ export const achievements: readonly Achievement[] = [
   // Results page screenshot (Yousef, 2026-12-07); month is when the results came out.
   { date: 'Dec 2026', title: 'WAICY 2026, Global Silver Award, High School AI Showcase Track (VeriSight AI)', detail: null },
   { date: 'Nov 2026', title: 'HCGCC 2026, Top 50 teams globally', detail: null },
+  // From the CV (Yousef OK'd CV facts on the site, 2026-12-12).
+  { date: 'Nov 2026', title: 'NASA International Space Apps Challenge, Galactic Problem Solver (Mizan)', detail: null },
   {
     date: 'Jan 2026',
     title: 'National Math & Science Olympiad (NSMO) Finalist, Informatics',
@@ -318,17 +323,26 @@ export const achievements: readonly Achievement[] = [
 export interface TrainingItem {
   name: string;
   dates: string;
+  /** One line on what it involved (CV facts, OK'd 2026-12-12), or null. */
+  detail?: string | null;
 }
 
 export const training: readonly TrainingItem[] = [
   {
     name: 'Mawhiba Informatics Olympiad Training Program (Tuwaiq Academy, KAUST)',
     dates: 'Nov 2024 – Nov 2026',
+    detail: '400+ hours of training in algorithms, data structures and C++ toward IOI and APIO team selection.',
+  },
+  {
+    name: 'Mawhiba Program for Elite Universities (Tamayuz Preparation)',
+    dates: 'Apr – May 2026',
+    detail: 'SAT preparation, university application workshops and mentorship.',
   },
   { name: 'KAUST AI Summer Program', dates: 'Jul 2026' },
   {
     name: 'SDAIA ATHKA Summer Program (AI, medical imaging project)',
     dates: 'Jul – Aug 2024',
+    detail: 'AI Intern: 200+ hours of AI and programming training; built a retinal image preprocessing pipeline.',
   },
   { name: 'NVIDIA DLI: Fundamentals of Deep Learning', dates: 'Aug 2024' },
 ];

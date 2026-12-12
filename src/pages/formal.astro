@@ -36,7 +36,7 @@ const figureAlt: Record<string, string> = {
         {researchInterests && (
           <p><span class="formal__label">{F.research}:</span> {researchInterests}</p>
         )}
-        <p class="formal__dim">{ui.heroSubline.join(' · ')}</p>
+        <p class="formal__dim">{[...ui.heroSubline, ...(identity.gpa ? [identity.gpa] : [])].join(' · ')}</p>
         <p class="formal__links">
           <a data-email-user={identity.emailReversed.user} data-email-domain={identity.emailReversed.domain} hidden>{ui.contact.email}</a>
           {identity.cvHref && <a href={identity.cvHref} download>{ui.contact.downloadCv}</a>}
@@ -97,7 +97,10 @@ const figureAlt: Record<string, string> = {
             {training.map((t) => (
               <li>
                 <span class="formal__date">{t.dates}</span>
-                <p>{t.name}</p>
+                <div>
+                  <p>{t.name}</p>
+                  {t.detail && <p class="formal__dim">{t.detail}</p>}
+                </div>
               </li>
             ))}
           </ol>

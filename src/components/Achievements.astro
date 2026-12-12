@@ -47,6 +47,7 @@ function toDatetime(date: string): string | undefined {
             {training.map((t) => (
               <li>
                 <span>{t.name}</span>
+                {t.detail && <span class="dim">{t.detail}</span>}
                 <span class="mono dim">{t.dates}</span>
               </li>
             ))}
