@@ -68,6 +68,7 @@ VERISIGHT_APP = "https://verisight-ai.streamlit.app"
 story = [
     Paragraph("Yousef Alsharif", name),
     Paragraph("Jeddah, Saudi Arabia | alsharifyek@gmail.com | "
+              + link("yousefalsharif.me", "https://yousefalsharif.me") + " | "
               + link("linkedin.com/in/ykuri", "https://www.linkedin.com/in/ykuri") + " | "
               + link("github.com/Kuriyeatsuchi", "https://github.com/Kuriyeatsuchi"), contact),
 
