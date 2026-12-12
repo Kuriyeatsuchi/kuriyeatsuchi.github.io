@@ -143,7 +143,7 @@ const themes = [
     <a class="skip-link" href="#main">{ui.skipLink}</a>
 
     {!plain && (
-    <header class="site-header">
+    <header class="site-header" data-home={canonicalPath === '/' ? '' : undefined}>
       <div class="container site-header__inner">
         <div class="theme-menu" data-theme-menu>
           <a class="site-header__logo" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" data-theme-trigger href={L('/')} aria-label={lang === 'ar' ? `${identity.name}، ${ui.nav.home}` : `${identity.name}, ${ui.nav.home}`}>
@@ -776,6 +776,11 @@ const themes = [
      logo's row and the menu gets a full row of its own. */
   .site-header nav {
     margin-inline-start: auto;
+  }
+
+  /* Fun mode on the home page: the flying buttons are the menu, so the header's links go. */
+  :global(html[data-fun]) .site-header[data-home] nav {
+    display: none;
   }
 
   .site-header__tools {
