@@ -19,6 +19,13 @@ const github = identity.githubUrl.replace(/\/+$/, '').split('/').pop() ?? '';
 // Public search (works without a GitHub login); own repos left out, as in the list.
 const prSearch = `https://github.com/search?q=${encodeURIComponent(`is:pr author:${github} is:merged -user:${github}`)}&type=pullrequests`;
 const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
+// Each figure's description, reusing the labels of the same pictures on the project pages.
+const figureAlt: Record<string, string> = {
+  verisight: ui.verisightDemo.imageLabel,
+  mizan: ui.mizanLab.chartLabel,
+  retina: ui.eyeGate.sampleAlt.clear,
+  hcgcc: ui.hcgcc.slideAlt,
+};
 ---
 <Base title={`${identity.name} · ${F.title}`} description={ui.meta.description} canonicalPath="/formal" plain>
   <div class="formal">
@@ -48,7 +55,7 @@ const thumbs = new Set(['verisight', 'mizan', 'retina', 'hcgcc']);
           <li class="formal__project" data-mini-row>
             {thumbs.has(p.slug) ? (
               <span class="formal__thumb formal__thumbbox">
-                <img src={`/formal/${p.slug}.jpg`} alt="" width="160" height="160" loading="lazy" />
+                <img src={`/formal/${p.slug}.jpg`} alt={figureAlt[p.slug] ?? ''} width="160" height="160" loading="lazy" />
                 <canvas class="formal__mini" data-mini={p.slug} aria-hidden="true"></canvas>
               </span>
             ) : (
