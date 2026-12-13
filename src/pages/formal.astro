@@ -371,6 +371,11 @@ const figureAlt: Record<string, string> = {
     font-style: italic;
   }
 
+  /* Arabic has no italics: the browser would only slant the letters. */
+  :lang(ar) .formal__meta {
+    font-style: normal;
+  }
+
   .formal__strong {
     font-weight: 600;
   }
