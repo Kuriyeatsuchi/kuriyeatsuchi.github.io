@@ -102,12 +102,15 @@ export function fundusFromImage(src: CanvasImageSource, width: number, height: n
   const pixels = new Uint8ClampedArray(data);
   const mask = new Uint8Array(SIZE * SIZE);
   const inner = new Uint8Array(SIZE * SIZE);
+  let innerCount = 0;
   for (let p = 0; p < SIZE * SIZE; p++) {
     const dist = Math.hypot((p % SIZE) - SIZE / 2, Math.floor(p / SIZE) - SIZE / 2);
     const m = lum(pixels, p * 4) > THRESH && dist <= R ? 1 : 0;
     mask[p] = m;
     inner[p] = m && dist <= R * 0.9 ? 1 : 0;
+    innerCount += inner[p] as number;
   }
+  if (innerCount < 2000) return null; // almost no retina to measure: "unreadable"
   return { fundus: { size: SIZE, pixels, mask, inner }, looksLikeFundus: corners > 0 && cornerDark / corners > 0.6 };
 }
 

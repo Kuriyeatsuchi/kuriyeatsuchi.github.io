@@ -142,10 +142,11 @@ export type Problem = 'too dark' | 'too bright' | 'too flat' | 'too blurry';
 
 export function judge(m: Measures, l: Limits): Problem[] {
   const out: Problem[] = [];
-  if (m.brightness < l.brightness[0]) out.push('too dark');
+  // Written so that a NaN (nothing measurable) fails the check.
+  if (!(m.brightness >= l.brightness[0])) out.push('too dark');
   if (m.brightness > l.brightness[1]) out.push('too bright');
-  if (m.contrast < l.contrast) out.push('too flat');
-  if (m.sharpness < l.sharpness) out.push('too blurry');
+  if (!(m.contrast >= l.contrast)) out.push('too flat');
+  if (!(m.sharpness >= l.sharpness)) out.push('too blurry');
   return out;
 }
 
