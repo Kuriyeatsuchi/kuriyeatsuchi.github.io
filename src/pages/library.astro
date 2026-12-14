@@ -130,7 +130,7 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
 </Base>
 
 <script>
-  import { content, pageLang } from '../content/i18n';
+  import { comma, content, pageLang } from '../content/i18n';
   const { ui, library } = content(pageLang());
 
   const L = ui.library;
@@ -201,7 +201,7 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
       img.src = f.src;
       img.width = f.width;
       img.height = f.height;
-      img.alt = `${e.title}, ${L.certificate} ${page + 1} / ${e.files.length}`;
+      img.alt = `${e.title}${comma(pageLang())}${L.certificate} ${page + 1} / ${e.files.length}`;
       $<HTMLElement>('[data-viewer-type]').textContent = L.singular[e.category];
       $<HTMLElement>('[data-viewer-title]').textContent = e.title;
       $<HTMLElement>('[data-viewer-detail]').textContent = e.detail;

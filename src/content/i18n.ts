@@ -35,6 +35,11 @@ export function langOf(url: URL | string): Lang {
   return path === '/ar' || path.startsWith('/ar/') ? 'ar' : 'en';
 }
 
+/** The comma that joins parts of a sentence: Arabic uses its own (،). */
+export function comma(lang: Lang): string {
+  return lang === 'ar' ? '، ' : ', ';
+}
+
 /** The language of the current page, in the browser. */
 export function pageLang(): Lang {
   return document.documentElement.lang === 'ar' ? 'ar' : 'en';

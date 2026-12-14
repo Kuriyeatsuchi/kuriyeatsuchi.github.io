@@ -109,7 +109,7 @@ const lab = ui.mizanLab;
 
 <script>
   import { ar1Series, correctedMannKendall, mulberry32, plainTrend } from '../lib/mizan/stats';
-  import { content, pageLang } from '../content/i18n';
+  import { comma, content, pageLang } from '../content/i18n';
   import { counted } from '../lib/plural';
   const lang = pageLang();
   const { ui } = content(lang);
@@ -179,7 +179,7 @@ const lab = ui.mizanLab;
     };
 
     const verdict = (trend: boolean, p: number): string =>
-      trend ? `${L.trendFound}, p = ${fmtP(p)} · ${L.fooled}` : `${L.noTrend}, p = ${fmtP(p)}`;
+      trend ? `${L.trendFound}${comma(lang)}p = ${fmtP(p)} · ${L.fooled}` : `${L.noTrend}${comma(lang)}p = ${fmtP(p)}`;
 
     const example = (): void => {
       series = ar1Series(N, phi, rng);

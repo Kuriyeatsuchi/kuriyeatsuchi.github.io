@@ -49,7 +49,7 @@ import { makeBars, makeEye, makeTrend, makeXray, setSceneTheme, type SceneObject
 import { approach } from './shapes/common';
 import { degrade, judge, measure } from '../quality/metrics';
 import { REAL_LIMITS, fundusFromFile, fundusFromUrl, type RealFundus } from '../quality/real';
-import { content, pageLang } from '../../content/i18n';
+import { comma, content, pageLang } from '../../content/i18n';
 
 type Key = 'mizan' | 'retina' | 'hcgcc' | 'verisight';
 const KEYS: readonly Key[] = ['mizan', 'retina', 'hcgcc', 'verisight'];
@@ -839,7 +839,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     }
     const m = measure(px, f);
     const problems = judge(m, REAL_LIMITS);
-    verdict.textContent = problems.length ? `${G.verdictBad}: ${problems.map((p) => G.reasons[p]).join(', ')}` : G.verdictOk;
+    verdict.textContent = problems.length ? `${G.verdictBad}: ${problems.map((p) => G.reasons[p]).join(comma(pageLang()))}` : G.verdictOk;
     const L = REAL_LIMITS;
     rows.replaceChildren(
       ...[
