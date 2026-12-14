@@ -168,7 +168,7 @@ const themes = [
                         <div class="theme-menu__arts-box">
                           {backdrops[t.key].map((b) => (
                             <button type="button" class="theme-menu__art" data-art-choice={b.slug} data-art-theme={t.key} aria-pressed="false">
-                              <img src={`/ascii/thumbs/${b.slug}.webp`} width="160" height="90" alt="" loading="lazy" decoding="async" />
+                              <img data-src={`/ascii/thumbs/${b.slug}.webp`} width="160" height="90" alt="" decoding="async" />
                               <span>{b.name}</span>
                             </button>
                           ))}
@@ -319,6 +319,12 @@ const themes = [
       themeMenu.querySelector('[data-theme-panel]')?.toggleAttribute('inert', !open);
       if (!open) for (const it of themeMenu.querySelectorAll('.theme-menu__item')) it.removeAttribute('data-active');
       themeTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      // The background stills load the first time the list opens, not with every page.
+      if (open)
+        for (const img of themeMenu.querySelectorAll<HTMLImageElement>('img[data-src]')) {
+          img.src = img.dataset.src ?? '';
+          img.removeAttribute('data-src');
+        }
       if (open && !still.matches) {
         themeTrigger.classList.remove('is-wiggling');
         void themeTrigger.offsetWidth; // restart the animation
