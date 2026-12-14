@@ -115,11 +115,16 @@ const { identity, proofChips, ui } = content(lang);
     gap: var(--space-6);
   }
 
+  /* Computers: a little shorter, so the Projects title shows on the first screen (900px tall). */
   @media (min-width: 960px) {
+    .hero {
+      padding-bottom: var(--space-4); /* the next section brings its own space */
+    }
+
     .hero__grid {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       align-items: center;
-      min-height: min(72vh, 680px);
+      min-height: min(64vh, 580px);
     }
   }
 
@@ -135,7 +140,7 @@ const { identity, proofChips, ui } = content(lang);
 
   @media (min-width: 960px) {
     .hero__slots {
-      height: min(72vh, 620px);
+      height: min(64vh, 560px);
     }
   }
 
