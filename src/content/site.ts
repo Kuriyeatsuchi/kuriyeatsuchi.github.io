@@ -193,7 +193,8 @@ export const hcgcc: Hcgcc = {
   competition: 'Harvard Crimson Global Case Competition 2026',
   competitionShort: 'HCGCC 2026',
   // LinkedIn (Yousef, 2026-12-14): top 10 of one of five regions, i.e. one of the 50 regional finalists.
-  result: 'Regional finalist, top\u00a010 in MENA, Russia & Africa', // no-break space keeps "top 10" together
+  // Certificate wording (2026-12-14): Regional Qualifier, Top 10, Middle East, Africa & Russia.
+  result: 'Regional Qualifier, top\u00a010 in the Middle East, Africa & Russia', // no-break space keeps "top 10" together
   teamCredit:
     'Team Fortune: Abdulaziz Alsaghyir, Yousef Alsharif, Abdullah Alruwais, Ahmad Alhussain',
   theCase: "Duolingo's daily users grew 23% but bookings grew only 8%.",
@@ -319,8 +320,13 @@ export const achievements: readonly Achievement[] = [
   },
   {
     date: 'Nov 2026',
-    title: 'Harvard Crimson Global Case Competition (HCGCC) 2026: Regional Finalist, top 10 in MENA, Russia & Africa',
-    detail: 'Top 10 of five global regions, among 50 regional finalists; I led the strategy deck, financial model and slide design.',
+    title: 'Harvard Crimson Global Case Competition (HCGCC) 2026: Regional Qualifier, Top 10 in the Middle East, Africa & Russia',
+    detail: 'Top 10 of one of five global regions; I led the strategy deck, financial model and slide design.',
+  },
+  {
+    date: 'Jun 2026', // LinkedIn date (Yousef, 2026-12-14),
+    title: 'National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics',
+    detail: "One of 108 finalists in the Informatics 2 track, selected from 85,000+ students; reached the final in Riyadh and qualified for Mawhiba's First Elite Camp.",
   },
   {
     date: 'Jan 2026',
@@ -328,12 +334,7 @@ export const achievements: readonly Achievement[] = [
     detail: 'National computational-thinking competition with 61,000+ participants.',
   },
   {
-    date: 'Jan 2026',
-    title: 'National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics',
-    detail: "One of 108 finalists in the Informatics 2 track, selected from 85,000+ students; reached the final in Riyadh and qualified for Mawhiba's First Elite Camp.",
-  },
-  {
-    date: 'Mar 2025',
+    date: 'Apr 2025',
     title: 'Mawhiba Informatics Spring Training Camp 2025: Bronze Medal',
     detail: 'Internal contest of the IOI-track camp.',
   },
@@ -375,7 +376,7 @@ export const training: readonly TrainingItem[] = [
     name: 'Mawhiba Informatics Olympiad Training Program',
     dates: 'Nov 2024 – Nov 2026',
     detail:
-      '400+ hours of training in algorithms, data structures and C++ at camps at Tuwaiq Academy and KAUST, toward IOI and APIO team selection.',
+      '385 certified hours of training in algorithms, data structures and C++ at camps at Tuwaiq Academy and KAUST, toward IOI and APIO team selection.',
   },
   { name: 'KAUST AI Summer Program', dates: 'Jul 2026', detail: '60 training hours.' },
   {

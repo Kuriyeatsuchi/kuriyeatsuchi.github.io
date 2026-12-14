@@ -28,6 +28,23 @@ export interface LibraryEntry {
 
 export const library: readonly LibraryEntry[] = [
   {
+    "slug": "hcgcc-2026",
+    "category": "award",
+    "year": 2026,
+    "sort": "2026-11",
+    "title": "HCGCC 2026: Regional Qualifier, Top 10 (Middle East, Africa & Russia)",
+    "detail": "Harvard Crimson Global Case Competition; Beyond the Streak, team Fortune",
+    "issuer": "The Harvard Crimson and Crimson Education",
+    "files": [
+      {
+        "src": "/library/hcgcc-2026-1.webp",
+        "thumb": "/library/hcgcc-2026-1-thumb.webp",
+        "width": 1600,
+        "height": 1132
+      }
+    ]
+  },
+  {
     "slug": "waicy-2026",
     "category": "award",
     "year": 2026,
@@ -83,8 +100,8 @@ export const library: readonly LibraryEntry[] = [
     "slug": "spring-camp-2025",
     "category": "award",
     "year": 2025,
-    "sort": "2025-03",
-    "title": "Spring Camp 2025: Bronze Medal",
+    "sort": "2025-04",
+    "title": "Mawhiba Informatics Spring Training Camp 2025: Bronze Medal",
     "detail": "International Olympiads bootcamp in Informatics (computer science), 54 hours",
     "issuer": "Mawhiba",
     "files": [
@@ -100,7 +117,7 @@ export const library: readonly LibraryEntry[] = [
     "slug": "wro-2020",
     "category": "award",
     "year": 2020,
-    "sort": "2020-12",
+    "sort": "2020-01",
     "title": "World Robot Olympiad 2020: 5th place, Makkah Region",
     "detail": "Regular category, team Robo Fakieh (elementary school)",
     "issuer": "Makkah Region Education; Abdulrahman Fakieh Model Schools",
@@ -140,7 +157,7 @@ export const library: readonly LibraryEntry[] = [
     "slug": "nsmo-2026",
     "category": "competition",
     "year": 2026,
-    "sort": "2026-01",
+    "sort": "2026-06",
     "title": "National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics",
     "detail": "Finals, Informatics 2; qualified for the first NSMO finals elite camp",
     "issuer": "Mawhiba; Makkah Region Education",

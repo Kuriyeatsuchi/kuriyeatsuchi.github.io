@@ -16,6 +16,9 @@ os.makedirs(OUT, exist_ok=True)
 # slug, category, year, sort key, title, detail, issuer, files
 E = [
   # ---------------- Awards ----------------
+  ('hcgcc-2026', 'award', 2026, '2026-11', 'HCGCC 2026: Regional Qualifier, Top 10 (Middle East, Africa & Russia)',
+   'Harvard Crimson Global Case Competition; Beyond the Streak, team Fortune', 'The Harvard Crimson and Crimson Education',
+   ['HCGCC_2026_Cert.pdf']),
   ('waicy-2026', 'award', 2026, '2026-12', 'WAICY 2026: Silver Award, High School Category (AI Showcase Track)',
    'VeriSight AI, with Hassan Sultan; 6 December 2026',
    'World Artificial Intelligence Competition for Youth (WAICY)', ['WAICY_2026_Cert.pdf']),
@@ -23,17 +26,17 @@ E = [
    'National Olympiad for Programming & AI; final in Riyadh, 23–27 April 2024',
    'Mawhiba with SDAIA and the Ministry of Education',
    ['Mawhiba/Bronze_ATHKA.JPG', 'Mawhiba/Participation_ATHKA.JPG', 'Unsorted/ATHKA_school.JPG', 'Unsorted/ATHKA_school_2.JPG']),
-  ('spring-camp-2025', 'award', 2025, '2025-03', 'Spring Camp 2025: Bronze Medal',
+  ('spring-camp-2025', 'award', 2025, '2025-04', 'Mawhiba Informatics Spring Training Camp 2025: Bronze Medal',
    'International Olympiads bootcamp in Informatics (computer science), 54 hours',
    'Mawhiba', ['Mawhiba/Spring Camp 2025.pdf']),
-  ('wro-2020', 'award', 2020, '2020-12', 'World Robot Olympiad 2020: 5th place, Makkah Region',
+  ('wro-2020', 'award', 2020, '2020-01', 'World Robot Olympiad 2020: 5th place, Makkah Region',
    'Regular category, team Robo Fakieh (elementary school)',
    'Makkah Region Education; Abdulrahman Fakieh Model Schools',
    ['Unsorted/Participation_WRO_2020.JPG', 'Unsorted/Participation_WRO_2020_2.JPG']),
   # ---------------- Competitions ----------------
   ('nasa-space-apps-2026', 'competition', 2026, '2026-11', 'NASA Space Apps Challenge 2026: Galactic Problem Solver',
    'Team project (Mizan), 14–15 November 2026', 'NASA Space Apps Challenge', ['Nasa-apps.pdf']),
-  ('nsmo-2026', 'competition', 2026, '2026-01', 'National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics',
+  ('nsmo-2026', 'competition', 2026, '2026-06', 'National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics',
    'Finals, Informatics 2; qualified for the first NSMO finals elite camp',
    'Mawhiba; Makkah Region Education', ['Mawhiba/Nsmo_participation.jpeg', 'Unsorted/makkah_nsmo.jpeg']),
   ('elo-2026', 'competition', 2026, '2026-02', 'National English Language Olympiad (ELO KSA 2026)',

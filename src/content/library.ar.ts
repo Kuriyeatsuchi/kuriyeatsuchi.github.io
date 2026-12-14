@@ -5,6 +5,11 @@
  */
 
 export const libraryAr: Readonly<Record<string, { title: string; detail: string; issuer: string }>> = {
+  'hcgcc-2026': {
+    title: 'HCGCC ‏2026: متأهل إقليمي ضمن أفضل 10 فرق (منطقة الشرق الأوسط وأفريقيا وروسيا)',
+    detail: 'مسابقة هارفارد كريمسون العالمية لدراسات الحالة؛ مشروع Beyond the Streak، فريق Fortune',
+    issuer: 'The Harvard Crimson وCrimson Education',
+  },
   'waicy-2026': {
     title: 'WAICY ‏2026: الجائزة الفضية، فئة المرحلة الثانوية (مسار عرض الذكاء الاصطناعي)',
     detail: 'مشروع VeriSight AI مع حسن سلطان، 6 ديسمبر 2026',
@@ -16,7 +21,7 @@ export const libraryAr: Readonly<Record<string, { title: string; detail: string;
     issuer: 'موهبة بالشراكة مع سدايا ووزارة التعليم',
   },
   'spring-camp-2025': {
-    title: 'ملتقى الربيع المؤهل للأولمبيادات الدولية 2025: ميدالية برونزية',
+    title: 'ملتقى موهبة الربيعي للمعلوماتية 2025: الميدالية البرونزية',
     detail: 'في مجال المعلوماتية (حاسب آلي)، 54 ساعة',
     issuer: 'موهبة',
   },

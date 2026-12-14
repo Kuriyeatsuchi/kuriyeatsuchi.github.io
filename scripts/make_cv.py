@@ -86,12 +86,12 @@ story = [
     *entry("<b>ATHKA, National Olympiad for Programming and AI</b>: Bronze Medal, intermediate division", "Apr 2024", [
         "One of 20 bronze medalists (35 in the division, 70 nationally) from 260,000+ registrants; final of 298 in Riyadh",
     ]),
-    *entry("<b>National Math and Science Olympiad (NSMO)</b>: Finalist, Informatics", "Jan 2026", [
+    *entry("<b>National Math and Science Olympiad (NSMO)</b>: Finalist, Informatics", "Jun 2026", [
         "One of 108 Informatics 2 finalists from 85,000+ students; qualified for Mawhiba's First Elite Camp",
     ]),
-    *entry("<b>Harvard Crimson Global Case Competition 2026</b>: Regional Finalist, top 10 in MENA, Russia and Africa",
+    *entry("<b>Harvard Crimson Global Case Competition 2026</b>: Regional Qualifier, top 10 (Middle East, Africa, Russia)",
            "Nov 2026"),
-    *entry("<b>Mawhiba Informatics Spring Training Camp 2025</b>: Bronze Medal, internal contest", "Mar 2025"),
+    *entry("<b>Mawhiba Informatics Spring Training Camp 2025</b>: Bronze Medal, internal contest", "Apr 2025"),
     *entry("<b>Bebras Informatics Challenge 2025</b>: Bronze Medal (national, 61,000+ participants)", "Jan 2026"),
 
     *section("RESEARCH AND PROJECTS"),
@@ -133,7 +133,7 @@ story = [
         "Built a retinal image preprocessing pipeline for a medical imaging machine learning project",
     ]),
     *entry("<b>Informatics Olympiad Training Program</b>, Mawhiba", "Nov 2024 to Nov 2026", [
-        "400+ hours of training in algorithms, data structures and C++ toward IOI and APIO team selection, including camps "
+        "385 certified hours of training in algorithms, data structures and C++ toward IOI and APIO team selection, including camps "
         "at Tuwaiq Academy and KAUST",
     ]),
     *entry("<b>Program for Elite Universities (Preparation for Tamayuz)</b>, Mawhiba", "Apr 2026 to May 2026", [
