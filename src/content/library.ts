@@ -28,6 +28,23 @@ export interface LibraryEntry {
 
 export const library: readonly LibraryEntry[] = [
   {
+    "slug": "waicy-2026",
+    "category": "award",
+    "year": 2026,
+    "sort": "2026-12",
+    "title": "WAICY 2026: Silver Award, High School Category (AI Showcase Track)",
+    "detail": "VeriSight AI, with Hassan Sultan; 6 December 2026",
+    "issuer": "World Artificial Intelligence Competition for Youth (WAICY)",
+    "files": [
+      {
+        "src": "/library/waicy-2026-1.webp",
+        "thumb": "/library/waicy-2026-1-thumb.webp",
+        "width": 1600,
+        "height": 1245
+      }
+    ]
+  },
+  {
     "slug": "athka-2024",
     "category": "award",
     "year": 2024,
@@ -84,7 +101,7 @@ export const library: readonly LibraryEntry[] = [
     "category": "award",
     "year": 2020,
     "sort": "2020-12",
-    "title": "World Robot Olympiad 2020: 5th place in Saudi Arabia",
+    "title": "World Robot Olympiad 2020: 5th place, Makkah Region",
     "detail": "Regular category, team Robo Fakieh (elementary school)",
     "issuer": "Makkah Region Education; Abdulrahman Fakieh Model Schools",
     "files": [
@@ -182,7 +199,7 @@ export const library: readonly LibraryEntry[] = [
     "year": 2025,
     "sort": "2025-01",
     "title": "Bebras Informatics Challenge 2025: Bronze Medal",
-    "detail": "Participated in 2023, 2024 and 2025",
+    "detail": "National computational-thinking competition with 61,000+ participants; took part in 2023, 2024 and 2025",
     "issuer": "Mawhiba",
     "files": [
       {

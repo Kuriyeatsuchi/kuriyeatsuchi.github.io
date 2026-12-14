@@ -16,6 +16,9 @@ os.makedirs(OUT, exist_ok=True)
 # slug, category, year, sort key, title, detail, issuer, files
 E = [
   # ---------------- Awards ----------------
+  ('waicy-2026', 'award', 2026, '2026-12', 'WAICY 2026: Silver Award, High School Category (AI Showcase Track)',
+   'VeriSight AI, with Hassan Sultan; 6 December 2026',
+   'World Artificial Intelligence Competition for Youth (WAICY)', ['WAICY_2026_Cert.pdf']),
   ('athka-2024', 'award', 2024, '2024-04', 'ATHKA 2024: Bronze Medal, Intermediate Division',
    'National Olympiad for Programming & AI; final in Riyadh, 23–27 April 2024',
    'Mawhiba with SDAIA and the Ministry of Education',
@@ -23,7 +26,7 @@ E = [
   ('spring-camp-2025', 'award', 2025, '2025-03', 'Spring Camp 2025: Bronze Medal',
    'International Olympiads bootcamp in Informatics (computer science), 54 hours',
    'Mawhiba', ['Mawhiba/Spring Camp 2025.pdf']),
-  ('wro-2020', 'award', 2020, '2020-12', 'World Robot Olympiad 2020: 5th place in Saudi Arabia',
+  ('wro-2020', 'award', 2020, '2020-12', 'World Robot Olympiad 2020: 5th place, Makkah Region',
    'Regular category, team Robo Fakieh (elementary school)',
    'Makkah Region Education; Abdulrahman Fakieh Model Schools',
    ['Unsorted/Participation_WRO_2020.JPG', 'Unsorted/Participation_WRO_2020_2.JPG']),
@@ -40,7 +43,7 @@ E = [
    ['Kaust/KMC_2025_Participation_Yousef_Emad_Alsharif.pdf']),
   # Bronze 2025 per Yousef (2026-11-24); the medal certificate isn't in the folder yet.
   ('bebras', 'award', 2025, '2025-01', 'Bebras Informatics Challenge 2025: Bronze Medal',
-   'Participated in 2023, 2024 and 2025', 'Mawhiba',
+   'National computational-thinking competition with 61,000+ participants; took part in 2023, 2024 and 2025', 'Mawhiba',
    ['Mawhiba/Bebras 2025.pdf', 'Mawhiba/Bebras 2024.pdf', 'Mawhiba/Bebras 2023.pdf']),
   ('kangaroo', 'competition', 2025, '2025-01', 'Kangaroo Mathematics Competition',
    'Participated in 2021, 2022 and 2025', 'Mawhiba',
