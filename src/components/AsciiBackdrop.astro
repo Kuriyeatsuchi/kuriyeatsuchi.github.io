@@ -48,6 +48,7 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
     let shown = '';
     let stop = null;
     let meta = null;
+    let current = null; // what is playing, to draw again after a resize when it isn't animating
     let cellW = 0.602;
     const touch = matchMedia('(hover: none)').matches;
     const fit = () => {
@@ -81,6 +82,7 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
         // snow). The piece's own tone settings are kept.
         const tone = { ...((piece.meta.dots && piece.meta.dots.tone) || {}), sizes: [0.2, 0.36, 0.52, 0.68, 0.84, 1, 1.16, 1.32] };
         stop = play(pre, piece, { look: { look: 'dots', levels: {}, tone } }); // each piece's own dot size
+        current = { play, piece, tone };
       } catch (e) {
         if (!stop) {
           host.remove(); // nothing has played: the starfield takes over
@@ -132,6 +134,11 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
       if (touch && innerWidth === fitWidth) return;
       fitWidth = innerWidth;
       fit();
+      // A still frame (reduced motion, or a still piece) is drawn only once: draw it again at the new size.
+      if (current && (matchMedia('(prefers-reduced-motion: reduce)').matches || current.piece.meta.still)) {
+        if (stop) stop();
+        stop = current.play(pre, current.piece, { look: { look: 'dots', levels: {}, tone: current.tone } });
+      }
     });
     document.addEventListener('themechange', () => {
       show();
