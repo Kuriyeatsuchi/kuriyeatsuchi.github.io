@@ -44,7 +44,7 @@ const alternates = canonicalPath
       { hreflang: 'x-default', href: abs(localize(canonicalPath, 'en')) },
     ]
   : [];
-const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : null;
+const ogImage = Astro.site ? new URL('/og.jpg', Astro.site).href : null;
 // Home and Academic pages: tells search engines who the site belongs to (facts from CONTENT.md only:
 // identity, the school's name, the WAICY award, and the tagline's two topics). No email (never plain text).
 const school = identity.school.split(/[,،]/)[0]?.trim();
@@ -121,7 +121,7 @@ const themes = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    {/* Link preview: public/og.png (1200 x 630), NASA/JPL-Caltech illustration; credit in public/og-NOTICE.txt. */}
+    {/* Link preview: public/og.jpg (1200 x 630), NASA/JPL-Caltech illustration; credit in public/og-NOTICE.txt. */}
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
