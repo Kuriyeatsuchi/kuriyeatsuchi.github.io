@@ -7,7 +7,7 @@ import { content, langOf, localize } from '../content/i18n';
 import { projectLinks } from '../content/projectLinks';
 
 const lang = langOf(Astro.url);
-const { hcgcc, identity, projectPages, ui } = content(lang);
+const { achievements, hcgcc, identity, projectPages, ui } = content(lang);
 const L = (path: string): string => localize(path, lang);
 
 interface Props {
@@ -45,9 +45,13 @@ const alternates = canonicalPath
     ]
   : [];
 const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : null;
-// Home page only: tells search engines who the site belongs to (facts from identity only).
+// Home and Academic pages: tells search engines who the site belongs to (facts from CONTENT.md only:
+// identity, the school's name, the WAICY award, and the tagline's two topics). No email (never plain text).
+const school = identity.school.split(/[,،]/)[0]?.trim();
+// The award is found in the English list; the same row in this page's language is used.
+const waicy = achievements[content('en').achievements.findIndex((a) => a.title.startsWith('WAICY 2026'))]?.title;
 const personLd =
-  canonicalPath === '/' && Astro.site
+  (canonicalPath === '/' || canonicalPath === '/formal') && Astro.site
     ? JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Person',
@@ -55,6 +59,9 @@ const personLd =
         url: abs('/'),
         description: identity.tagline ?? undefined,
         homeLocation: { '@type': 'Place', name: identity.location },
+        affiliation: school ? { '@type': 'EducationalOrganization', name: school } : undefined,
+        award: waicy ? [waicy] : undefined,
+        knowsAbout: ['Computer science', 'Machine learning'],
         sameAs: [identity.githubUrl, identity.linkedinUrl],
       })
     : null;
