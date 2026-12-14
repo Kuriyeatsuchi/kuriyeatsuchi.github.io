@@ -262,8 +262,10 @@ const { identity, proofChips, ui } = content(lang);
     text-wrap: balance;
   }
 
+  /* The grey hero lines sit right on the background art: a lighter grey keeps them above 4.5:1
+     against its brightest parts. */
   .hero__subline {
-    color: var(--text-dim);
+    color: var(--text-on-art);
     margin-top: var(--space-5);
   }
 
@@ -307,7 +309,7 @@ const { identity, proofChips, ui } = content(lang);
   }
 
   .hero__drop {
-    color: var(--text-dim);
+    color: var(--text-on-art);
     font-size: var(--step--1);
   }
 

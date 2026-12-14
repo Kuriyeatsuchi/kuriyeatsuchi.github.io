@@ -11,6 +11,7 @@
   --border-strong: #3d4350; /* outlines on secondary buttons, non-text */
   --shade-2: #b5b3ad; /* second and third tones in small charts, non-text */
   --shade-3: #86847f;
+  --text-on-art: #b5b3ad; /* grey text right on the background art (hero): 5.6:1 on its brightest parts */
   --eye-sclera: #6f7076; /* the white of the 2D eye (404) */
   --shadow: rgba(0, 0, 0, 0.5);
   --scrim: rgba(5, 6, 9, 0.94); /* behind the Library viewer */
@@ -74,6 +75,7 @@
   --border-strong: rgba(186, 230, 253, 0.28);
   --shade-2: #9fb6c8;
   --shade-3: #5f7a8f;
+  --text-on-art: #b0c4d4;
   --eye-sclera: #6e7882;
 }
 
@@ -87,6 +89,7 @@
   --border-strong: rgba(167, 243, 208, 0.26);
   --shade-2: #9fc2b0;
   --shade-3: #5f8572;
+  --text-on-art: #9fc2b0;
   --eye-sclera: #6e7a74;
 }
 
@@ -100,6 +103,7 @@
   --border-strong: rgba(254, 202, 202, 0.26);
   --shade-2: #c9a9a7;
   --shade-3: #8f6a68;
+  --text-on-art: #c9a9a7;
   --eye-sclera: #7a6f6f;
 }
 
