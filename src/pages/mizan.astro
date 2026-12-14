@@ -55,7 +55,7 @@ const lab = ui.mizanLab;
         <h2 id="lab-title" class="section-title">{lab.heading}</h2>
         <p class="intro">{lab.intro}</p>
 
-        <div class="lab wide" data-lab>
+        <div class="lab wide" data-lab data-idle>
           <div class="lab__main">
             <canvas class="lab__chart" data-chart role="img" aria-label={lab.chartLabel}></canvas>
             <dl class="lab__verdicts">
@@ -76,6 +76,8 @@ const lab = ui.mizanLab;
           <div class="lab__side" aria-live="polite">
             {/* The real calibration, so the point lands before anyone presses Run (CONTENT.md bullet 3). */}
             {mizan.bullets[2] && <p class="lab__calibration">{mizan.bullets[2]}</p>}
+            {/* Tablets and computers, before the first run: this one line instead of two empty grids. */}
+            <p class="dim small lab__idle">{lab.notRun}</p>
             <div class="lab__grids">
               <div>
                 <p class="lab__name">{lab.plain}</p>
@@ -207,6 +209,7 @@ const lab = ui.mizanLab;
     const show = (plain: boolean[], corr: boolean[]): void => {
       lastRun = [plain, corr];
       const n = plain.length;
+      root.toggleAttribute('data-idle', n === 0);
       const a = plain.filter(Boolean).length;
       const b = corr.filter(Boolean).length;
       q<HTMLElement>('[data-rate-plain]').textContent = n ? `${Math.round((a / n) * 100)}%` : '·';
@@ -334,6 +337,21 @@ const lab = ui.mizanLab;
 
   .swatch--on {
     background: var(--text);
+  }
+
+  .lab__idle {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .lab[data-idle] .lab__grids,
+    .lab[data-idle] .legend {
+      display: none;
+    }
+
+    .lab[data-idle] .lab__idle {
+      display: block;
+    }
   }
 
   .lab__calibration {
