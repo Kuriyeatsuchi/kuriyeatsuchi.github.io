@@ -407,9 +407,9 @@ export const ui = {
     title: 'Yousef Alsharif',
     // PROPOSED (alt text of the link-preview image)
     ogImageAlt: 'Illustration of a star with a long, thin ring of dust crossing it and two comets, on a field of stars', // PROPOSED
-    // PROPOSED (2026-12-12): the tagline plus the existing line, so search results say what he does.
+    // PROPOSED (2026-12-12): the tagline plus the school, so search results say what he does (under 160 characters).
     description:
-      'Yousef Alsharif, high school student in computer science and machine learning at Abdulrahman Fakieh Model Schools, Jeddah, Saudi Arabia. Projects, competitions and contact.',
+      'Yousef Alsharif, high school student in computer science and machine learning at Abdulrahman Fakieh Model Schools, Jeddah, Saudi Arabia.',
   },
   /** Two lines, rendered one per line. */
   heroSubline: ['Jeddah, Saudi Arabia', 'Abdulrahman Fakieh Model Schools · Class of 2028'],
@@ -532,6 +532,9 @@ export const ui = {
     research: 'Research interests',
     link: 'Academic',
     title: 'Academic page',
+    // PROPOSED (2026-12-14): the formal page's own search description.
+    description:
+      'Academic page of Yousef Alsharif: projects with figures, achievements, training and open-source contributions.',
     openSource: 'Open source',
     openSourceNote: 'Merged pull requests to other projects, loaded live from GitHub.',
     loading: 'Loading from GitHub…',
