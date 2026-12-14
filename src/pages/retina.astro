@@ -266,6 +266,7 @@ const samples = [
     upload.addEventListener('change', () => {
       const file = upload.files?.[0];
       if (file) void load(fundusFromFile(file), uploadLabel);
+      upload.value = ''; // so choosing the same file again still loads it
     });
 
     // Drop a photo on the image.
