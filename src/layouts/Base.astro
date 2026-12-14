@@ -341,8 +341,8 @@ const themes = [
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) {
+        themeTrigger.focus(); // first, so the focus move can't reopen it
         set(false);
-        themeTrigger.focus();
       }
     });
     // Touch screens (no hover): the first tap on the moon opens the menu, the next one goes home.
@@ -418,8 +418,8 @@ const themes = [
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) {
+        trigger.focus(); // first, so the focus move can't reopen it
         set(false);
-        trigger.focus();
       }
     });
     // Coming Back to this page from the browser's cache: the menu was left open by the tapped link.
