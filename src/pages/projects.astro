@@ -16,7 +16,7 @@ const description = `${c.identity.name}: ${projectPages.map((p) => p.title).join
 <Base title={`${ui.projects.heading} · ${ui.meta.title}`} description={description} canonicalPath="/projects">
   <section class="page-head">
     <div class="container">
-      <h1 class="page-title all-projects__heading">{ui.projects.heading}</h1>
+      <h1 class="page-title">{ui.projects.heading}</h1>
       <ol class="all-projects wide">
         {
           projectPages.map((p) => (
@@ -72,8 +72,7 @@ const description = `${c.identity.name}: ${projectPages.map((p) => p.title).join
   /* Computers: the four projects in two columns that use the whole width of the window, with no
      box or lines (Yousef, 2026-12-12; his exception to "no 4-item grids"). Shape left of each. */
   @media (min-width: 960px) {
-    /* The title spans the same width, so its left edge lines up with the first column. */
-    .all-projects__heading,
+    /* Only the list spans the window; the title keeps the left edge every other page uses. */
     .all-projects {
       --span: min(100vw - 2 * var(--gutter), 1800px);
       width: var(--span);
