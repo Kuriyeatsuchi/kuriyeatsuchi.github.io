@@ -282,6 +282,9 @@ const samples = [
       const file = e.dataTransfer?.files[0];
       if (file) void load(fundusFromFile(file), uploadLabel);
     });
+    // A photo dropped just outside the drop zone would make the browser open it and leave the page.
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', (e) => e.preventDefault());
 
     for (const input of Object.values(inputs)) input.addEventListener('input', update);
     $<HTMLButtonElement>('[data-reset]').addEventListener('click', () => {
