@@ -20,11 +20,11 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
         <h1 class="page-title">{verisight.title}</h1>
         <p class="meta">{ui.verisight.meta}</p>
         <p class="team dim">{verisight.teamCredit}</p>
+        {verisight.myRole && <p class="role">{verisight.myRole}</p>}
         <p class="lede">{verisight.oneLine}</p>
         <ul class="bullets page-bullets">
           {verisight.bullets.map((b) => <li>{b}</li>)}
         </ul>
-        {verisight.myRole && <p class="block">{verisight.myRole}</p>}
         {verisight.results && <p class="block">{verisight.results}</p>}
         {
           verisight.stack.length > 0 && (
@@ -166,6 +166,12 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
 <style>
   .team {
     margin-top: var(--space-2);
+  }
+
+  /* What Yousef did on the team, right under the names. */
+  .role {
+    margin-top: var(--space-1);
+    max-width: var(--measure, 720px);
   }
 
   .block {

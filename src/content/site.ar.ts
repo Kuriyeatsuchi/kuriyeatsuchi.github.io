@@ -83,8 +83,10 @@ export const verisight: Verisight = {
   ],
   // Arabic spelling of Hassan Sultan's name: PROPOSED, needs Yousef's check.
   teamCredit: 'الفريق: حسن سلطان، يوسف الشريف',
+  myRole: 'دوري: البرمجة. بنيت العرض التجريبي المباشر ومستودع GitHub، وساعدت في بناء النموذج.',
   results:
     'في التقييم الذي أجراه الفريق على 1,764 صورة أشعة سينية للصدر محجوزة للاختبار، بلغت دقة VeriSight ‏99.26% وحساسيته 96.95% وAUROC ‏98.90%. وخفّض الاسترداد التكيفي حالات السل الفائتة إلى النصف مع بقاء النوعية 99.50%، وقلّل الأخطاء الإجمالية بنسبة 27.78%.',
+  resultLine: 'دقة 99.26% وحساسية 96.95% على 1,764 صورة أشعة سينية للصدر محجوزة للاختبار (بحسب تقييم الفريق).',
   workstationNote: 'منصة الموثوقية المباشرة تعمل بأوزان غير مدرّبة: فهي تعرض طريقة عمل النظام، لا نتائج اختباره.',
   disclaimer: 'نموذج بحثي أولي فقط. ليس جهازًا طبيًا.',
 };
@@ -107,8 +109,9 @@ export const hcgcc: Hcgcc = {
   // The deck's own title stays as it is.
   competition: 'مسابقة هارفارد كريمسون العالمية لدراسات الحالة 2026',
   competitionShort: 'HCGCC ‏2026',
-  result: 'ضمن أفضل 50 فريقًا عالميًا',
+  result: 'متأهل للنهائي الإقليمي ضمن أفضل 10 فرق في الشرق الأوسط وشمال أفريقيا وروسيا وأفريقيا',
   // Arabic spellings from Yousef (2026-11-24).
+  myRole: 'دوري: قدت إعداد عرض الاستراتيجية والنموذج المالي وتصميم الشرائح.',
   teamCredit: 'فريق Fortune: عبدالعزيز الصغير، يوسف الشريف، عبدالله الرويس، أحمد الحصين',
   theCase: 'نما عدد مستخدمي دولينجو اليوميين 23% بينما لم تنمُ الحجوزات إلا 8%.',
   answerIntro: '«امنح التعلّم مجانًا، وبِع الإثبات»، خطة من ثلاثة أجزاء:',
@@ -136,17 +139,40 @@ export const hcgcc: Hcgcc = {
 export const competitiveProgramming: CompetitiveProgramming = cpEn;
 
 export const achievements: readonly Achievement[] = [
-  { date: 'ديسمبر 2026', title: 'WAICY ‏2026، الجائزة الفضية عالميًا، مسار عرض الذكاء الاصطناعي للمرحلة الثانوية (VeriSight AI)', detail: null },
-  { date: 'نوفمبر 2026', title: 'HCGCC ‏2026، ضمن أفضل 50 فريقًا عالميًا', detail: null },
+  {
+    date: 'ديسمبر 2026',
+    title: 'WAICY ‏2026، الجائزة الفضية عالميًا، مسار عرض الذكاء الاصطناعي للمرحلة الثانوية (VeriSight AI)',
+    detail: 'مع حسن سلطان؛ الفريق السعودي الوحيد الحاصل على ميدالية في مسار عرض الذكاء الاصطناعي للمرحلة الثانوية.',
+  },
+  {
+    date: 'نوفمبر 2026',
+    title: 'HCGCC ‏2026، متأهل للنهائي الإقليمي (أفضل 10 فرق، الشرق الأوسط وشمال أفريقيا وروسيا وأفريقيا)',
+    detail: 'ضمن أفضل 10 فرق في إحدى خمس مناطق عالمية، من بين 50 فريقًا متأهلًا؛ قدت إعداد عرض الاستراتيجية والنموذج المالي وتصميم الشرائح.',
+  },
+  {
+    date: 'يناير 2026',
+    title: 'مسابقة بيبراس للمعلوماتية 2025، الميدالية البرونزية',
+    detail: 'مسابقة وطنية في التفكير الحاسوبي بمشاركة أكثر من 61,000 طالب.',
+  },
   {
     date: 'يناير 2026',
     title: 'متأهل لنهائيات أولمبياد العلوم والرياضيات الوطني «نسمو» (NSMO)، المعلوماتية',
-    detail: 'واحد من 108 متأهلين اختيروا من أكثر من 85 ألف طالب؛ وصل إلى النهائي في الرياض.',
+    detail: 'واحد من 108 متأهلين في مسار المعلوماتية 2، اختيروا من أكثر من 85 ألف طالب؛ وصل إلى النهائي في الرياض وتأهّل لملتقى النخبة الأول من موهبة.',
+  },
+  {
+    date: 'مارس 2025',
+    title: 'ملتقى موهبة الربيعي للمعلوماتية 2025، الميدالية البرونزية',
+    detail: 'المسابقة الداخلية لملتقى مسار الأولمبياد الدولي للمعلوماتية.',
   },
   {
     date: 'أبريل 2024',
     title: 'أذكى 2024 (الأولمبياد الوطني للبرمجة والذكاء الاصطناعي)، الميدالية البرونزية، المستوى المتوسط',
-    detail: 'واحد من 70 فائزًا بميدالية من بين أكثر من 260,000 مسجّل، وتأهّل إلى النهائي في الرياض بين 298 طالبًا.',
+    detail: 'واحد من 20 فائزًا بالميدالية البرونزية بين 35 فائزًا بميدالية في المستوى المتوسط (70 على مستوى المملكة)، من بين أكثر من 260,000 مسجّل؛ وتأهّل إلى النهائي في الرياض بين 298 طالبًا.',
+  },
+  {
+    date: '2020',
+    title: 'الأولمبياد العالمي للروبوت 2020، المركز الخامس على مستوى منطقة مكة المكرمة (الفئة العادية)',
+    detail: 'مع فريق روبو فقيه.',
   },
   // TODO(content): Tamayuz "since" date (month/year)
   {
@@ -174,6 +200,11 @@ export const training: readonly TrainingItem[] = [
     detail: 'متدرّب في الذكاء الاصطناعي: أكثر من 200 ساعة تدريب في الذكاء الاصطناعي والبرمجة، وبناء خط معالجة مسبقة لصور الشبكية.',
   },
   { name: 'NVIDIA DLI: أساسيات التعلّم العميق', dates: 'أغسطس 2024' },
+  {
+    name: 'تدريب أولمبياد أذكى 2024 (سدايا)',
+    dates: 'ديسمبر 2023 – أبريل 2024',
+    detail: 'أكثر من 250 ساعة في Python وC++ والخوارزميات وهياكل البيانات، منها مرحلة التدريب الرسمية عن بُعد للأولمبياد (30 ساعة).',
+  },
 ];
 
 export const ui: Ui = {
@@ -477,7 +508,7 @@ export const ui: Ui = {
 };
 
 export const projectPages: readonly ProjectPage[] = [
-  { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine, result: null },
+  { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine, result: verisight.resultLine },
   { slug: 'mizan', title: mizan.title, meta: ui.mizan.meta, line: mizan.bullets[0] ?? '', result: mizan.bullets[2] ?? null },
   { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine, result: retina.results ? `${ui.retina.anyRetinopathy}: AUC ${retina.results.anyRetinopathyAuc} · ${ui.retina.referable}: AUC ${retina.results.referableAuc}` : null },
   { slug: 'hcgcc', title: hcgcc.title, meta: `${hcgcc.competition} · ${hcgcc.result}`, line: hcgcc.theCase, result: hcgcc.headlineNumbers[1] ? `${hcgcc.headlineNumbers[1].value} ${hcgcc.headlineNumbers[1].label}` : null },

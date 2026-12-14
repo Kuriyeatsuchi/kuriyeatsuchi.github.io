@@ -189,7 +189,8 @@ export const hcgcc: Hcgcc = {
   title: 'Beyond the Streak',
   competition: 'Harvard Crimson Global Case Competition 2026',
   competitionShort: 'HCGCC 2026',
-  result: 'Top\u00a050 teams globally', // no-break space keeps "Top 50" on one line
+  // LinkedIn (Yousef, 2026-12-14): top 10 of one of five regions, i.e. one of the 50 regional finalists.
+  result: 'Regional finalist, top\u00a010 in MENA, Russia & Africa', // no-break space keeps "top 10" together
   teamCredit:
     'Team Fortune: Abdulaziz Alsaghyir, Yousef Alsharif, Abdullah Alruwais, Ahmad Alhussain',
   theCase: "Duolingo's daily users grew 23% but bookings grew only 8%.",
@@ -214,7 +215,8 @@ export const hcgcc: Hcgcc = {
     { value: '+$120M', label: 'a year by FY2029 (modeled)' },
     { value: '$71M', label: '3-year NPV (modeled)' },
   ],
-  myRole: null, // TODO(content): my role
+  // Yousef's LinkedIn (2026-12-14).
+  myRole: 'My part: I led the strategy deck, the financial model and the slide design.',
   deckHref: '/hcgcc-deck.pdf',
 };
 
@@ -231,6 +233,8 @@ export interface Verisight {
   myRole: string | null;
   /** The team's reported benchmark results (project description), or null. */
   results: string | null;
+  /** One short result line for the project lists (home, /projects, /formal). */
+  resultLine: string | null;
   /** The workstation runs untrained weights; said plainly on the page. */
   workstationNote: string;
   stack: readonly string[];
@@ -252,10 +256,12 @@ export const verisight: Verisight = {
     'Proof of concept: active tuberculosis screening on 8,260 TBX11K chest X-rays, with 1,764 held out for the final test.',
   ],
   teamCredit: 'Team: Hassan Sultan, Yousef Alsharif',
-  myRole: null, // TODO(content): my role
+  // Yousef (2026-12-14): he did everything code-related. Wording PROPOSED.
+  myRole: 'My part: the code. I built the live demo and the GitHub repository, and helped build the model.',
   // From the WAICY project description Yousef sent (2026-12-07); worded as the team's reported evaluation. PROPOSED.
   results:
     "In the team's reported evaluation on 1,764 held-out chest X-rays, VeriSight reached 99.26% accuracy, 96.95% sensitivity and 98.90% AUROC. Adaptive recovery halved missed tuberculosis cases at an unchanged 99.50% specificity and cut overall errors by 27.78%.",
+  resultLine: '99.26% accuracy and 96.95% sensitivity on 1,764 held-out chest X-rays (team-reported).',
   workstationNote:
     'The live Reliability Workstation uses untrained weights: it shows how the system works, not its test results.',
   stack: ['Python', 'PyTorch', 'Streamlit'],
@@ -301,20 +307,45 @@ export interface Achievement {
 /** Newest first. ONLY the items in CONTENT.md. */
 export const achievements: readonly Achievement[] = [
   // Results page screenshot (Yousef, 2026-12-07); month is when the results came out.
-  { date: 'Dec 2026', title: 'WAICY 2026, Global Silver Award, High School AI Showcase Track (VeriSight AI)', detail: null },
-  { date: 'Nov 2026', title: 'HCGCC 2026, Top 50 teams globally', detail: null },
+  {
+    date: 'Dec 2026',
+    title: 'WAICY 2026, Global Silver Award, High School AI Showcase Track (VeriSight AI)',
+    // LinkedIn (2026-12-14).
+    detail: 'With Hassan Sultan; the only Saudi team to medal in the High School AI Showcase Track.',
+  },
+  {
+    date: 'Nov 2026',
+    title: 'HCGCC 2026, Regional Finalist (top 10, MENA, Russia & Africa)',
+    detail: 'Top 10 of five global regions, among 50 regional finalists; I led the strategy deck, financial model and slide design.',
+  },
+  {
+    date: 'Jan 2026',
+    title: 'Bebras Informatics Competition 2025, Bronze Medal',
+    detail: 'National computational-thinking competition with 61,000+ participants.',
+  },
   {
     date: 'Jan 2026',
     title: 'National Math & Science Olympiad (NSMO) Finalist, Informatics',
-    detail: 'One of 108 finalists selected from 85k+ students; reached the final in Riyadh.',
+    detail: "One of 108 finalists in the Informatics 2 track, selected from 85k+ students; reached the final in Riyadh and qualified for Mawhiba's First Elite Camp.",
+  },
+  {
+    date: 'Mar 2025',
+    title: 'Mawhiba Informatics Spring Training Camp 2025, Bronze Medal',
+    detail: 'Internal contest of the IOI-track camp.',
   },
   {
     date: 'Apr 2024',
     title:
       // Trailing period dropped on the site (Yousef's review, 2026-11-23).
       'ATHKA 2024 (National Olympiad for Programming & AI), Bronze Medal, Intermediate Division',
+    // Medal counts from LinkedIn (2026-12-14).
     detail:
-      'One of 70 medalists from 260,000+ registrants; reached the 298-student final in Riyadh.',
+      'One of 20 bronze medalists among the 35 intermediate-division medalists (70 nationwide), from 260,000+ registrants; reached the 298-student final in Riyadh.',
+  },
+  {
+    date: '2020',
+    title: 'World Robot Olympiad 2020, 5th Place, Makkah Region (Regular Category)',
+    detail: 'With team Robo Fakieh.',
   },
   // TODO(content): Tamayuz "since" date (month/year)
   {
@@ -352,6 +383,12 @@ export const training: readonly TrainingItem[] = [
     detail: 'AI Intern: 200+ hours of AI and programming training; built a retinal image preprocessing pipeline.',
   },
   { name: 'NVIDIA DLI: Fundamentals of Deep Learning', dates: 'Aug 2024' },
+  {
+    // LinkedIn (2026-12-14).
+    name: 'ATHKA 2024 Olympiad Training (SDAIA)',
+    dates: 'Dec 2023 – Apr 2024',
+    detail: "250+ hours in Python, C++, algorithms and data structures, including the olympiad's official 30-hour remote training stage.",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -699,7 +736,7 @@ export interface ProjectPage {
 }
 
 export const projectPages: readonly ProjectPage[] = [
-  { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine, result: null },
+  { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine, result: verisight.resultLine },
   { slug: 'mizan', title: mizan.title, meta: ui.mizan.meta, line: mizan.bullets[0] ?? '', result: mizan.bullets[2] ?? null },
   { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine, result: retina.results ? `${ui.retina.anyRetinopathy}: AUC ${retina.results.anyRetinopathyAuc} · ${ui.retina.referable}: AUC ${retina.results.referableAuc}` : null },
   { slug: 'hcgcc', title: hcgcc.title, meta: `${hcgcc.competition} · ${hcgcc.result}`, line: hcgcc.theCase, result: hcgcc.headlineNumbers[1] ? `${hcgcc.headlineNumbers[1].value} ${hcgcc.headlineNumbers[1].label}` : null },

@@ -29,6 +29,7 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
         <p class="meta">{hcgcc.competition}</p>
         <p class="result">{hcgcc.result}</p>
         <p class="team dim">{hcgcc.teamCredit}</p>
+        {hcgcc.myRole && <p class="role">{hcgcc.myRole}</p>}
 
         <ul class="figures">
           {
@@ -53,8 +54,6 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
             {hcgcc.plan.map((part) => <li><strong>{part.name}</strong>: {part.text}</li>)}
           </ul>
         </div>
-
-        {hcgcc.myRole && <p class="block">{hcgcc.myRole}</p>}
 
         {
           hcgcc.deckHref && (
@@ -152,6 +151,12 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
 
   .team {
     margin-top: var(--space-2);
+  }
+
+  /* What Yousef did on the team, right under the names. */
+  .role {
+    margin-top: var(--space-1);
+    max-width: var(--measure, 720px);
   }
 
   .block {
