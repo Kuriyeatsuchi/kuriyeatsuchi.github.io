@@ -64,10 +64,9 @@ const samples = [
                 </li>
               </ul>
               <p class="block-sm">{ui.retina.testSet}</p>
-              <p class="block-sm dim">
-                {ui.retina.crossValidation}
-                {retina.results.cvRange && `; range: ${retina.results.cvRange}`}
-              </p>
+              {retina.results.cvRange && (
+                <p class="block-sm dim">{ui.retina.crossValidation}; range: {retina.results.cvRange}</p>
+              )}
             </div>
           )
         }

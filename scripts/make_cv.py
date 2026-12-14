@@ -91,8 +91,8 @@ story = [
     ]),
     *entry("<b>Harvard Crimson Global Case Competition 2026</b>: Regional Finalist, top 10 in MENA, Russia and Africa",
            "Nov 2026"),
-    *entry("<b>Mawhiba IOI-Track Spring Training Camp</b>: Bronze Medal, internal contest", "Mar 2025"),
-    *entry("<b>Bebras Informatics Competition 2025</b>: Bronze Medal (national, 61,000+ participants)", "Jan 2026"),
+    *entry("<b>Mawhiba Informatics Spring Training Camp 2025</b>: Bronze Medal, internal contest", "Mar 2025"),
+    *entry("<b>Bebras Informatics Challenge 2025</b>: Bronze Medal (national, 61,000+ participants)", "Jan 2026"),
 
     *section("RESEARCH AND PROJECTS"),
     *entry("<b>VeriSight AI</b>, WAICY 2026 team project, Global Silver Award ("
@@ -100,8 +100,8 @@ story = [
         "My part: the code; built the live demo and the repository, and helped build the model",
         "Framework (CEVR-Net) that checks the evidence behind a chest X-ray prediction (Predict, Challenge, Correct): "
         "feature interventions form a reliability signature, and a cost-sensitive policy reassesses only when it pays off",
-        "Team-reported evaluation on 1,764 held-out TBX11K chest X-rays: 96.95% sensitivity at 99.50% specificity, AUROC "
-        "98.90%; adaptive recovery halved missed tuberculosis cases and cut overall errors by 27.78%",
+        "Team-reported test on 1,764 held-out TBX11K X-rays: 99.26% accuracy, 96.95% sensitivity, AUROC 98.90%; "
+        "recovery halved missed TB cases at unchanged 99.50% specificity and cut errors by 27.78%",
     ]),
     *entry("<b>Mizan: Is the Trend Real?</b> NASA Space Apps team project ("
            + link("code", MIZAN_CODE) + ", " + link("live app", MIZAN_APP) + ")", "Nov 2026", [
@@ -128,7 +128,7 @@ story = [
     ]),
 
     *section("EXPERIENCE"),
-    *entry("<b>AI Intern, ATHKA Summer Program</b>, SDAIA, Riyadh", "Jul 2024 to Aug 2024", [
+    *entry("<b>Intern, ATHKA Winners Summer Training Program</b>, SDAIA, Riyadh", "Jul 2024 to Aug 2024", [
         "Completed 200+ hours of AI and programming training on site",
         "Built a retinal image preprocessing pipeline for a medical imaging machine learning project",
     ]),
@@ -136,7 +136,7 @@ story = [
         "400+ hours of training in algorithms, data structures and C++ toward IOI and APIO team selection, including camps "
         "at Tuwaiq Academy and KAUST",
     ]),
-    *entry("<b>Program for Elite Universities (Tamayuz Preparation)</b>, Mawhiba", "Apr 2026 to May 2026", [
+    *entry("<b>Program for Elite Universities (Preparation for Tamayuz)</b>, Mawhiba", "Apr 2026 to May 2026", [
         "SAT preparation, university application workshops and mentorship",
     ]),
 

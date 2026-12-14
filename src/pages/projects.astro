@@ -10,7 +10,7 @@ const L = (path: string): string => localize(path, lang);
 const c = content(lang);
 const { projectPages, ui } = c;
 const links = projectLinks(c);
-const description = projectPages.map((p) => p.title).join(' · ');
+const description = `${c.identity.name}: ${projectPages.map((p) => `${p.title} (${p.meta})`).join('; ')}.`;
 ---
 <Base title={`${ui.projects.heading} · ${ui.meta.title}`} description={description} canonicalPath="/projects">
   <section class="page-head">

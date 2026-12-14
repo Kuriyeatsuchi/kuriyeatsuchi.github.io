@@ -119,6 +119,8 @@ export interface Retina {
   stage2: string;
   /** Dataset statement. Hidden until permission to describe it publicly is confirmed. */
   data: string | null;
+  /** One short result line for the project lists (the CV's wording). */
+  resultLine: string | null;
   /** Shown on the site (approved by Yousef 2026-11-23). */
   results: RetinaResults | null;
   limitations: string | null;
@@ -137,10 +139,11 @@ export const retina: Retina = {
   origin:
     'Grew out of the retinal image preprocessing work at the SDAIA ATHKA summer program (2024).',
   stage1:
-    'brightness, contrast, resolution and sharpness measured inside the retina; exact duplicate files flagged.',
-  stage2: 'pretrained ResNet18 as a feature extractor + logistic regression.',
+    'Brightness, contrast, resolution and sharpness measured inside the retina; exact duplicate files flagged.',
+  stage2: 'Pretrained ResNet18 as a feature extractor, plus logistic regression.',
   // Counts and permission from CONTENT.md (Data); wording PROPOSED (2026-12-12). Patient split still TODO.
   data: 'Private clinical dataset: 1,450 photos (train 1,051 · validation 120 · held-out test 279).',
+  resultLine: 'AUC 0.997 (any retinopathy) and 0.942 (referable) on a 279-photo held-out test set.',
   results: {
     anyRetinopathyAuc: 0.997,
     anyRetinopathyCi: null, // TODO(content): 95% CI
@@ -309,42 +312,43 @@ export const achievements: readonly Achievement[] = [
   // Results page screenshot (Yousef, 2026-12-07); month is when the results came out.
   {
     date: 'Dec 2026',
-    title: 'WAICY 2026, Global Silver Award, High School AI Showcase Track (VeriSight AI)',
+    title: 'WAICY 2026: Global Silver Award, High School AI Showcase Track (VeriSight AI)',
     // LinkedIn (2026-12-14).
-    detail: 'With Hassan Sultan; the only Saudi team to medal in the High School AI Showcase Track.',
+    detail:
+      'World Artificial Intelligence Competition for Youth, with Hassan Sultan; the only Saudi team to medal in the High School AI Showcase Track.',
   },
   {
     date: 'Nov 2026',
-    title: 'HCGCC 2026, Regional Finalist (top 10, MENA, Russia & Africa)',
+    title: 'Harvard Crimson Global Case Competition (HCGCC) 2026: Regional Finalist, top 10 in MENA, Russia & Africa',
     detail: 'Top 10 of five global regions, among 50 regional finalists; I led the strategy deck, financial model and slide design.',
   },
   {
     date: 'Jan 2026',
-    title: 'Bebras Informatics Competition 2025, Bronze Medal',
+    title: 'Bebras Informatics Challenge 2025: Bronze Medal',
     detail: 'National computational-thinking competition with 61,000+ participants.',
   },
   {
     date: 'Jan 2026',
-    title: 'National Math & Science Olympiad (NSMO) Finalist, Informatics',
-    detail: "One of 108 finalists in the Informatics 2 track, selected from 85k+ students; reached the final in Riyadh and qualified for Mawhiba's First Elite Camp.",
+    title: 'National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics',
+    detail: "One of 108 finalists in the Informatics 2 track, selected from 85,000+ students; reached the final in Riyadh and qualified for Mawhiba's First Elite Camp.",
   },
   {
     date: 'Mar 2025',
-    title: 'Mawhiba Informatics Spring Training Camp 2025, Bronze Medal',
+    title: 'Mawhiba Informatics Spring Training Camp 2025: Bronze Medal',
     detail: 'Internal contest of the IOI-track camp.',
   },
   {
     date: 'Apr 2024',
     title:
       // Trailing period dropped on the site (Yousef's review, 2026-11-23).
-      'ATHKA 2024 (National Olympiad for Programming & AI), Bronze Medal, Intermediate Division',
+      'ATHKA 2024 (National Olympiad for Programming & AI): Bronze Medal, Intermediate Division',
     // Medal counts from LinkedIn (2026-12-14).
     detail:
       'One of 20 bronze medalists among the 35 intermediate-division medalists (70 nationwide), from 260,000+ registrants; reached the 298-student final in Riyadh.',
   },
   {
     date: '2020',
-    title: 'World Robot Olympiad 2020, 5th Place, Makkah Region (Regular Category)',
+    title: 'World Robot Olympiad 2020: 5th Place, Makkah Region (Regular Category)',
     detail: 'With team Robo Fakieh.',
   },
   // TODO(content): Tamayuz "since" date (month/year)
@@ -366,23 +370,25 @@ export interface TrainingItem {
 }
 
 export const training: readonly TrainingItem[] = [
+  // Newest first by start date; the ongoing program leads.
   {
-    name: 'Mawhiba Informatics Olympiad Training Program (Tuwaiq Academy, KAUST)',
+    name: 'Mawhiba Informatics Olympiad Training Program',
     dates: 'Nov 2024 – Nov 2026',
-    detail: '400+ hours of training in algorithms, data structures and C++ toward IOI and APIO team selection.',
+    detail:
+      '400+ hours of training in algorithms, data structures and C++ at camps at Tuwaiq Academy and KAUST, toward IOI and APIO team selection.',
   },
+  { name: 'KAUST AI Summer Program', dates: 'Jul 2026', detail: '60 training hours.' },
   {
-    name: 'Mawhiba Program for Elite Universities (Tamayuz Preparation)',
+    name: 'Mawhiba Program for Elite Universities (Preparation for Tamayuz)',
     dates: 'Apr – May 2026',
-    detail: 'SAT preparation, university application workshops and mentorship.',
-  },
-  { name: 'KAUST AI Summer Program', dates: 'Jul 2026' },
-  {
-    name: 'SDAIA ATHKA Summer Program (AI, medical imaging project)',
-    dates: 'Jul – Aug 2024',
-    detail: 'AI Intern: 200+ hours of AI and programming training; built a retinal image preprocessing pipeline.',
+    detail: '56 hours: SAT preparation, university application workshops and mentorship.',
   },
   { name: 'NVIDIA DLI: Fundamentals of Deep Learning', dates: 'Aug 2024' },
+  {
+    name: 'SDAIA ATHKA Winners Summer Training Program (AI, medical imaging project)',
+    dates: 'Jul – Aug 2024',
+    detail: 'Intern: 200+ hours of AI and programming training; built a retinal image preprocessing pipeline.',
+  },
   {
     // LinkedIn (2026-12-14).
     name: 'ATHKA 2024 Olympiad Training (SDAIA)',
@@ -458,7 +464,7 @@ export const ui = {
   },
   // Field labels from CONTENT.md; platform names as plain text.
   cp: {
-    heading: 'Competitive Programming',
+    heading: 'Competitive programming',
     codeforces: 'Codeforces',
     usaco: 'USACO',
     keyInsight: 'Key insight',
@@ -738,7 +744,7 @@ export interface ProjectPage {
 export const projectPages: readonly ProjectPage[] = [
   { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine, result: verisight.resultLine },
   { slug: 'mizan', title: mizan.title, meta: ui.mizan.meta, line: mizan.bullets[0] ?? '', result: mizan.bullets[2] ?? null },
-  { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine, result: retina.results ? `${ui.retina.anyRetinopathy}: AUC ${retina.results.anyRetinopathyAuc} · ${ui.retina.referable}: AUC ${retina.results.referableAuc}` : null },
+  { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine, result: retina.resultLine },
   { slug: 'hcgcc', title: hcgcc.title, meta: `${hcgcc.competition} · ${hcgcc.result}`, line: hcgcc.theCase, result: hcgcc.headlineNumbers[1] ? `${hcgcc.headlineNumbers[1].value} ${hcgcc.headlineNumbers[1].label}` : null },
 ];
 

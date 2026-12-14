@@ -22,10 +22,10 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
         <p class="team dim">{verisight.teamCredit}</p>
         {verisight.myRole && <p class="role">{verisight.myRole}</p>}
         <p class="lede">{verisight.oneLine}</p>
+        {verisight.results && <p class="block">{verisight.results}</p>}
         <ul class="bullets page-bullets">
           {verisight.bullets.map((b) => <li>{b}</li>)}
         </ul>
-        {verisight.results && <p class="block">{verisight.results}</p>}
         {
           verisight.stack.length > 0 && (
             <div class="block">

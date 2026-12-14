@@ -100,6 +100,7 @@ export const retina: Retina = {
   origin: 'انطلق من عمل المعالجة المسبقة لصور الشبكية في برنامج أذكى الصيفي من سدايا (2024).',
   stage1: 'قياس السطوع والتباين والدقة والحدّة داخل الشبكية، وكشف الملفات المكررة تمامًا.',
   stage2: 'شبكة ResNet18 مدرّبة مسبقًا لاستخراج الخصائص، مع انحدار لوجستي.',
+  resultLine: 'AUC ‏0.997 (أي اعتلال في الشبكية) و0.942 (اعتلال يستدعي الإحالة) على 279 صورة محجوزة للاختبار.',
   data: 'مجموعة بيانات سريرية خاصة: 1,450 صورة (تدريب 1,051 · تحقق 120 · اختبار محجوز 279).',
   disclaimer: 'للبحث والتعليم فقط. ليس جهازًا طبيًا.',
 };
@@ -142,7 +143,7 @@ export const achievements: readonly Achievement[] = [
   {
     date: 'ديسمبر 2026',
     title: 'WAICY ‏2026، الجائزة الفضية عالميًا، مسار عرض الذكاء الاصطناعي للمرحلة الثانوية (VeriSight AI)',
-    detail: 'مع حسن سلطان؛ الفريق السعودي الوحيد الحاصل على ميدالية في مسار عرض الذكاء الاصطناعي للمرحلة الثانوية.',
+    detail: 'المسابقة العالمية للذكاء الاصطناعي للشباب، مع حسن سلطان؛ الفريق السعودي الوحيد الحاصل على ميدالية في مسار عرض الذكاء الاصطناعي للمرحلة الثانوية.',
   },
   {
     date: 'نوفمبر 2026',
@@ -151,7 +152,7 @@ export const achievements: readonly Achievement[] = [
   },
   {
     date: 'يناير 2026',
-    title: 'مسابقة بيبراس للمعلوماتية 2025، الميدالية البرونزية',
+    title: 'تحدي بيبراس للمعلوماتية 2025، الميدالية البرونزية',
     detail: 'مسابقة وطنية في التفكير الحاسوبي بمشاركة أكثر من 61,000 طالب.',
   },
   {
@@ -184,22 +185,22 @@ export const achievements: readonly Achievement[] = [
 
 export const training: readonly TrainingItem[] = [
   {
-    name: 'برنامج موهبة للتدريب على أولمبياد المعلوماتية (أكاديمية طويق، كاوست)',
+    name: 'برنامج موهبة للتدريب على أولمبياد المعلوماتية',
     dates: 'نوفمبر 2024 – نوفمبر 2026',
-    detail: 'أكثر من 400 ساعة تدريب في الخوارزميات وهياكل البيانات وC++ استعدادًا لاختيار منتخبَي IOI وAPIO.',
+    detail: 'أكثر من 400 ساعة تدريب في الخوارزميات وهياكل البيانات وC++ في ملتقيات بأكاديمية طويق وكاوست، استعدادًا لاختيار منتخبَي IOI وAPIO.',
   },
+  { name: 'برنامج كاوست الصيفي للذكاء الاصطناعي', dates: 'يوليو 2026', detail: '60 ساعة تدريبية.' },
   {
     name: 'برنامج موهبة للجامعات النخبوية (التحضير لتميّز)',
     dates: 'أبريل – مايو 2026',
-    detail: 'تحضير لاختبار SAT، وورش عن التقديم للجامعات، وإرشاد.',
-  },
-  { name: 'برنامج كاوست الصيفي للذكاء الاصطناعي', dates: 'يوليو 2026' },
-  {
-    name: 'برنامج أذكى الصيفي من سدايا (ذكاء اصطناعي، مشروع في التصوير الطبي)',
-    dates: 'يوليو – أغسطس 2024',
-    detail: 'متدرّب في الذكاء الاصطناعي: أكثر من 200 ساعة تدريب في الذكاء الاصطناعي والبرمجة، وبناء خط معالجة مسبقة لصور الشبكية.',
+    detail: '56 ساعة: تحضير لاختبار SAT، وورش عن التقديم للجامعات، وإرشاد.',
   },
   { name: 'NVIDIA DLI: أساسيات التعلّم العميق', dates: 'أغسطس 2024' },
+  {
+    name: 'برنامج أذكى الصيفي لتدريب الفائزين من سدايا (ذكاء اصطناعي، مشروع في التصوير الطبي)',
+    dates: 'يوليو – أغسطس 2024',
+    detail: 'متدرّب: أكثر من 200 ساعة تدريب في الذكاء الاصطناعي والبرمجة، وبناء خط معالجة مسبقة لصور الشبكية.',
+  },
   {
     name: 'تدريب أولمبياد أذكى 2024 (سدايا)',
     dates: 'ديسمبر 2023 – أبريل 2024',
@@ -510,7 +511,7 @@ export const ui: Ui = {
 export const projectPages: readonly ProjectPage[] = [
   { slug: 'verisight', title: verisight.title, meta: ui.verisight.meta, line: verisight.oneLine, result: verisight.resultLine },
   { slug: 'mizan', title: mizan.title, meta: ui.mizan.meta, line: mizan.bullets[0] ?? '', result: mizan.bullets[2] ?? null },
-  { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine, result: retina.results ? `${ui.retina.anyRetinopathy}: AUC ${retina.results.anyRetinopathyAuc} · ${ui.retina.referable}: AUC ${retina.results.referableAuc}` : null },
+  { slug: 'retina', title: retina.title, meta: retina.period, line: retina.oneLine, result: retina.resultLine },
   { slug: 'hcgcc', title: hcgcc.title, meta: `${hcgcc.competition} · ${hcgcc.result}`, line: hcgcc.theCase, result: hcgcc.headlineNumbers[1] ? `${hcgcc.headlineNumbers[1].value} ${hcgcc.headlineNumbers[1].label}` : null },
 ];
 
