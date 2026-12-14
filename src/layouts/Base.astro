@@ -146,13 +146,13 @@ const themes = [
     <header class="site-header" data-home={canonicalPath === '/' ? '' : undefined}>
       <div class="container site-header__inner">
         <div class="theme-menu" data-theme-menu>
-          <a class="site-header__logo" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" data-theme-trigger href={L('/')} aria-label={lang === 'ar' ? `${identity.name}، ${ui.nav.home}` : `${identity.name}, ${ui.nav.home}`}>
+          <a class="site-header__logo" aria-expanded="false" aria-controls="theme-menu" data-theme-trigger href={L('/')} aria-label={lang === 'ar' ? `${identity.name}، ${ui.nav.home}` : `${identity.name}, ${ui.nav.home}`}>
             <svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32">
               <path d="M13.389 5.315A11 11 0 1 0 26.685 18.611A9.5 9.5 0 0 1 13.389 5.315Z" fill="currentColor"></path>
             </svg>
           </a>
-          {/* Computers: hover (or keyboard focus) on the moon opens the theme list; clicking it still goes home. */}
-          <div class="theme-menu__panel" id="theme-menu" data-theme-panel>
+          {/* Computers: hover on the moon opens the theme list; clicking it still goes home. Keyboard: Enter, Space or Arrow Down opens it. */}
+          <div class="theme-menu__panel" id="theme-menu" data-theme-panel inert>
             <div class="theme-menu__box">
               <p class="theme-menu__label">{ui.nav.themes}</p>
               <ul class="theme-menu__list">
@@ -184,11 +184,11 @@ const themes = [
         <nav aria-label={ui.nav.main}>
           <ul class="site-nav">
             <li class="nav-projects" data-menu>
-              <a href={L('/projects')} aria-haspopup="true" aria-expanded="false" aria-controls="projects-menu" data-menu-trigger>
+              <a href={L('/projects')} aria-expanded="false" aria-controls="projects-menu" data-menu-trigger>
                 {ui.nav.projects}
                 <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5 5 6.5 8 3.5"></path></svg>
               </a>
-              <div class="projects-menu" id="projects-menu" data-menu-panel>
+              <div class="projects-menu" id="projects-menu" data-menu-panel inert>
                 <div class="projects-menu__box">
                 <ul class="projects-menu__grid">
                   {
@@ -255,7 +255,7 @@ const themes = [
     document.querySelector<HTMLMetaElement>('[data-theme-color]')?.setAttribute('content', '#0B0D12');
   };
 
-  // Theme menu (computers): hover on the moon for a moment, or focus it with the keyboard, and
+  // Theme menu (computers): hover on the moon for a moment, or press Enter, Space or Arrow Down on it, and
   // the list opens with a small wiggle of the moon. Picking a theme recolours the page, is remembered, and tells the starfield and the 3D scene (a "themechange" event).
   const themeMenu = document.querySelector<HTMLElement>('[data-theme-menu]');
   const themeTrigger = themeMenu?.querySelector<HTMLAnchorElement>('[data-theme-trigger]');
@@ -315,6 +315,8 @@ const themes = [
     const set = (open: boolean): void => {
       if (open === isOpen()) return;
       themeMenu.toggleAttribute('data-open', open);
+      // Shut means out of the Tab order at once, not only after the fade-out.
+      themeMenu.querySelector('[data-theme-panel]')?.toggleAttribute('inert', !open);
       if (!open) for (const it of themeMenu.querySelectorAll('.theme-menu__item')) it.removeAttribute('data-active');
       themeTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && !still.matches) {
@@ -333,8 +335,17 @@ const themes = [
       clearTimeout(openTimer);
       closeTimer = window.setTimeout(() => set(false), 200);
     });
-    themeMenu.addEventListener('focusin', () => {
-      if (canHover.matches) set(true);
+    // Keyboard: tabbing past the moon leaves the list shut. Enter, Space or Arrow Down opens it (Arrow Down
+    // also moves into it); Enter on the open moon goes home, Space closes it again.
+    themeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || ((e.key === 'Enter' || e.key === ' ') && !isOpen())) {
+        e.preventDefault();
+        set(true);
+        if (e.key === 'ArrowDown') choices[0]?.focus();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        set(false);
+      }
     });
     themeMenu.addEventListener('focusout', (e) => {
       if (!themeMenu.contains(e.relatedTarget as Node | null)) set(false);
@@ -378,8 +389,9 @@ const themes = [
       });
   }
 
-  // Projects menu: opens on hover (with a short close delay), on keyboard focus, and on
-  // tap for touch screens (the first tap opens it, the second follows the link). Esc closes.
+  // Projects menu: opens on hover (with a short close delay), with Enter, Space or Arrow Down on
+  // "Projects" (Enter again follows the link), and on tap for touch screens (the first tap opens
+  // it, the second follows the link). Esc closes.
   const item = document.querySelector<HTMLElement>('[data-menu]');
   const trigger = item?.querySelector<HTMLAnchorElement>('[data-menu-trigger]');
   if (item && trigger) {
@@ -391,6 +403,7 @@ const themes = [
         document.documentElement.style.setProperty('--menu-top', `${Math.round(bottom)}px`);
       }
       item.toggleAttribute('data-open', open);
+      item.querySelector('[data-menu-panel]')?.toggleAttribute('inert', !open); // shut: out of the Tab order at once
       trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
     const isOpen = (): boolean => item.hasAttribute('data-open');
@@ -403,7 +416,16 @@ const themes = [
       if (e.pointerType !== 'mouse') return;
       timer = window.setTimeout(() => set(false), 180);
     });
-    item.addEventListener('focusin', () => set(true));
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || ((e.key === 'Enter' || e.key === ' ') && !isOpen())) {
+        e.preventDefault();
+        set(true);
+        if (e.key === 'ArrowDown') item.querySelector<HTMLElement>('.projects-menu__title')?.focus();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        set(false);
+      }
+    });
     item.addEventListener('focusout', (e) => {
       if (!item.contains(e.relatedTarget as Node | null)) set(false);
     });
