@@ -204,6 +204,14 @@ strong {
   scroll-margin-top: var(--space-4);
 }
 
+/* Tablets and computers: less space between sections, so short blocks don't read as the end of
+   the page. Phones keep their spacing. */
+@media (min-width: 768px) {
+  .section {
+    padding-block: calc(var(--section-space) * 0.6);
+  }
+}
+
 /* Context line under a title (event, dates). Never above the headline. */
 .meta {
   color: var(--text-dim);
@@ -349,6 +357,12 @@ strong {
 
 .page-head {
   padding-block: clamp(40px, 8vw, 96px) var(--section-space);
+}
+
+@media (min-width: 768px) {
+  .page-head {
+    padding-bottom: var(--space-7);
+  }
 }
 
 .page-title {
