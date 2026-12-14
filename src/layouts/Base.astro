@@ -66,7 +66,7 @@ const personLd =
       })
     : null;
 const goatcounter = identity.goatcounterCode;
-// Themes in the moon menu; the current design stays first. Swatch colours only.
+// Themes in the menu beside the house; the current design stays first. Swatch colours only.
 const themes = [
   { key: 'default', bg: '#0B0D12', accent: '#F08A4B' },
   { key: 'frost', bg: '#0B0D12', accent: '#38BDF8' },
@@ -153,12 +153,19 @@ const themes = [
     <header class="site-header" data-home={canonicalPath === '/' ? '' : undefined}>
       <div class="container site-header__inner">
         <div class="theme-menu" data-theme-menu>
-          <a class="site-header__logo" aria-expanded="false" aria-controls="theme-menu" data-theme-trigger href={L('/')} aria-label={lang === 'ar' ? `${identity.name}، ${ui.nav.home}` : `${identity.name}, ${ui.nav.home}`}>
-            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32">
-              <path d="M13.389 5.315A11 11 0 1 0 26.685 18.611A9.5 9.5 0 0 1 13.389 5.315Z" fill="currentColor"></path>
-            </svg>
-          </a>
-          {/* Computers: hover on the moon opens the theme list; clicking it still goes home. Keyboard: Enter, Space or Arrow Down opens it. */}
+          {/* The house goes home; the arrow beside it opens the theme list (hovering either opens it on computers). */}
+          <div class="site-header__home">
+            <a class="site-header__logo" href={L('/')} aria-label={lang === 'ar' ? `${identity.name}، ${ui.nav.home}` : `${identity.name}, ${ui.nav.home}`}>
+              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 11 12 4l8.5 7"></path>
+                <path d="M5.75 9.25V20h12.5V9.25"></path>
+                <path d="M10 20v-5.25h4V20"></path>
+              </svg>
+            </a>
+            <button type="button" class="theme-menu__toggle" aria-expanded="false" aria-controls="theme-menu" aria-label={ui.nav.themes} data-theme-trigger>
+              <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5 5 6.5 8 3.5"></path></svg>
+            </button>
+          </div>
           <div class="theme-menu__panel" id="theme-menu" data-theme-panel inert>
             <div class="theme-menu__box">
               <p class="theme-menu__label">{ui.nav.themes}</p>
@@ -262,14 +269,13 @@ const themes = [
     document.querySelector<HTMLMetaElement>('[data-theme-color]')?.setAttribute('content', '#0B0D12');
   };
 
-  // Theme menu (computers): hover on the moon for a moment, or press Enter, Space or Arrow Down on it, and
-  // the list opens with a small wiggle of the moon. Picking a theme recolours the page, is remembered, and tells the starfield and the 3D scene (a "themechange" event).
+  // Theme menu: the arrow beside the house opens it (click, tap, Enter, Space or Arrow Down); on computers
+  // hovering the house or the arrow for a moment opens it too. Picking a theme recolours the page, is remembered, and tells the starfield and the 3D scene (a "themechange" event).
   const themeMenu = document.querySelector<HTMLElement>('[data-theme-menu]');
-  const themeTrigger = themeMenu?.querySelector<HTMLAnchorElement>('[data-theme-trigger]');
+  const themeTrigger = themeMenu?.querySelector<HTMLButtonElement>('[data-theme-trigger]');
   if (themeMenu && themeTrigger) {
     const root = document.documentElement;
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const choices = Array.from(themeMenu.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
     const current = (): string => root.dataset.theme ?? 'default';
     const arts = Array.from(themeMenu.querySelectorAll<HTMLButtonElement>('[data-art-choice]'));
@@ -332,11 +338,6 @@ const themes = [
           img.src = img.dataset.src ?? '';
           img.removeAttribute('data-src');
         }
-      if (open && !still.matches) {
-        themeTrigger.classList.remove('is-wiggling');
-        void themeTrigger.offsetWidth; // restart the animation
-        themeTrigger.classList.add('is-wiggling');
-      }
     };
     themeMenu.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || !canHover.matches) return;
@@ -348,16 +349,13 @@ const themes = [
       clearTimeout(openTimer);
       closeTimer = window.setTimeout(() => set(false), 200);
     });
-    // Keyboard: tabbing past the moon leaves the list shut. Enter, Space or Arrow Down opens it (Arrow Down
-    // also moves into it); Enter on the open moon goes home, Space closes it again.
+    // Keyboard: Enter or Space on the arrow toggles the list (it is a button); Arrow Down opens it and
+    // moves into it.
     themeTrigger.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' || ((e.key === 'Enter' || e.key === ' ') && !isOpen())) {
+      if (e.key === 'ArrowDown') {
         e.preventDefault();
         set(true);
-        if (e.key === 'ArrowDown') choices[0]?.focus();
-      } else if (e.key === ' ') {
-        e.preventDefault();
-        set(false);
+        choices[0]?.focus();
       }
     });
     themeMenu.addEventListener('focusout', (e) => {
@@ -369,13 +367,11 @@ const themes = [
         set(false);
       }
     });
-    // Touch screens (no hover): the first tap on the moon opens the menu, the next one goes home.
-    // A tap anywhere outside closes it. Tapping a colour applies it and shows its backgrounds.
-    themeTrigger.addEventListener('click', (e) => {
-      if (!canHover.matches && !isOpen()) {
-        e.preventDefault();
-        set(true);
-      }
+    // Clicking or tapping the arrow opens or closes the list. On touch screens a tap anywhere outside
+    // closes it. Tapping a colour applies it and shows its backgrounds.
+    themeTrigger.addEventListener('click', () => {
+      clearTimeout(openTimer);
+      set(!isOpen());
     });
     document.addEventListener('pointerdown', (e) => {
       if (!canHover.matches && isOpen() && !themeMenu.contains(e.target as Node)) set(false);
@@ -495,37 +491,46 @@ const themes = [
     padding-block: var(--space-5);
   }
 
-  /* The moon: same mark as the favicon. */
+  /* The house (home link) and, beside it, the arrow that opens the theme list. */
+  .site-header__home {
+    display: flex;
+    align-items: center;
+    margin-inline-start: -8px;
+  }
+
   .site-header__logo {
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
-    margin-inline-start: -8px;
     color: var(--text);
   }
 
-  /* The moon wiggles once when the theme list opens. */
-  .site-header__logo:global(.is-wiggling) svg {
-    animation: moon-wiggle 480ms ease-in-out;
+  .theme-menu__toggle {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 44px;
+    margin-inline-start: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-dim);
+    cursor: pointer;
   }
 
-  @keyframes moon-wiggle {
-    0% {
-      transform: rotate(0);
-    }
-    30% {
-      transform: rotate(-16deg);
-    }
-    60% {
-      transform: rotate(9deg);
-    }
-    85% {
-      transform: rotate(-3deg);
-    }
-    100% {
-      transform: rotate(0);
-    }
+  .theme-menu__toggle:hover,
+  .theme-menu[data-open] .theme-menu__toggle {
+    color: var(--text);
+  }
+
+  /* The arrow turns over while the list is open. */
+  .theme-menu__toggle svg {
+    transition: transform 200ms ease;
+  }
+
+  .theme-menu[data-open] .theme-menu__toggle svg {
+    transform: rotate(180deg);
   }
 
   /* ---------- Theme menu (hover on computers, tap on touch screens) ---------- */
@@ -732,6 +737,7 @@ const themes = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .theme-menu__toggle svg,
     .theme-menu__panel,
     .theme-menu[data-open] .theme-menu__panel,
     .theme-menu__arts,
