@@ -65,6 +65,7 @@ const slugs = Object.fromEntries(Object.entries(backdrops).map(([k, list]) => [k
       pre.style.fontSize = cell / cellW + 'px';
     };
     const show = async () => {
+      if (!host.isConnected) return; // removed after the first piece failed: the starfield is on
       const slug = pick();
       if (slug === shown) return;
       shown = slug;
