@@ -80,21 +80,24 @@ story = [
     ]),
 
     *section("COMPETITIONS AND AWARDS"),
-    *entry("<b>WAICY 2026</b>: Global Silver Award, High School AI Showcase Track (project: VeriSight AI)", "Dec 2026"),
+    *entry("<b>WAICY 2026</b>: Global Silver Award, High School AI Showcase Track (project: VeriSight AI)", "Dec 2026", [
+        "With Hassan Sultan; the only Saudi team to medal in the High School AI Showcase Track",
+    ]),
     *entry("<b>ATHKA, National Olympiad for Programming and AI</b>: Bronze Medal, intermediate division", "Apr 2024", [
-        "One of 70 medalists nationally from 260,000+ registrants; 298 students reached the final in Riyadh",
+        "One of 20 bronze medalists (35 in the division, 70 nationally) from 260,000+ registrants; final of 298 in Riyadh",
     ]),
     *entry("<b>National Math and Science Olympiad (NSMO)</b>: Finalist, Informatics", "Jan 2026", [
-        "One of 108 finalists selected from 85,000+ students to reach the final in Riyadh",
+        "One of 108 Informatics 2 finalists from 85,000+ students; qualified for Mawhiba's First Elite Camp",
     ]),
-    *entry("<b>Harvard Crimson Global Case Competition 2026</b>: Top 50 teams globally", "Nov 2026"),
-    *entry("<b>NASA International Space Apps Challenge</b>: Galactic Problem Solver (project: Mizan)", "Nov 2026"),
+    *entry("<b>Harvard Crimson Global Case Competition 2026</b>: Regional Finalist, top 10 in MENA, Russia and Africa",
+           "Nov 2026"),
     *entry("<b>Mawhiba IOI-Track Spring Training Camp</b>: Bronze Medal, internal contest", "Mar 2025"),
-    *entry("<b>Bebras Informatics Challenge</b>: Bronze Medal", "2025"),
+    *entry("<b>Bebras Informatics Competition 2025</b>: Bronze Medal (national, 61,000+ participants)", "Jan 2026"),
 
     *section("RESEARCH AND PROJECTS"),
     *entry("<b>VeriSight AI</b>, WAICY 2026 team project, Global Silver Award ("
            + link("code", VERISIGHT_CODE) + ", " + link("live app", VERISIGHT_APP) + ")", "Nov 2026", [
+        "My part: the code; built the live demo and the repository, and helped build the model",
         "Framework (CEVR-Net) that checks the evidence behind a chest X-ray prediction (Predict, Challenge, Correct): "
         "feature interventions form a reliability signature, and a cost-sensitive policy reassesses only when it pays off",
         "Team-reported evaluation on 1,764 held-out TBX11K chest X-rays: 96.95% sensitivity at 99.50% specificity, AUROC "
@@ -102,7 +105,7 @@ story = [
     ]),
     *entry("<b>Mizan: Is the Trend Real?</b> NASA Space Apps team project ("
            + link("code", MIZAN_CODE) + ", " + link("live app", MIZAN_APP) + ")", "Nov 2026", [
-        "Web app that tests whether a change in NASA POWER climate data since 1981 is a real trend, an abrupt shift, or noise",
+        "Web app that tests whether changes in NASA POWER climate data since 1981 are real trends, jumps or noise",
         "Methods: Theil-Sen slopes, Mann-Kendall test with autocorrelation correction, step-vs-trend check, false discovery rate control",
         "Calibrated on simulated data: about 5% false alarms on pure noise, compared with up to 44% for a plain trend line",
         "Across 525 tests in 15 areas of Saudi Arabia, air temperature rose in all 15 (0.24 to 0.49 &#176;C per decade); in 10 of 15 "
@@ -118,6 +121,7 @@ story = [
         "and 0.942 (referable) on a 279-photo held-out split",
     ]),
     *entry("<b>Beyond the Streak</b>, Harvard Crimson Global Case Competition 2026, team Fortune", "Nov 2026", [
+        "Led the strategy deck, the financial model and the slide design",
         "Case: Duolingo's daily users grew 23% but bookings grew only 8%",
         "Plan (“Give away the learning, sell the proof”): proctored certificates, web checkout with Pix and UPI, and "
         "pay-for-progress contracts; modeled +$120M a year by FY2029, 3-year NPV $71M",
