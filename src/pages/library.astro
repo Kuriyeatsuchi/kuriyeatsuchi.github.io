@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { type LibraryCategory, type LibraryEntry } from '../content/library';
 import { content, langOf } from '../content/i18n';
+import { counted } from '../lib/plural';
 
 const lang = langOf(Astro.url);
 const { ui, library } = content(lang);
@@ -25,14 +26,14 @@ for (const e of [...library].sort(byYearThenKind)) {
 }
 const years = library.map((e) => e.year).filter((y): y is number => y !== null);
 const span = `${Math.min(...years)}–${Math.max(...years)}`;
-const viewLabel = (n: number): string => (n === 1 ? L.viewOne : L.viewMany.replace('{n}', String(n)));
+const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMany, n, lang).replace('{n}', String(n)));
 ---
 <Base title={`${L.heading} · ${ui.meta.title}`} description={L.intro} canonicalPath="/library">
   <header class="page-head lib-head">
     <div class="container">
       <h1 class="page-title">{L.heading}</h1>
       <p class="intro lib-intro">{L.intro}</p>
-      <p class="lib-total"><span class="mono">{library.length}</span> {L.entries} · <span class="mono">{span}</span></p>
+      <p class="lib-total"><span class="mono">{library.length}</span> {counted(L.entries, library.length, lang)} · <span class="mono">{span}</span></p>
     </div>
   </header>
 

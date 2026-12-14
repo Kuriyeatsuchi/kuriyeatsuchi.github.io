@@ -9,6 +9,8 @@
  *  - Text in `ui` is microcopy approved by Yousef.
  */
 
+import type { Counted } from '../lib/plural';
+
 export interface Link {
   label: string;
   href: string;
@@ -542,7 +544,7 @@ export const ui = {
     seeOnGithub: 'See them on GitHub',
     showMore: 'Show more',
     // PROPOSED (2026-12-12): the live count on the home page's Open source section.
-    count: '{prs} merged pull requests to {repos} other projects',
+    count: '{prs} merged pull requests to {repos} other projects' as Counted,
     merged: 'merged',
     fullSite: 'Full site',
   },
@@ -557,7 +559,7 @@ export const ui = {
     newExample: 'New example',
     plain: 'Plain trend line',
     corrected: 'Corrected test',
-    falseAlarms: 'false alarms',
+    falseAlarms: 'false alarms' as Counted,
     of: 'of',
     notRun: 'Not run yet',
     trendFound: 'trend found',
@@ -619,7 +621,7 @@ export const ui = {
   library: {
     heading: 'Library',
     intro: 'Every certificate in one place. Open an entry to see the original.',
-    entries: 'entries',
+    entries: 'entries' as Counted,
     searchLabel: 'Search the library',
     searchPlaceholder: 'Search by name, issuer or year',
     filterLabel: 'Filter by type',
@@ -629,7 +631,7 @@ export const ui = {
     singular: { award: 'Award', competition: 'Competition', program: 'Program', course: 'Course' },
     undated: 'Undated',
     viewOne: 'View certificate',
-    viewMany: 'View {n} certificates',
+    viewMany: 'View {n} certificates' as Counted,
     showing: 'Showing {shown} of {total}',
     noMatch: 'Nothing in this filter.',
     noMatchQuery: 'Nothing matches “{q}”.',
@@ -675,7 +677,7 @@ export const ui = {
     codeforces: 'Codeforces',
     openPrs: 'Open pull requests',
     mergedPrs: 'Merged pull requests',
-    mergedSummary: '{n} merged in {r} repos',
+    mergedSummary: '{n} merged in {r} repos' as Counted,
     mergedInto: 'Merged into',
     latestMerged: 'Latest merged',
     opened: 'opened {t}',

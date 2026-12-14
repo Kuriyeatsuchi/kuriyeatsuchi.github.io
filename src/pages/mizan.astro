@@ -110,7 +110,9 @@ const lab = ui.mizanLab;
 <script>
   import { ar1Series, correctedMannKendall, mulberry32, plainTrend } from '../lib/mizan/stats';
   import { content, pageLang } from '../content/i18n';
-  const { ui } = content(pageLang());
+  import { counted } from '../lib/plural';
+  const lang = pageLang();
+  const { ui } = content(lang);
 
   const L = ui.mizanLab;
   const root = document.querySelector<HTMLElement>('[data-lab]');
@@ -214,8 +216,8 @@ const lab = ui.mizanLab;
       const b = corr.filter(Boolean).length;
       q<HTMLElement>('[data-rate-plain]').textContent = n ? `${Math.round((a / n) * 100)}%` : '·';
       q<HTMLElement>('[data-rate-corr]').textContent = n ? `${Math.round((b / n) * 100)}%` : '·';
-      q<HTMLElement>('[data-count-plain]').textContent = n ? `${a} ${L.of} ${n} ${L.falseAlarms}` : L.notRun;
-      q<HTMLElement>('[data-count-corr]').textContent = n ? `${b} ${L.of} ${n} ${L.falseAlarms}` : L.notRun;
+      q<HTMLElement>('[data-count-plain]').textContent = n ? `${a} ${L.of} ${n} ${counted(L.falseAlarms, n, lang)}` : L.notRun;
+      q<HTMLElement>('[data-count-corr]').textContent = n ? `${b} ${L.of} ${n} ${counted(L.falseAlarms, n, lang)}` : L.notRun;
       drawGrid(q<HTMLCanvasElement>('[data-grid-plain]'), plain);
       drawGrid(q<HTMLCanvasElement>('[data-grid-corr]'), corr);
     };

@@ -15,6 +15,7 @@
 import type { Ui } from '../../content/site';
 import { loadCodeforces, loadGithub, loadPresence, type CodeforcesData, type GithubData, type Loaded, type Pr, type Presence } from './data';
 import { DotSkeleton, scramble } from './reveal';
+import { counted } from '../plural';
 
 type Labels = Ui['status'];
 type Kid = Node | string | null | false | undefined;
@@ -265,7 +266,7 @@ export function startStatus(): void {
           'div',
           {},
           h3(S.mergedPrs, g.merged.length),
-          h('p', { class: 'small dim' }, fill(S.mergedSummary, { n: nf.format(g.merged.length), r: nf.format(g.repos.length) })),
+          h('p', { class: 'small dim' }, fill(counted(S.mergedSummary, g.repos.length, locale), { n: nf.format(g.merged.length), r: nf.format(g.repos.length) })),
           h(
             'ul',
             { class: 'st-repos' },

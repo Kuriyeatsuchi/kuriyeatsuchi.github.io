@@ -24,6 +24,7 @@ const prSearch = `https://github.com/search?q=${encodeURIComponent(`is:pr author
 <script>
   import { loadGithub } from '../lib/status/data';
   import { content, pageLang } from '../content/i18n';
+  import { counted } from '../lib/plural';
 
   const F = content(pageLang()).ui.formal;
   const box = document.querySelector<HTMLElement>('[data-home-oss]');
@@ -40,7 +41,7 @@ const prSearch = `https://github.com/search?q=${encodeURIComponent(`is:pr author
         return;
       }
       const repos = new Set(merged.map((p) => p.repo)).size;
-      count.textContent = F.count.replace('{prs}', String(merged.length)).replace('{repos}', String(repos));
+      count.textContent = counted(F.count, repos, pageLang()).replace('{prs}', String(merged.length)).replace('{repos}', String(repos));
       count.hidden = false;
       for (const pr of merged.slice(0, 3)) {
         const li = document.createElement('li');
