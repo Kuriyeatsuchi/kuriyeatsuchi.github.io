@@ -374,9 +374,11 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : L.viewMany.repla
     transition: border-color 150ms ease;
   }
 
+  /* Focus: an amber line under the box (the input itself draws no outline). */
   .lib-search:focus-within {
     border-color: var(--text);
     color: var(--text);
+    box-shadow: 0 2px 0 var(--accent);
   }
 
   .lib-search input {
