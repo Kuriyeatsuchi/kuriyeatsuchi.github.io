@@ -487,6 +487,17 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : L.viewMany.repla
     letter-spacing: -0.03em;
   }
 
+  /* Tablets and computers: the year a step down, so it doesn't outweigh the entry titles. */
+  @media (min-width: 768px) {
+    .lib-year__label {
+      font-size: var(--step-2);
+    }
+
+    .lib-year__label--word {
+      padding-top: 0.1em;
+    }
+  }
+
   .lib-rows {
     list-style: none;
   }
