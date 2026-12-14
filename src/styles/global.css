@@ -461,7 +461,7 @@ strong {
   }
 }
 
-/* Secondary button: outline only. "View work" stays the only filled button. */
+/* Secondary button: outline only. "Download CV" is the only filled button. */
 .btn-line {
   display: inline-flex;
   align-items: center;
