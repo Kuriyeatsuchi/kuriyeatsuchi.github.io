@@ -747,6 +747,8 @@ export function mount(canvas: HTMLCanvasElement): void {
       doneBtn.style.left = `${mainPlace.left + mainPlace.width / 2}px`;
       doneBtn.style.top = `${Math.min(window.innerHeight - 64, mainPlace.bottom + 36)}px`; // the visible height, not the canvas
     }
+    // The result panel is fixed on screen: once the eye scrolls away, don't leave it over the text.
+    if (panel && !panel.hidden && !eyeBody.visible) panel.hidden = true;
     if (returning && !busy) returning = false;
     return anyVisible && (busy || !reduced);
   };
@@ -922,7 +924,9 @@ export function mount(canvas: HTMLCanvasElement): void {
   });
 
   window.addEventListener('resize', () => {
+    const wasNarrow = isNarrow();
     resize();
+    if (focus && wasNarrow !== isNarrow()) exitFocus(); // phone and computer focus modes differ
     if (freeMode) pickFreeSpots();
     wake();
   });
