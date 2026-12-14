@@ -454,6 +454,13 @@ strong {
   font-weight: 600;
 }
 
+/* Tablets and computers: a regular-weight back link, so the title is the first strong thing. */
+@media (min-width: 768px) {
+  .back {
+    font-weight: 400;
+  }
+}
+
 /* Secondary button: outline only. "View work" stays the only filled button. */
 .btn-line {
   display: inline-flex;
