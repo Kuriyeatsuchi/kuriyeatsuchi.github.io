@@ -344,7 +344,7 @@ export function startStatus(): void {
         'div',
         { class: 'st-figs' },
         fig(c.rating !== null ? num(c.rating, 'mono st-fig-n') : h('span', { class: 'st-fig-n' }, S.unrated), `${S.rating}${c.rank ? ` · ${rankName(c.rank)}` : ''}`),
-        fig(num(c.maxRating ?? 0, 'mono st-fig-n'), S.maxRating),
+        c.maxRating !== null ? fig(num(c.maxRating, 'mono st-fig-n'), S.maxRating) : null, // unrated: no max to show
         fig(num(c.contests, 'mono st-fig-n'), S.contests),
       ),
       h3(S.lastContest),
