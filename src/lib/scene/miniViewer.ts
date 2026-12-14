@@ -50,10 +50,15 @@ export function mountMini(canvases: HTMLCanvasElement[]): void {
     const obj = make(2.2 * dpr);
     scene.add(obj.group);
     const v: Viewer = { canvas, renderer, scene, camera, obj, row: canvas.closest<HTMLElement>('[data-mini-row]'), visible: false, hovered: false, size: 0 };
-    v.row?.addEventListener('pointerenter', () => (v.hovered = true));
-    v.row?.addEventListener('pointerleave', () => (v.hovered = false));
-    v.row?.addEventListener('focusin', () => (v.hovered = true));
-    v.row?.addEventListener('focusout', () => (v.hovered = false));
+    // wake(): with reduced motion nothing loops, so draw once for each change.
+    const hover = (on: boolean) => (): void => {
+      v.hovered = on;
+      wake();
+    };
+    v.row?.addEventListener('pointerenter', hover(true));
+    v.row?.addEventListener('pointerleave', hover(false));
+    v.row?.addEventListener('focusin', hover(true));
+    v.row?.addEventListener('focusout', hover(false));
     viewers.push(v);
   }
   if (!viewers.length) return;
@@ -82,6 +87,7 @@ export function mountMini(canvases: HTMLCanvasElement[]): void {
   let pointer: { x: number; y: number } | null = null;
   window.addEventListener('pointermove', (e) => {
     pointer = { x: e.clientX, y: e.clientY };
+    wake();
   }, { passive: true });
 
   const pageTheme = () => (document.documentElement.dataset.theme === 'frost' ? 'frost' : 'default') as 'frost' | 'default';
@@ -112,10 +118,10 @@ export function mountMini(canvases: HTMLCanvasElement[]): void {
         const dy = (pointer.y - (r.top + r.height / 2)) / window.innerHeight;
         (v.obj as EyeObject).look(dx * 1.2, dy * 0.8);
       }
-      v.obj.update(reduced ? 0 : dt, time, v.hovered);
+      v.obj.update(reduced ? 1 : dt, time, v.hovered); // reduced motion: changes happen at once
       v.renderer.render(v.scene, v.camera);
     }
-    if (any && !document.hidden) raf = requestAnimationFrame(frame);
+    if (any && !document.hidden && !reduced) raf = requestAnimationFrame(frame);
     else last = 0;
   };
   function wake(): void {
