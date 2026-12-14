@@ -36,6 +36,7 @@ const prSearch = `https://github.com/search?q=${encodeURIComponent(`is:pr author
       const merged = got?.data.merged ?? [];
       if (!merged.length) {
         status.textContent = F.failed;
+        box.toggleAttribute('data-failed', true); // wider screens fold it to one line
         return;
       }
       const repos = new Set(merged.map((p) => p.repo)).size;
@@ -104,5 +105,25 @@ const prSearch = `https://github.com/search?q=${encodeURIComponent(`is:pr author
   .oss__more {
     margin-top: var(--space-6);
     font-weight: 600;
+  }
+
+  /* GitHub couldn't be reached (and nothing was saved): on tablets and computers the title, the
+     note and the link share one line instead of leaving a tall, nearly empty section. */
+  @media (min-width: 768px) {
+    [data-home-oss][data-failed] {
+      padding-block: var(--space-6);
+    }
+
+    [data-home-oss][data-failed] .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-2) var(--space-5);
+    }
+
+    [data-home-oss][data-failed] .oss__status,
+    [data-home-oss][data-failed] .oss__more {
+      margin-top: 0;
+    }
   }
 </style>
