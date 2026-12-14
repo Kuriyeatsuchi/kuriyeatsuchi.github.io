@@ -6,7 +6,7 @@
 
 export const libraryAr: Readonly<Record<string, { title: string; detail: string; issuer: string }>> = {
   'hcgcc-2026': {
-    title: 'HCGCC ‏2026: متأهل إقليمي ضمن أفضل 10 فرق (منطقة الشرق الأوسط وأفريقيا وروسيا)',
+    title: 'HCGCC ‏2026: متأهل إقليمي ضمن أفضل\u00a010\u00a0فرق (منطقة الشرق الأوسط وأفريقيا وروسيا)',
     detail: 'مسابقة هارفارد كريمسون العالمية لدراسات الحالة؛ مشروع Beyond the Streak، فريق Fortune',
     issuer: 'The Harvard Crimson وCrimson Education',
   },
