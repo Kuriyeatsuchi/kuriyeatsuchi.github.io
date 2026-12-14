@@ -240,8 +240,11 @@ const samples = [
       inputs.blur.value = '0';
     };
 
+    let loadSeq = 0;
     const load = async (get: Promise<{ fundus: Fundus; looksLikeFundus: boolean } | null>, pressed: Element | null): Promise<void> => {
+      const seq = ++loadSeq;
       const result = await get.catch(() => null);
+      if (seq !== loadSeq) return; // a newer photo was picked while this one loaded
       const warn = $<HTMLElement>('[data-warn]');
       if (!result) {
         warn.textContent = G.unreadable;

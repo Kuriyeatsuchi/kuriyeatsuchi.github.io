@@ -811,13 +811,16 @@ export function mount(canvas: HTMLCanvasElement): void {
     panel.style.top = `${clamp(y - ph / 2, 72, Math.max(72, window.innerHeight - ph - 12))}px`;
   }
 
+  let resultSeq = 0;
   const showResult = async (source: Promise<RealFundus | null>): Promise<void> => {
     if (!panel) return;
     const q = <T extends Element>(s: string): T => panel.querySelector<T>(s) as T;
     const verdict = q<HTMLElement>('[data-eye-verdict]');
     const warn = q<HTMLElement>('[data-eye-warn]');
     const rows = q<HTMLElement>('[data-eye-rows]');
+    const seq = ++resultSeq;
     const result = await source.catch(() => null);
+    if (seq !== resultSeq) return; // a newer photo was picked while this one loaded
     panel.hidden = false;
     if (!result) {
       verdict.textContent = G.unreadable;
