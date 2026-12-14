@@ -102,7 +102,9 @@ const lab = ui.mizanLab;
     const rng = mulberry32(12345);
     const N = 45;
     const RUNS = 400;
-    let phi = 0.6;
+    // The slider's own value: browsers can keep a moved slider across a reload.
+    let phi = parseFloat(phiInput.value);
+    if (!Number.isFinite(phi)) phi = 0.6;
     let series: number[] = [];
     const css = getComputedStyle(document.documentElement);
     const color = (name: string): string => css.getPropertyValue(name).trim();
@@ -220,6 +222,7 @@ const lab = ui.mizanLab;
       example();
     });
     new ResizeObserver(drawChart).observe(chart);
+    phiOut.textContent = phi.toFixed(2);
     show([], []);
     example();
   }
