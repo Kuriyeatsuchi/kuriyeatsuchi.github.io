@@ -116,6 +116,13 @@ function save<T>(key: string, data: T, at: number): void {
   }
 }
 
+/** A fetch that only partly worked: shown only when there is no saved copy, and never saved. */
+class PartialData<T> extends Error {
+  constructor(readonly data: T) {
+    super('partial data');
+  }
+}
+
 async function cached<T>(key: string, force: boolean, load: () => Promise<T>, maxAge = MAX_AGE): Promise<Loaded<T> | null> {
   const saved = readSaved<T>(key);
   if (!force && saved && Date.now() - saved.at < maxAge) return { data: saved.data, at: saved.at, stale: false };
@@ -124,8 +131,9 @@ async function cached<T>(key: string, force: boolean, load: () => Promise<T>, ma
     const at = Date.now();
     save(key, data, at);
     return { data, at, stale: false };
-  } catch {
-    return saved ? { data: saved.data, at: saved.at, stale: true } : null;
+  } catch (err) {
+    if (saved) return { data: saved.data, at: saved.at, stale: true };
+    return err instanceof PartialData ? { data: err.data as T, at: Date.now(), stale: false } : null;
   }
 }
 
@@ -167,6 +175,7 @@ async function loadGithubFresh(user: string): Promise<GithubData> {
 
   const events: number[] = [];
   let full = false;
+  let eventsFailed = false;
   try {
     for (let page = 1; page <= 3; page++) {
       const list = (await getJson(`https://api.github.com/users/${user}/events/public?per_page=100&page=${page}`)) as RawEvent[];
@@ -175,7 +184,7 @@ async function loadGithubFresh(user: string): Promise<GithubData> {
       if (list.length < 100) break;
     }
   } catch {
-    /* PRs alone still give a picture */
+    eventsFailed = true; // PRs alone still give a picture, but the saved copy is better
   }
 
   const open = prs.filter((p) => p.open).sort((a, b) => b.created - a.created);
@@ -188,7 +197,7 @@ async function loadGithubFresh(user: string): Promise<GithubData> {
     byRepo.set(p.repo, r);
   }
   const times = [...events, ...prs.map((p) => p.created), ...merged.map((p) => p.merged as number)].sort((a, b) => b - a);
-  return {
+  const data: GithubData = {
     user,
     open,
     merged,
@@ -197,6 +206,8 @@ async function loadGithubFresh(user: string): Promise<GithubData> {
     times,
     coveredFrom: full && events.length ? Math.min(...events) : null,
   };
+  if (eventsFailed) throw new PartialData(data);
+  return data;
 }
 
 export function loadGithub(user: string, force = false): Promise<Loaded<GithubData> | null> {
