@@ -125,6 +125,18 @@ const { projectPages, ui } = content(lang);
     text-underline-offset: 0.2em;
   }
 
+  /* Tablets and computers: titles in off-white, amber on hover or focus, so amber stays for links. */
+  @media (min-width: 768px) {
+    .project-row__title {
+      color: var(--text);
+    }
+
+    .project-row:hover .project-row__title,
+    .project-row:focus-visible .project-row__title {
+      color: var(--accent);
+    }
+  }
+
   .project-row__line {
     color: var(--text);
   }

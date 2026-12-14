@@ -136,6 +136,18 @@ const description = `${c.identity.name}: ${projectPages.map((p) => p.title).join
     text-underline-offset: 0.2em;
   }
 
+  /* Tablets and computers: titles in off-white, amber on hover or focus, so amber stays for links. */
+  @media (min-width: 768px) {
+    .all-projects__title a {
+      color: var(--text);
+    }
+
+    .all-projects__title a:hover,
+    .all-projects__title a:focus-visible {
+      color: var(--accent);
+    }
+  }
+
   .all-projects__text > p {
     margin-top: var(--space-2);
   }
