@@ -296,6 +296,19 @@ const themes = [
       document.dispatchEvent(new Event('themechange'));
     };
     mark();
+    // Back/Forward can restore this page from the browser's cache with an older theme: catch up
+    // with the saved one (and its background), and close the menu.
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        /* private browsing */
+      }
+      set(false);
+      apply(saved === 'frost' || saved === 'aurora' || saved === 'ember' ? saved : 'default');
+    });
     let openTimer = 0;
     let closeTimer = 0;
     const isOpen = (): boolean => themeMenu.hasAttribute('data-open');
@@ -408,6 +421,10 @@ const themes = [
         set(false);
         trigger.focus();
       }
+    });
+    // Coming Back to this page from the browser's cache: the menu was left open by the tapped link.
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) set(false);
     });
   }
 </script>
