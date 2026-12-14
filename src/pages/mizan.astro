@@ -13,21 +13,40 @@ const lab = ui.mizanLab;
   <article>
     <header class="page-head">
       <div class="container">
-        <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
-        <h1 class="page-title">{mizan.title}</h1>
-        <p class="meta">{ui.mizan.meta}</p>
-        {mizan.teamCredit && <p class="team dim">{mizan.teamCredit}</p>}
-        <ul class="bullets page-bullets">
-          {mizan.bullets.map((b) => <li>{b}</li>)}
-        </ul>
-        {
-          (mizan.codeUrl || mizan.liveAppUrl) && (
-            <ul class="links">
-              {mizan.liveAppUrl && <li><a href={mizan.liveAppUrl}>{ui.mizan.liveApp}</a></li>}
-              {mizan.codeUrl && <li><a href={mizan.codeUrl}>{ui.mizan.code}</a></li>}
+        <div class="case-head wide">
+          <div class="case-head__text">
+            <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
+            <h1 class="page-title">{mizan.title}</h1>
+            <p class="meta">{ui.mizan.meta}</p>
+            {mizan.teamCredit && <p class="team dim">{mizan.teamCredit}</p>}
+            {/* Tablets and computers: the links sit here, under the title lines; phones keep them at the end. One copy is hidden, so each is read once. */}
+            {
+              (mizan.codeUrl || mizan.liveAppUrl) && (
+                <ul class="links links--top">
+                  {mizan.liveAppUrl && <li><a href={mizan.liveAppUrl}>{ui.mizan.liveApp}</a></li>}
+                  {mizan.codeUrl && <li><a href={mizan.codeUrl}>{ui.mizan.code}</a></li>}
+                </ul>
+              )
+            }
+            <ul class="bullets page-bullets">
+              {mizan.bullets.map((b) => <li>{b}</li>)}
             </ul>
-          )
-        }
+            {
+              (mizan.codeUrl || mizan.liveAppUrl) && (
+                <ul class="links links--end">
+                  {mizan.liveAppUrl && <li><a href={mizan.liveAppUrl}>{ui.mizan.liveApp}</a></li>}
+                  {mizan.codeUrl && <li><a href={mizan.codeUrl}>{ui.mizan.code}</a></li>}
+                </ul>
+              )
+            }
+          </div>
+          {/* Wide screens: the project's figure (the same one as on /formal) beside the text; it leads to the demo. */}
+          <figure class="case-head__fig">
+            <a href="#lab-title" aria-label={lab.heading}>
+              <img src="/formal/mizan.jpg" alt={lab.chartLabel} width="320" height="320" loading="lazy" decoding="async" />
+            </a>
+          </figure>
+        </div>
       </div>
     </header>
 

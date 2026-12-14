@@ -384,6 +384,59 @@ strong {
   max-width: var(--measure);
 }
 
+/* Project page heads: the text column, and from 1100px the project's figure beside it. */
+.case-head__text {
+  max-width: var(--measure);
+}
+
+.case-head__fig {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .case-head {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .case-head__fig {
+    display: block;
+    position: sticky;
+    top: 96px;
+  }
+
+  .case-head__fig a {
+    display: block;
+    width: fit-content;
+  }
+
+  .case-head__fig img {
+    width: 100%;
+    max-width: 320px; /* the file's own size, never stretched */
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+}
+
+/* The links row: under the title lines from 768px, at the end of the head on phones. */
+.links--top {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .links--top {
+    display: flex;
+    margin-top: var(--space-5);
+  }
+
+  .links--end {
+    display: none;
+  }
+}
+
 /* Tablets and computers: one rhythm for the lines under the title (event, team, role). */
 @media (min-width: 768px) {
   .page-head .team {

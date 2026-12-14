@@ -24,52 +24,71 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
   <article>
     <header class="page-head">
       <div class="container">
-        <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
-        <h1 class="page-title">{hcgcc.title}</h1>
-        {/* Tablets and computers: the result joins the event line, as VeriSight's award does. */}
-        <p class="meta">{hcgcc.competition}<span class="meta__result"> · {hcgcc.result}</span></p>
-        <p class="result">{hcgcc.result}</p>
-        <p class="team dim">{hcgcc.teamCredit}</p>
-        {hcgcc.myRole && <p class="role">{hcgcc.myRole}</p>}
+        <div class="case-head wide">
+          <div class="case-head__text">
+            <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
+            <h1 class="page-title">{hcgcc.title}</h1>
+            {/* Tablets and computers: the result joins the event line, as VeriSight's award does. */}
+            <p class="meta">{hcgcc.competition}<span class="meta__result"> · {hcgcc.result}</span></p>
+            <p class="result">{hcgcc.result}</p>
+            <p class="team dim">{hcgcc.teamCredit}</p>
+            {hcgcc.myRole && <p class="role">{hcgcc.myRole}</p>}
+            {/* Tablets and computers: the links sit here, under the title lines; phones keep them at the end. One copy is hidden, so each is read once. */}
+            {
+              hcgcc.deckHref && (
+                <ul class="links links--top">
+                  <li><a href={hcgcc.deckHref}>{ui.hcgcc.openDeck}</a></li>
+                  <li><a href={hcgcc.deckHref} download>{ui.hcgcc.downloadDeck}</a></li>
+                </ul>
+              )
+            }
 
-        <ul class="figures">
-          {
-            hcgcc.headlineNumbers.map((n) => (
-              <li>
-                <span class="figures__value mono">{n.value}</span>
-                <span class="figures__label">{n.label}</span>
-              </li>
-            ))
-          }
-        </ul>
+            <ul class="figures">
+              {
+                hcgcc.headlineNumbers.map((n) => (
+                  <li>
+                    <span class="figures__value mono">{n.value}</span>
+                    <span class="figures__label">{n.label}</span>
+                  </li>
+                ))
+              }
+            </ul>
 
-        <div class="block">
-          <h2 class="subhead">{ui.hcgcc.theCase}</h2>
-          <p>{hcgcc.theCase}</p>
-        </div>
+            <div class="block">
+              <h2 class="subhead">{ui.hcgcc.theCase}</h2>
+              <p>{hcgcc.theCase}</p>
+            </div>
 
-        <div class="block">
-          <h2 class="subhead">{ui.hcgcc.ourAnswer}</h2>
-          <p>{hcgcc.answerIntro}</p>
-          <ul class="bullets plan">
-            {hcgcc.plan.map((part) => <li><strong>{part.name}</strong>: {part.text}</li>)}
-          </ul>
-        </div>
-
-        {
-          hcgcc.deckHref && (
-            <div class="deck">
-              <a class="deck__preview" href={hcgcc.deckHref}>
-                <img src={slide.src} srcset={slide.srcset} sizes={slide.sizes} width={slide.width}
-                  height={slide.height} alt={ui.hcgcc.slideAlt} loading="lazy" decoding="async" />
-              </a>
-              <ul class="links deck__links">
-                <li><a href={hcgcc.deckHref}>{ui.hcgcc.openDeck}</a></li>
-                <li><a href={hcgcc.deckHref} download>{ui.hcgcc.downloadDeck}</a></li>
+            <div class="block">
+              <h2 class="subhead">{ui.hcgcc.ourAnswer}</h2>
+              <p>{hcgcc.answerIntro}</p>
+              <ul class="bullets plan">
+                {hcgcc.plan.map((part) => <li><strong>{part.name}</strong>: {part.text}</li>)}
               </ul>
             </div>
-          )
-        }
+
+            {
+              hcgcc.deckHref && (
+                <div class="deck">
+                  <a class="deck__preview" href={hcgcc.deckHref}>
+                    <img src={slide.src} srcset={slide.srcset} sizes={slide.sizes} width={slide.width}
+                      height={slide.height} alt={ui.hcgcc.slideAlt} loading="lazy" decoding="async" />
+                  </a>
+                  <ul class="links links--end deck__links">
+                    <li><a href={hcgcc.deckHref}>{ui.hcgcc.openDeck}</a></li>
+                    <li><a href={hcgcc.deckHref} download>{ui.hcgcc.downloadDeck}</a></li>
+                  </ul>
+                </div>
+              )
+            }
+          </div>
+          {/* Wide screens: the project's figure (the same one as on /formal) beside the text; it leads to the demo. */}
+          <figure class="case-head__fig">
+            <a href="#build-title" aria-label={b.heading}>
+              <img src="/formal/hcgcc.jpg" alt={ui.hcgcc.slideAlt} width="320" height="320" loading="lazy" decoding="async" />
+            </a>
+          </figure>
+        </div>
       </div>
     </header>
 

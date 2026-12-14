@@ -18,79 +18,98 @@ const samples = [
   <article>
     <header class="page-head">
       <div class="container">
-        <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
-        <h1 class="page-title">{retina.title}</h1>
-        <p class="meta">{retina.period}</p>
-        <p class="lede">{retina.oneLine}</p>
-        {retina.whyItMatters && <p class="block">{retina.whyItMatters}</p>}
-        <p class="block dim">{retina.origin}</p>
+        <div class="case-head wide">
+          <div class="case-head__text">
+            <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
+            <h1 class="page-title">{retina.title}</h1>
+            <p class="meta">{retina.period}</p>
+            {/* Tablets and computers: the links sit here, under the title lines; phones keep them at the end. One copy is hidden, so each is read once. */}
+            {
+              (retina.liveAppUrl || retina.repoUrl) && (
+                <ul class="links links--top">
+                  {retina.liveAppUrl && <li><a href={retina.liveAppUrl}>{ui.retina.liveApp}</a></li>}
+                  {retina.repoUrl && <li><a href={retina.repoUrl}>{ui.retina.code}</a></li>}
+                </ul>
+              )
+            }
+            <p class="lede">{retina.oneLine}</p>
+            {retina.whyItMatters && <p class="block">{retina.whyItMatters}</p>}
+            <p class="block dim">{retina.origin}</p>
 
-        <div class="block">
-          <h2 class="subhead">{ui.retina.stage1}</h2>
-          <p class="cap">{retina.stage1}</p>
+            <div class="block">
+              <h2 class="subhead">{ui.retina.stage1}</h2>
+              <p class="cap">{retina.stage1}</p>
+            </div>
+            <div class="block">
+              <h2 class="subhead">{ui.retina.stage2}</h2>
+              <p class="cap">{retina.stage2}</p>
+            </div>
+
+            {
+              retina.data && (
+                <div class="block">
+                  <h2 class="subhead">{ui.retina.data}</h2>
+                  <p class="cap">{retina.data}</p>
+                </div>
+              )
+            }
+
+            {
+              retina.results && (
+                <div class="block">
+                  <h2 class="subhead">{ui.retina.results}</h2>
+                  <ul class="figures">
+                    <li>
+                      <span class="figures__value mono">AUC {retina.results.anyRetinopathyAuc}</span>
+                      <span class="figures__label">
+                        {ui.retina.anyRetinopathy}
+                        {retina.results.anyRetinopathyCi && `, 95% CI ${retina.results.anyRetinopathyCi}`}
+                      </span>
+                    </li>
+                    <li>
+                      <span class="figures__value mono">AUC {retina.results.referableAuc}</span>
+                      <span class="figures__label">
+                        {ui.retina.referable}
+                        {retina.results.referableCi && `, 95% CI ${retina.results.referableCi}`}
+                      </span>
+                    </li>
+                  </ul>
+                  <p class="block-sm">{ui.retina.testSet}</p>
+                  {retina.results.cvRange && (
+                    <p class="block-sm dim">{ui.retina.crossValidation}; range: {retina.results.cvRange}</p>
+                  )}
+                </div>
+              )
+            }
+
+            {
+              retina.stack.length > 0 && (
+                <div class="block">
+                  <h2 class="subhead">{ui.retina.stack}</h2>
+                  <ul class="stack-list">
+                    {retina.stack.map((tool) => <li>{tool}</li>)}
+                  </ul>
+                </div>
+              )
+            }
+
+            <p class="block dim">{retina.disclaimer}</p>
+            {
+              (retina.liveAppUrl || retina.repoUrl) && (
+                <ul class="links links--end">
+                  {retina.liveAppUrl && <li><a href={retina.liveAppUrl}>{ui.retina.liveApp}</a></li>}
+                  {retina.repoUrl && <li><a href={retina.repoUrl}>{ui.retina.code}</a></li>}
+                </ul>
+              )
+            }
+          </div>
+          {/* Wide screens: the project's figure (the same one as on /formal) beside the text; it leads to the demo. */}
+          <figure class="case-head__fig">
+            <a href="#gate-title" aria-label={gate.heading}>
+              <img src="/formal/retina.jpg" alt={ui.eyeGate.sampleAlt.clear} width="320" height="320" loading="lazy" decoding="async" />
+            </a>
+          </figure>
         </div>
-        <div class="block">
-          <h2 class="subhead">{ui.retina.stage2}</h2>
-          <p class="cap">{retina.stage2}</p>
-        </div>
-
-        {
-          retina.data && (
-            <div class="block">
-              <h2 class="subhead">{ui.retina.data}</h2>
-              <p class="cap">{retina.data}</p>
-            </div>
-          )
-        }
-
-        {
-          retina.results && (
-            <div class="block">
-              <h2 class="subhead">{ui.retina.results}</h2>
-              <ul class="figures">
-                <li>
-                  <span class="figures__value mono">AUC {retina.results.anyRetinopathyAuc}</span>
-                  <span class="figures__label">
-                    {ui.retina.anyRetinopathy}
-                    {retina.results.anyRetinopathyCi && `, 95% CI ${retina.results.anyRetinopathyCi}`}
-                  </span>
-                </li>
-                <li>
-                  <span class="figures__value mono">AUC {retina.results.referableAuc}</span>
-                  <span class="figures__label">
-                    {ui.retina.referable}
-                    {retina.results.referableCi && `, 95% CI ${retina.results.referableCi}`}
-                  </span>
-                </li>
-              </ul>
-              <p class="block-sm">{ui.retina.testSet}</p>
-              {retina.results.cvRange && (
-                <p class="block-sm dim">{ui.retina.crossValidation}; range: {retina.results.cvRange}</p>
-              )}
-            </div>
-          )
-        }
-
-        {
-          retina.stack.length > 0 && (
-            <div class="block">
-              <h2 class="subhead">{ui.retina.stack}</h2>
-              <ul class="stack-list">
-                {retina.stack.map((tool) => <li>{tool}</li>)}
-              </ul>
-            </div>
-          )
-        }
-
-        <p class="block dim">{retina.disclaimer}</p>
-        {
-          (retina.liveAppUrl || retina.repoUrl) && (
-            <ul class="links">
-              {retina.liveAppUrl && <li><a href={retina.liveAppUrl}>{ui.retina.liveApp}</a></li>}
-              {retina.repoUrl && <li><a href={retina.repoUrl}>{ui.retina.code}</a></li>}
-            </ul>
-          )
-        }
       </div>
     </header>
 
