@@ -768,6 +768,14 @@ const themes = [
     }
   }
 
+  /* Arabic letters look smaller than Latin ones at the same size: a step up on wider screens. */
+  @media (min-width: 768px) {
+    :global(:root[lang='ar']) .site-nav,
+    :global(:root[lang='ar']) .lang-switch:not([lang]) {
+      font-size: 0.9375rem;
+    }
+  }
+
   .site-nav a {
     color: var(--text-dim);
     text-decoration: none;
