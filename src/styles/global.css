@@ -374,6 +374,27 @@ strong {
   margin-top: var(--space-6);
 }
 
+/* Project pages: the team line, then what Yousef did on the team right under the names. */
+.page-head .team {
+  margin-top: var(--space-2);
+}
+
+.page-head .role {
+  margin-top: var(--space-1);
+  max-width: var(--measure);
+}
+
+/* Tablets and computers: one rhythm for the lines under the title (event, team, role). */
+@media (min-width: 768px) {
+  .page-head .team {
+    margin-top: var(--space-4);
+  }
+
+  .page-head .role {
+    margin-top: var(--space-2);
+  }
+}
+
 .back {
   display: inline-block;
   margin-bottom: var(--space-6);

@@ -26,7 +26,8 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
       <div class="container">
         <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
         <h1 class="page-title">{hcgcc.title}</h1>
-        <p class="meta">{hcgcc.competition}</p>
+        {/* Tablets and computers: the result joins the event line, as VeriSight's award does. */}
+        <p class="meta">{hcgcc.competition}<span class="meta__result"> · {hcgcc.result}</span></p>
         <p class="result">{hcgcc.result}</p>
         <p class="team dim">{hcgcc.teamCredit}</p>
         {hcgcc.myRole && <p class="role">{hcgcc.myRole}</p>}
@@ -149,14 +150,18 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
     font-weight: 600;
   }
 
-  .team {
-    margin-top: var(--space-2);
+  .meta__result {
+    display: none;
   }
 
-  /* What Yousef did on the team, right under the names. */
-  .role {
-    margin-top: var(--space-1);
-    max-width: var(--measure, 720px);
+  @media (min-width: 768px) {
+    .result {
+      display: none;
+    }
+
+    .meta__result {
+      display: inline;
+    }
   }
 
   .block {
