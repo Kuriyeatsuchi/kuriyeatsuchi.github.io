@@ -236,7 +236,8 @@ export function startStatus(): void {
             h('span', { class: 'dim' }, where),
           )
         : '',
-      lasts.length ? h('p', { class: 'st-lasts small dim' }, ...lasts.map((x) => h('span', {}, x))) : '',
+      // Indented under the status word only when that line is there.
+      lasts.length ? h('p', { class: `st-lasts small dim${state ? ' st-lasts--under' : ''}` }, ...lasts.map((x) => h('span', {}, x))) : '',
       h(
         'div',
         { class: 'st-activity' },
