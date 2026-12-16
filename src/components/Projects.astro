@@ -70,13 +70,18 @@ const { projectPages, ui } = content(lang);
     }
   }
 
+  /* Phones: the shape sits above the title (as on /projects), so the text gets the full width
+     instead of a narrow column beside it (Yousef 2026-12-16). */
   @media (max-width: 479px) {
     .project-row {
-      grid-template-columns: minmax(0, 1fr) 76px;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .project-row__slot {
-      width: 76px;
+      grid-column: 1;
+      grid-row: 1;
+      width: 72px;
+      margin-bottom: var(--space-2);
     }
   }
 
