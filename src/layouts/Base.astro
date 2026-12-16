@@ -533,6 +533,14 @@ const themes = [
     transform: rotate(180deg);
   }
 
+  /* Touch screens: a wider arrow to tap (it overlaps the empty edge of the house's box). */
+  @media (pointer: coarse) {
+    .theme-menu__toggle {
+      width: 34px;
+      margin-inline-start: -15px;
+    }
+  }
+
   /* ---------- Theme menu (hover on computers, tap on touch screens) ---------- */
   .theme-menu {
     position: relative;
@@ -793,6 +801,14 @@ const themes = [
     color: var(--text);
   }
 
+  /* Touch screens: menu and language links 44px tall, easy to tap. The menu scrolls sideways on
+     phones, so the extra room is real padding (a tap area outside it would be clipped). */
+  @media (pointer: coarse) {
+    .site-nav a {
+      padding-block: 11px;
+    }
+  }
+
   /* Menu, then the language and light/dark switches. On phones the switches sit on the
      logo's row and the menu gets a full row of its own. */
   .site-header nav {
@@ -815,6 +831,12 @@ const themes = [
 
   .lang-switch:hover {
     color: var(--text);
+  }
+
+  @media (pointer: coarse) {
+    .lang-switch {
+      padding-block: 11px;
+    }
   }
 
   @media (max-width: 760px) {

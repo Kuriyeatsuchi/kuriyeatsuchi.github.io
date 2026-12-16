@@ -516,3 +516,37 @@ main,
 :lang(ar) .mono {
   text-align: right;
 }
+
+/* Touch screens: small links get an invisible tap area of about 44px tall around them, so they
+   are easy to hit without looking any bigger or moving anything (Yousef 2026-12-16). */
+@media (pointer: coarse) {
+  .back,
+  .site-footer__link,
+  .formal__links a,
+  .formal__more a,
+  .formal__foot a,
+  .st-refresh,
+  .st-handle,
+  .st-pr-link,
+  .st-contest a,
+  .contact__list a,
+  .project-nav__inner > a:first-child {
+    position: relative;
+  }
+
+  .back::after,
+  .site-footer__link::after,
+  .formal__links a::after,
+  .formal__more a::after,
+  .formal__foot a::after,
+  .st-refresh::after,
+  .st-handle::after,
+  .st-pr-link::after,
+  .st-contest a::after,
+  .contact__list a::after,
+  .project-nav__inner > a:first-child::after {
+    content: '';
+    position: absolute;
+    inset: -12px -4px;
+  }
+}
