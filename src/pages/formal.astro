@@ -260,16 +260,17 @@ const figureAlt: Record<string, string> = {
     font-weight: 600;
   }
 
-  /* Links in a row, split by slashes, the way academic pages list them. */
+  /* Links in a row, split by slashes, the way academic pages list them. Each slash belongs to the
+     link before it, so a wrapped line ends with "/" instead of starting with one. */
   .formal__links {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-2);
   }
 
-  .formal__links > :not([hidden]) ~ :not([hidden])::before {
+  .formal__links > :not([hidden]):has(~ :not([hidden]))::after {
     content: '/';
-    margin-inline-end: var(--space-2);
+    margin-inline-start: var(--space-2);
     color: var(--text-dim);
     display: inline-block;
   }
@@ -356,6 +357,19 @@ const figureAlt: Record<string, string> = {
     .formal__thumb {
       width: 96px;
       height: 96px;
+    }
+  }
+
+  /* Phones: the picture above the text, so the text gets the full width (Yousef 2026-12-16). */
+  @media (max-width: 479px) {
+    .formal__project {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+
+    .formal__thumb {
+      width: 80px;
+      height: 80px;
     }
   }
 

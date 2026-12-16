@@ -536,7 +536,6 @@ main,
 
   .back::after,
   .site-footer__link::after,
-  .formal__links a::after,
   .formal__more a::after,
   .formal__foot a::after,
   .st-refresh::after,
@@ -544,7 +543,8 @@ main,
   .st-pr-link::after,
   .st-contest a::after,
   .contact__list a::after,
-  .project-nav__inner > a:first-child::after {
+  .project-nav__inner > a:first-child::after,
+  .formal__links a::before {
     content: '';
     position: absolute;
     inset: -12px -4px;
