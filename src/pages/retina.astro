@@ -463,6 +463,13 @@ const samples = [
     font-size: var(--step--1);
   }
 
+  /* Touch screens can't drop a file, so the hint goes; "Your photo" is the way in there. */
+  @media (hover: none) {
+    .gate__drop-hint {
+      display: none;
+    }
+  }
+
   .gate__eye {
     display: block;
     width: 100%;
