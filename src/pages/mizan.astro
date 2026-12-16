@@ -19,7 +19,7 @@ const lab = ui.mizanLab;
             <h1 class="page-title">{mizan.title}</h1>
             <p class="meta">{ui.mizan.meta}</p>
             {mizan.teamCredit && <p class="team dim">{mizan.teamCredit}</p>}
-            {/* Tablets and computers: the links sit here, under the title lines; phones keep them at the end. One copy is hidden, so each is read once. */}
+            {/* The links sit under the title lines on every screen (phones too, since 2026-12-16). */}
             {
               (mizan.codeUrl || mizan.liveAppUrl) && (
                 <ul class="links links--top">
@@ -31,14 +31,6 @@ const lab = ui.mizanLab;
             <ul class="bullets page-bullets">
               {mizan.bullets.map((b) => <li>{b}</li>)}
             </ul>
-            {
-              (mizan.codeUrl || mizan.liveAppUrl) && (
-                <ul class="links links--end">
-                  {mizan.liveAppUrl && <li><a href={mizan.liveAppUrl}>{ui.mizan.liveApp}</a></li>}
-                  {mizan.codeUrl && <li><a href={mizan.codeUrl}>{ui.mizan.code}</a></li>}
-                </ul>
-              )
-            }
           </div>
           {/* Wide screens: the project's figure (the same one as on /formal) beside the text; it leads to the demo. */}
           <figure class="case-head__fig">

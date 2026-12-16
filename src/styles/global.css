@@ -421,20 +421,9 @@ strong {
   }
 }
 
-/* The links row: under the title lines from 768px, at the end of the head on phones. */
+/* The links row: under the title lines on every screen. */
 .links--top {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .links--top {
-    display: flex;
-    margin-top: var(--space-5);
-  }
-
-  .links--end {
-    display: none;
-  }
+  margin-top: var(--space-5);
 }
 
 /* Tablets and computers: one rhythm for the lines under the title (event, team, role). */

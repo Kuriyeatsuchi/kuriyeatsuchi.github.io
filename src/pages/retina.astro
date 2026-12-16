@@ -23,7 +23,7 @@ const samples = [
             <a class="back" href={L('/projects')}>{ui.pages.allProjects}</a>
             <h1 class="page-title">{retina.title}</h1>
             <p class="meta">{retina.period}</p>
-            {/* Tablets and computers: the links sit here, under the title lines; phones keep them at the end. One copy is hidden, so each is read once. */}
+            {/* The links sit under the title lines on every screen (phones too, since 2026-12-16). */}
             {
               (retina.liveAppUrl || retina.repoUrl) && (
                 <ul class="links links--top">
@@ -94,14 +94,6 @@ const samples = [
             }
 
             <p class="block dim">{retina.disclaimer}</p>
-            {
-              (retina.liveAppUrl || retina.repoUrl) && (
-                <ul class="links links--end">
-                  {retina.liveAppUrl && <li><a href={retina.liveAppUrl}>{ui.retina.liveApp}</a></li>}
-                  {retina.repoUrl && <li><a href={retina.repoUrl}>{ui.retina.code}</a></li>}
-                </ul>
-              )
-            }
           </div>
           {/* Wide screens: the project's figure (the same one as on /formal) beside the text; it leads to the demo. */}
           <figure class="case-head__fig">

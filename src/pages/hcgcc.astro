@@ -33,7 +33,7 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
             <p class="result">{hcgcc.result}</p>
             <p class="team dim">{hcgcc.teamCredit}</p>
             {hcgcc.myRole && <p class="role">{hcgcc.myRole}</p>}
-            {/* Tablets and computers: the links sit here, under the title lines; phones keep them at the end. One copy is hidden, so each is read once. */}
+            {/* The links sit under the title lines on every screen (phones too, since 2026-12-16). */}
             {
               hcgcc.deckHref && (
                 <ul class="links links--top">
@@ -74,10 +74,6 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
                     <img src={slide.src} srcset={slide.srcset} sizes={slide.sizes} width={slide.width}
                       height={slide.height} alt={ui.hcgcc.slideAlt} loading="lazy" decoding="async" />
                   </a>
-                  <ul class="links links--end deck__links">
-                    <li><a href={hcgcc.deckHref}>{ui.hcgcc.openDeck}</a></li>
-                    <li><a href={hcgcc.deckHref} download>{ui.hcgcc.downloadDeck}</a></li>
-                  </ul>
                 </div>
               )
             }
@@ -234,9 +230,6 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
     height: auto;
   }
 
-  .deck__links {
-    margin-top: var(--space-4);
-  }
 
   .builder {
     display: grid;

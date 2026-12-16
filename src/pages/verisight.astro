@@ -23,7 +23,7 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
             <p class="meta">{ui.verisight.meta}</p>
             <p class="team dim">{verisight.teamCredit}</p>
             {verisight.myRole && <p class="role">{verisight.myRole}</p>}
-            {/* Tablets and computers: the links sit here, under the title lines; phones keep them at the end. One copy is hidden, so each is read once. */}
+            {/* The links sit under the title lines on every screen (phones too, since 2026-12-16). */}
             {
               (verisight.liveAppUrl || verisight.codeUrl) && (
                 <ul class="links links--top">
@@ -48,14 +48,6 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
               )
             }
             <p class="block dim">{verisight.workstationNote} {verisight.disclaimer}</p>
-            {
-              (verisight.liveAppUrl || verisight.codeUrl) && (
-                <ul class="links links--end">
-                  {verisight.liveAppUrl && <li><a href={verisight.liveAppUrl}>{ui.verisight.liveApp}</a></li>}
-                  {verisight.codeUrl && <li><a href={verisight.codeUrl}>{ui.verisight.code}</a></li>}
-                </ul>
-              )
-            }
           </div>
           {/* Wide screens: the project's figure (the same one as on /formal) beside the text; it leads to the demo. */}
           <figure class="case-head__fig">
