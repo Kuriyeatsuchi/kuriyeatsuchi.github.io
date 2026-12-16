@@ -199,17 +199,11 @@ strong {
 
 /* Sections */
 /* No full-width lines between sections: the background art runs through the page (Yousef, 2026-12-03). */
+/* Less space between sections than the token alone, so short blocks don't read as the end of the
+   page (computers 2026-12-14, phones too since 2026-12-16). */
 .section {
-  padding-block: var(--section-space);
+  padding-block: calc(var(--section-space) * 0.6);
   scroll-margin-top: var(--space-4);
-}
-
-/* Tablets and computers: less space between sections, so short blocks don't read as the end of
-   the page. Phones keep their spacing. */
-@media (min-width: 768px) {
-  .section {
-    padding-block: calc(var(--section-space) * 0.6);
-  }
 }
 
 /* Context line under a title (event, dates). Never above the headline. */
