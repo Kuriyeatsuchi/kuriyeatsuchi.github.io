@@ -222,21 +222,30 @@ const samples = [
       }
       const m = measure(px, fundus);
       const problems = judge(m, limits);
-      const rows: [string, string, string, boolean][] = [
-        [G.brightness, m.brightness.toFixed(0), `${limits.brightness[0]} ${G.to} ${limits.brightness[1]}`,
+      // Numbers sit in their own left-to-right spans, so on Arabic pages the cell itself still runs
+      // right to left: "45 إلى 150" reads in order and the column gap stays on the right side.
+      const mono = (text: string): HTMLSpanElement => {
+        const span = document.createElement('span');
+        span.className = 'mono';
+        span.textContent = text;
+        return span;
+      };
+      const rows: [string, string, (string | Node)[], boolean][] = [
+        [G.brightness, m.brightness.toFixed(0),
+          [mono(String(limits.brightness[0])), ' ', mono(G.to), ' ', mono(String(limits.brightness[1]))],
           m.brightness >= limits.brightness[0] && m.brightness <= limits.brightness[1]],
-        [G.contrastCheck, m.contrast.toFixed(2), `≥ ${limits.contrast.toFixed(2)}`, m.contrast >= limits.contrast],
-        [G.sharpness, m.sharpness.toFixed(2), `≥ ${limits.sharpness.toFixed(2)}`, m.sharpness >= limits.sharpness],
+        [G.contrastCheck, m.contrast.toFixed(2), [mono(`≥ ${limits.contrast.toFixed(2)}`)], m.contrast >= limits.contrast],
+        [G.sharpness, m.sharpness.toFixed(2), [mono(`≥ ${limits.sharpness.toFixed(2)}`)], m.sharpness >= limits.sharpness],
       ];
       $<HTMLElement>('[data-rows]').replaceChildren(
         ...rows.map(([name, value, allowed, ok]) => {
           const tr = document.createElement('tr');
-          for (const [i, text] of [name, value, allowed, ok ? G.pass : G.fail].entries()) {
+          const cells: (string | Node)[][] = [[name], [mono(value)], allowed, [ok ? G.pass : G.fail]];
+          for (const [i, parts] of cells.entries()) {
             const cell = document.createElement(i === 0 ? 'th' : 'td');
             if (i === 0) cell.setAttribute('scope', 'row');
-            if (i === 1 || i === 2) cell.className = 'mono';
             if (i === 3 && !ok) cell.className = 'fail';
-            cell.textContent = text;
+            cell.append(...parts);
             tr.append(cell);
           }
           return tr;
