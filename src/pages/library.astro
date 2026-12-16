@@ -590,8 +590,10 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
 
   .lib-row__meta {
     grid-column: 2;
+    min-width: 0;
     display: flex;
-    gap: var(--space-4);
+    flex-wrap: wrap; /* narrow phones: "View 4 certificates" moves under the type instead of off the screen */
+    gap: var(--space-1) var(--space-4);
     align-items: baseline;
     font-size: var(--step--1);
   }
