@@ -438,6 +438,32 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
     margin-inline-start: 4px;
   }
 
+  /* Phones: the filters stay on one row that scrolls sideways under the finger (the last one is
+     cut at the edge, which shows there is more), and the pinned bar is shorter, so it covers less
+     of the list (Yousef 2026-12-16). */
+  @media (max-width: 639px) {
+    .lib-bar__inner {
+      gap: var(--space-3);
+      padding-block: var(--space-3);
+    }
+
+    .lib-filters {
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .lib-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lib-filters button {
+      flex: none;
+      white-space: nowrap;
+    }
+  }
+
   /* ---------- list ---------- */
   .lib-list-section {
     padding-top: var(--space-5);
