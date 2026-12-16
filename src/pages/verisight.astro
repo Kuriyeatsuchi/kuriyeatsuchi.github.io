@@ -68,7 +68,7 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
           <canvas class="demo__image" width="256" height="256" data-vs-image role="img" aria-label={D.imageLabel}></canvas>
 
           <div class="demo__side">
-            <div class="row-buttons" role="group" aria-label={D.stagesLabel}>
+            <div class="row-buttons stage-buttons" role="group" aria-label={D.stagesLabel}>
               {stageKeys.map((k) => <button type="button" class="btn-line" data-vs-stage={k} aria-pressed={k === 'predict' ? 'true' : 'false'}>{D.stages[k]}</button>)}
             </div>
 
@@ -236,5 +236,19 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
 
   .demo__side > .row-buttons:last-child {
     margin-top: var(--space-6);
+  }
+
+  /* Phones: the three stages as one row of equal buttons, not two and one (Yousef 2026-12-16). */
+  @media (max-width: 479px) {
+    .stage-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .stage-buttons .btn-line {
+      justify-content: center;
+      padding-inline: var(--space-2);
+    }
   }
 </style>
