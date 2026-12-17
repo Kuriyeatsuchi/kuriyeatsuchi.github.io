@@ -1,5 +1,6 @@
 /**
- * One WebGL canvas fixed behind the home page that places the four project objects.
+ * One WebGL canvas behind the home page that places the four project objects. It is fixed on
+ * screen, except on phones, where it is part of the page so shapes scroll exactly with it.
  *
  * How it works, in plain English:
  * - The camera is set so one unit in the scene equals one CSS pixel on the plane z = 0,
@@ -208,12 +209,71 @@ export function mount(canvas: HTMLCanvasElement): void {
     if (nw === w && nh === h) return;
     w = nw;
     h = nh;
-    renderer.setSize(w, h, true);
-    camera.aspect = w / h;
-    camera.position.set(0, 0, h / 2 / Math.tan((FOV * Math.PI) / 360));
-    camera.far = camera.position.z * 4;
-    camera.updateProjectionMatrix();
+    fitCanvas(true);
   };
+
+  // Phones (touch, below 768px): the shapes only ever sit in slots that scroll with the page, but
+  // a phone scrolls the page before any script runs, so a canvas fixed on screen and redrawn each
+  // frame trails the page slightly and catches up when scrolling stops. So on phones the canvas is
+  // part of the page instead: a band about three screens tall inside <main>, which the browser
+  // scrolls together with the text. Each frame draws the shapes at their place in the page (slot
+  // position on screen + scroll), so they stay exactly on their slots whatever the scroll timing.
+  // The band moves on (one frame, drawn at its new place) only when the screen nears its edge.
+  // The camera stays at the middle of the screen, so shapes look exactly as on the fixed canvas.
+  const main = canvas.closest<HTMLElement>('main') ?? document.body;
+  let banded = false;
+  let bandTop = 0; // in page pixels
+  let bandH = 0;
+  function fitCanvas(force: boolean): void {
+    const z = h / 2 / Math.tan((FOV * Math.PI) / 360);
+    const useBand = touchScreen && w < 768;
+    if (!useBand) {
+      if (banded || force) {
+        banded = false;
+        canvas.style.position = '';
+        canvas.style.top = '';
+        renderer.setSize(w, h, true);
+        camera.clearViewOffset();
+        camera.fov = FOV;
+        camera.aspect = w / h;
+        camera.position.set(0, 0, z);
+        camera.far = z * 4;
+        camera.updateProjectionMatrix();
+      }
+      return;
+    }
+    const sy = window.scrollY;
+    const mr = main.getBoundingClientRect();
+    const mainTop = mr.top + sy;
+    const mainBottom = mr.bottom + sy;
+    const ch = Math.max(1, Math.round(Math.min(h * 3, mainBottom - mainTop)));
+    const lo = mainTop;
+    const hi = mainBottom - ch;
+    // Move the band only when the screen comes within half a screen of an edge it can still pass.
+    const roomAbove = sy - bandTop;
+    const roomBelow = bandTop + bandH - (sy + h);
+    const stale =
+      !banded || force || ch !== bandH || (roomAbove < h / 2 && bandTop > lo + 1) || (roomBelow < h / 2 && bandTop < hi - 1) || roomAbove < 0 || roomBelow < 0;
+    if (stale) {
+      bandTop = clamp(sy - (ch - h) / 2, lo, Math.max(lo, hi));
+      if (!banded || ch !== bandH || force) {
+        renderer.setSize(w, ch, true);
+        bandH = ch;
+      }
+      banded = true;
+      canvas.style.position = 'absolute';
+      canvas.style.top = `${bandTop - mainTop}px`;
+    }
+    // Camera at the middle of the screen; the band is an off-centre window of a taller view.
+    const centre = sy + h / 2 - bandTop; // screen middle, in band pixels
+    const full = 2 * Math.max(centre, bandH - centre, 1);
+    camera.fov = (2 * Math.atan(full / 2 / z) * 180) / Math.PI;
+    camera.aspect = w / full;
+    camera.position.set(0, 0, z);
+    camera.far = z * 4;
+    camera.setViewOffset(w, full, 0, full / 2 - centre, w, bandH);
+    camera.updateProjectionMatrix();
+  }
   resize();
 
   let clock = 0; // seconds since mount
@@ -685,7 +745,10 @@ export function mount(canvas: HTMLCanvasElement): void {
       b.radius = (size / 2) * 0.82 * b.zoom;
       b.x = x;
       b.y = y;
-      b.visible = size > 4 && y + b.radius > -40 && y - b.radius < h + 40 && x + b.radius > -40 && x - b.radius < w + 40;
+      // Phones (canvas part of the page): also draw shapes up to a screen off the top or bottom,
+      // so a fast flick never shows an empty slot before the next frame.
+      const offY = banded ? h : 40;
+      b.visible = size > 4 && y + b.radius > -offY && y - b.radius < h + offY && x + b.radius > -40 && x - b.radius < w + 40;
       g.visible = b.visible;
       if (!b.visible) continue;
       anyVisible = true;
@@ -774,6 +837,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     frameNo++;
     const keepGoing = place(dt);
     for (const b of bodies) b.obj.update(reduced ? 1 : dt, time, hovered === b.key || b.pressed);
+    fitCanvas(false);
     renderer.render(scene, camera);
     if (keepGoing && document.visibilityState === 'visible') raf = requestAnimationFrame(frame);
   };
