@@ -77,6 +77,8 @@ interface Body {
   y: number;
   radius: number;
   visible: boolean;
+  /** On screen (40px margin); `visible` can reach a screen further on phones. */
+  onScreen: boolean;
   opacity: number;
   overText: boolean;
   design: number;
@@ -167,6 +169,7 @@ export function mount(canvas: HTMLCanvasElement): void {
       y: 0,
       radius: 0,
       visible: false,
+      onScreen: false,
       opacity: 1,
       overText: false,
       design: 0,
@@ -749,6 +752,7 @@ export function mount(canvas: HTMLCanvasElement): void {
       // so a fast flick never shows an empty slot before the next frame.
       const offY = banded ? h : 40;
       b.visible = size > 4 && y + b.radius > -offY && y - b.radius < h + offY && x + b.radius > -40 && x - b.radius < w + 40;
+      b.onScreen = b.visible && y + b.radius > -40 && y - b.radius < h + 40;
       g.visible = b.visible;
       if (!b.visible) continue;
       anyVisible = true;
@@ -811,7 +815,7 @@ export function mount(canvas: HTMLCanvasElement): void {
       doneBtn.style.top = `${Math.min(window.innerHeight - 64, mainPlace.bottom + 36)}px`; // the visible height, not the canvas
     }
     // The result panel is fixed on screen: once the eye scrolls away, don't leave it over the text.
-    if (panel && !panel.hidden && !eyeBody.visible) panel.hidden = true;
+    if (panel && !panel.hidden && !eyeBody.onScreen) panel.hidden = true;
     if (returning && !busy) returning = false;
     return anyVisible && (busy || !reduced);
   };
@@ -861,7 +865,7 @@ export function mount(canvas: HTMLCanvasElement): void {
   const G = ui.retinaGate;
   const panel = document.querySelector<HTMLElement>('[data-eye-result]');
   const eyeBody = bodies.find((b) => b.key === 'retina') as Body;
-  const overEye = (x: number, y: number): boolean => eyeBody.visible && Math.hypot(x - eyeBody.x, y - eyeBody.y) < eyeBody.radius * 1.25;
+  const overEye = (x: number, y: number): boolean => eyeBody.onScreen && Math.hypot(x - eyeBody.x, y - eyeBody.y) < eyeBody.radius * 1.25;
   const SAMPLE = 'text/x-eye-sample';
   const hasPayload = (e: DragEvent): boolean =>
     !!e.dataTransfer && Array.from(e.dataTransfer.types).some((t) => t === 'Files' || t === SAMPLE);
@@ -959,7 +963,7 @@ export function mount(canvas: HTMLCanvasElement): void {
         return;
       }
     }
-    if (!from || reduced || !eyeBody.visible) return check();
+    if (!from || reduced || !eyeBody.onScreen) return check();
     const a = from.getBoundingClientRect();
     const ghost = from.cloneNode() as HTMLImageElement;
     Object.assign(ghost.style, {
