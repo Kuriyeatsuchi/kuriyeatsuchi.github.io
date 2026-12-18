@@ -895,6 +895,13 @@ export function mount(canvas: HTMLCanvasElement): void {
     if (!panel || panel.hidden) return;
     const pw = panel.offsetWidth;
     const ph = panel.offsetHeight;
+    if (isNarrow()) {
+      // Phones: no room beside the eye, so the panel sits under it and moves with the page,
+      // keeping the eye's reaction (and the small shapes) in view.
+      panel.style.left = `${Math.round((w - pw) / 2)}px`;
+      panel.style.top = `${Math.round(y + r + 8)}px`;
+      return;
+    }
     const left = x + r + 20 + pw < w - 12 ? x + r + 20 : Math.max(12, x - r - 20 - pw);
     panel.style.left = `${left}px`;
     panel.style.top = `${clamp(y - ph / 2, 72, Math.max(72, window.innerHeight - ph - 12))}px`;

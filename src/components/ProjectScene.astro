@@ -114,6 +114,13 @@ const { ui } = content(lang);
     background: #000;
   }
 
+  /* Phones: the eye itself shows the photo's effect, so the panel skips its copy of the photo. */
+  @media (max-width: 767px) {
+    .eye-result canvas {
+      display: none;
+    }
+  }
+
   .eye-result__verdict {
     margin-top: var(--space-3);
     font-family: var(--font-heading);
