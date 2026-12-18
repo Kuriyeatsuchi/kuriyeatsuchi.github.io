@@ -133,7 +133,7 @@ story = [
         "Built a retinal image preprocessing pipeline for a medical imaging machine learning project",
     ]),
     *entry("<b>Informatics Olympiad Training Program</b>, Mawhiba", "Nov 2024 to Nov 2026", [
-        "385 certified hours of training in algorithms, data structures and C++ toward IOI and APIO team selection, including camps "
+        "470+ certified hours of training in algorithms, data structures and C++ toward IOI and APIO team selection, including camps "
         "at Tuwaiq Academy and KAUST",
     ]),
     *entry("<b>Program for Elite Universities (Preparation for Tamayuz)</b>, Mawhiba", "Apr 2026 to May 2026", [

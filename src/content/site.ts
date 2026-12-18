@@ -378,7 +378,7 @@ export const training: readonly TrainingItem[] = [
     name: 'Mawhiba Informatics Olympiad Training Program',
     dates: 'Nov 2024 – Nov 2026',
     detail:
-      '385 certified hours of training in algorithms, data structures and C++ at camps at Tuwaiq Academy and KAUST, toward IOI and APIO team selection.',
+      '470+ certified hours of training in algorithms, data structures and C++ at camps at Tuwaiq Academy and KAUST, toward IOI and APIO team selection.',
   },
   { name: 'KAUST AI Summer Program', dates: 'Jul 2026', detail: '60 training hours.' },
   {
