@@ -423,6 +423,16 @@ export function mount(canvas: HTMLCanvasElement): void {
     wake();
   };
   doneBtn?.addEventListener('click', exitFocus);
+  // Phones: the tap that leaves focus mode must not also press the link that the faded page
+  // shows under the finger (the browser sends its click after focus mode has ended).
+  const eatNextClick = (): void => {
+    const stop = (ev: Event): void => {
+      ev.preventDefault();
+      ev.stopPropagation();
+    };
+    window.addEventListener('click', stop, { capture: true, once: true });
+    window.setTimeout(() => window.removeEventListener('click', stop, true), 1000);
+  };
 
   let tap: { x: number; y: number; t: number; id: number } | null = null;
   let click: { x: number; y: number; t: number; id: number } | null = null; // computers
@@ -478,7 +488,10 @@ export function mount(canvas: HTMLCanvasElement): void {
       if (moved > 10 || performance.now() - t0.t > 500) return; // a drag or a long press
       const b = touchHit(e.clientX, e.clientY);
       if (!b) {
-        if (!eyeFocus()) exitFocus(); // way out 1: tap anywhere else (not for the eye)
+        if (!eyeFocus() && focus) {
+          eatNextClick();
+          exitFocus(); // way out 1: tap anywhere else (not for the eye)
+        }
         return;
       }
       if (role[b.key] !== 'main') swapIn(b.key);
@@ -499,7 +512,10 @@ export function mount(canvas: HTMLCanvasElement): void {
         if (!focus) return; // outside focus mode, shapes never block scrolling
         const b = touchHit(t.clientX, t.clientY);
         if (b || eyeFocus()) e.preventDefault(); // the eye watches the finger instead
-        else exitFocus();
+        else {
+          eatNextClick();
+          exitFocus();
+        }
         return;
       }
       if (hit(t.clientX, t.clientY)) e.preventDefault();
