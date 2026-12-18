@@ -48,7 +48,6 @@ const fibres = Array.from({ length: 150 }, () => {
     <div class="container">
       <div class="not-found__grid wide">
         <div>
-          <p class="not-found__code" aria-hidden="true">404</p>
           <h1 class="not-found__title">{ui.notFound.heading}</h1>
           <p class="not-found__body dim">{ui.notFound.body}</p>
           <a class="btn btn-primary not-found__home" href={L('/')}>{ui.notFound.home}</a>
@@ -162,13 +161,6 @@ const fibres = Array.from({ length: 150 }, () => {
     .not-found__grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
-  }
-
-  .not-found__code {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    color: var(--text-dim);
-    font-size: var(--step-1);
   }
 
   .not-found__title {
