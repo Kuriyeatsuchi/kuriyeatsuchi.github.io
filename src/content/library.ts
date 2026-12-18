@@ -159,7 +159,7 @@ export const library: readonly LibraryEntry[] = [
     "year": 2026,
     "sort": "2026-06",
     "title": "National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics",
-    "detail": "Finals, Informatics 2; qualified for the first NSMO finals elite camp",
+    "detail": "Passed the Cities and Governorates, Education Departments and National Teams rounds; finals, Informatics 2; qualified for the first NSMO finals elite camp",
     "issuer": "Mawhiba; Makkah Region Education",
     "files": [
       {
@@ -171,6 +171,30 @@ export const library: readonly LibraryEntry[] = [
       {
         "src": "/library/nsmo-2026-2.webp",
         "thumb": "/library/nsmo-2026-2-thumb.webp",
+        "width": 1600,
+        "height": 1127
+      },
+      {
+        "src": "/library/nsmo-2026-3.webp",
+        "thumb": "/library/nsmo-2026-3-thumb.webp",
+        "width": 1600,
+        "height": 1125
+      },
+      {
+        "src": "/library/nsmo-2026-4.webp",
+        "thumb": "/library/nsmo-2026-4-thumb.webp",
+        "width": 1600,
+        "height": 1125
+      },
+      {
+        "src": "/library/nsmo-2026-5.webp",
+        "thumb": "/library/nsmo-2026-5-thumb.webp",
+        "width": 1600,
+        "height": 1127
+      },
+      {
+        "src": "/library/nsmo-2026-6.webp",
+        "thumb": "/library/nsmo-2026-6-thumb.webp",
         "width": 1600,
         "height": 1088
       }
@@ -242,17 +266,17 @@ export const library: readonly LibraryEntry[] = [
   {
     "slug": "kangaroo",
     "category": "competition",
-    "year": 2025,
-    "sort": "2025-01",
+    "year": 2026,
+    "sort": "2026-01",
     "title": "Kangaroo Mathematics Competition",
-    "detail": "Participated in 2021, 2022 and 2025",
+    "detail": "Participated in 2020, 2021, 2022, 2025 and 2026",
     "issuer": "Mawhiba",
     "files": [
       {
         "src": "/library/kangaroo-1.webp",
         "thumb": "/library/kangaroo-1-thumb.webp",
-        "width": 1240,
-        "height": 1365
+        "width": 1600,
+        "height": 1126
       },
       {
         "src": "/library/kangaroo-2.webp",
@@ -265,6 +289,35 @@ export const library: readonly LibraryEntry[] = [
         "thumb": "/library/kangaroo-3-thumb.webp",
         "width": 1240,
         "height": 1365
+      },
+      {
+        "src": "/library/kangaroo-4.webp",
+        "thumb": "/library/kangaroo-4-thumb.webp",
+        "width": 1240,
+        "height": 1365
+      },
+      {
+        "src": "/library/kangaroo-5.webp",
+        "thumb": "/library/kangaroo-5-thumb.webp",
+        "width": 1600,
+        "height": 1126
+      }
+    ]
+  },
+  {
+    "slug": "mawhoob-2023",
+    "category": "competition",
+    "year": 2023,
+    "sort": "2023-01",
+    "title": "Mawhoob Competition 2023",
+    "detail": "Participation",
+    "issuer": "Mawhiba",
+    "files": [
+      {
+        "src": "/library/mawhoob-2023-1.webp",
+        "thumb": "/library/mawhoob-2023-1-thumb.webp",
+        "width": 1600,
+        "height": 1126
       }
     ]
   },
@@ -388,6 +441,23 @@ export const library: readonly LibraryEntry[] = [
     ]
   },
   {
+    "slug": "elite-camp-2026",
+    "category": "program",
+    "year": 2026,
+    "sort": "2026-08",
+    "title": "Elite Camp 2026",
+    "detail": "International Olympiads bootcamp in Informatics, 74 hours",
+    "issuer": "Mawhiba",
+    "files": [
+      {
+        "src": "/library/elite-camp-2026-1.webp",
+        "thumb": "/library/elite-camp-2026-1-thumb.webp",
+        "width": 1600,
+        "height": 1127
+      }
+    ]
+  },
+  {
     "slug": "elite-camp-2025",
     "category": "program",
     "year": 2025,
@@ -469,6 +539,23 @@ export const library: readonly LibraryEntry[] = [
         "thumb": "/library/sdaia-athka-2024-1-thumb.webp",
         "width": 1600,
         "height": 1130
+      }
+    ]
+  },
+  {
+    "slug": "athka-training-2024",
+    "category": "program",
+    "year": 2024,
+    "sort": "2024-04",
+    "title": "ATHKA remote training",
+    "detail": "30 training hours, 5 March – 21 April 2024",
+    "issuer": "Mawhiba with SDAIA and the Ministry of Education",
+    "files": [
+      {
+        "src": "/library/athka-training-2024-1.webp",
+        "thumb": "/library/athka-training-2024-1-thumb.webp",
+        "width": 1600,
+        "height": 1114
       }
     ]
   },
