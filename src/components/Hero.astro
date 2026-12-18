@@ -253,10 +253,10 @@ const { identity, proofChips, ui } = content(lang);
     }
   }
 
-  /* The tagline says what Yousef does, so it sits right under the name and is
-     nearly as large; the name is kept a step smaller than other page titles. */
+  /* The tagline says what Yousef does, so it sits right under the name. On computers the name
+     is as large as other page titles (68px, review 2026-12-18); phones keep their size. */
   .hero__name {
-    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    font-size: clamp(2.25rem, 6vw, 4.25rem);
     letter-spacing: -0.02em;
   }
 
