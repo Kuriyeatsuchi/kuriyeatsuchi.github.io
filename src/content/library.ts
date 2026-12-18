@@ -118,7 +118,7 @@ export const library: readonly LibraryEntry[] = [
     "category": "award",
     "year": 2020,
     "sort": "2020-01",
-    "title": "World Robot Olympiad 2020: 5th place, Makkah Region",
+    "title": "World Robot Olympiad 2020: 5th place in Saudi Arabia",
     "detail": "Regular category, team Robo Fakieh (elementary school)",
     "issuer": "Makkah Region Education; Abdulrahman Fakieh Model Schools",
     "files": [

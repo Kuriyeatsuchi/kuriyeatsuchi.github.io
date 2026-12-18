@@ -30,7 +30,7 @@ E = [
   ('spring-camp-2025', 'award', 2025, '2025-04', 'Mawhiba Informatics Spring Training Camp 2025: Bronze Medal',
    'International Olympiads bootcamp in Informatics (computer science), 54 hours',
    'Mawhiba', ['1 Awards and Honors/2025 Mawhiba Spring Camp - Bronze Medal, 54 hours.pdf']),
-  ('wro-2020', 'award', 2020, '2020-01', 'World Robot Olympiad 2020: 5th place, Makkah Region',
+  ('wro-2020', 'award', 2020, '2020-01', 'World Robot Olympiad 2020: 5th place in Saudi Arabia',
    'Regular category, team Robo Fakieh (elementary school)',
    'Makkah Region Education; Abdulrahman Fakieh Model Schools',
    ['1 Awards and Honors/2020 WRO - 1 Fifth place, Makkah Education.jpg', '1 Awards and Honors/2020 WRO - 2 School thanks, fifth place.jpg']),
