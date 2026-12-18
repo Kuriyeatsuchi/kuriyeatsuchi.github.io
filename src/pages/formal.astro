@@ -221,6 +221,11 @@ const figureAlt: Record<string, string> = {
     text-underline-offset: 0.2em;
   }
 
+  /* The same hover as every other page (the rule above would otherwise cancel it). */
+  .formal a:hover {
+    text-decoration-thickness: 2px;
+  }
+
   .formal section {
     margin-top: var(--space-8);
   }
