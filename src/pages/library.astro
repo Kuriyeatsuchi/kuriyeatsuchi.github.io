@@ -208,6 +208,9 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
       $<HTMLElement>('[data-viewer-issuer]').textContent = e.issuer;
       $<HTMLElement>('[data-viewer-year]').textContent = e.year === null ? L.undated : String(e.year);
       $<HTMLAnchorElement>('[data-viewer-full]').href = f.src;
+      // The page buttons are rebuilt below; if one had focus, give focus back afterwards so it
+      // doesn't fall out of the open viewer (and arrow keys keep working).
+      const hadFocus = pages.contains(document.activeElement);
       pages.replaceChildren(
         ...(e.files.length > 1
           ? e.files.map((file, i) => {
@@ -228,6 +231,7 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
             })
           : []),
       );
+      if (hadFocus) (pages.children[page] as HTMLElement | undefined ?? $<HTMLButtonElement>('[data-viewer-next]')).focus();
       history.replaceState(null, '', `#${e.slug}`);
       // Phones: each certificate starts at the top of the scrolling column.
       dialog.querySelector('.viewer__inner')?.scrollTo(0, 0);
