@@ -274,9 +274,12 @@ const shades = ['var(--text)', 'var(--shade-2)', 'var(--shade-3)'];
     font-weight: 600;
   }
 
-  .builder__toggle:hover .builder__name {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+  /* Only where there is a mouse: on touch screens a tapped part would keep the underline. */
+  @media (hover: hover) {
+    .builder__toggle:hover .builder__name {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
   }
 
   .builder__total {
