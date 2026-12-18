@@ -75,7 +75,7 @@ E = [
   ('young-researcher', 'competition', None, '0000', 'Young Researcher initiative',
    'Participation (elementary school)', 'Abdulrahman Fakieh Model Schools', ['Competitions/Young Researcher.jpg']),
   # ---------------- Programs ----------------
-  ('tamayuz-2026', 'program', 2026, '2026-10', 'Mawhiba Program for Elite Universities (Preparation for Tamayuz)',
+  ('tamayuz-2026', 'program', 2026, '2026-05', 'Mawhiba Program for Elite Universities (Preparation for Tamayuz)',
    '56 hours, 2026', 'Mawhiba', ['Programs/Tamayuz Prep 2026.pdf']),
   ('kaust-ai-2026', 'program', 2026, '2026-07', 'KAUST AI Summer Program 2026',
    '60 training hours, 14–30 July 2026', 'KAUST and the Ministry of Education', ['Programs/KAUST AI 2026.jpeg']),

@@ -410,7 +410,7 @@ export const library: readonly LibraryEntry[] = [
     "slug": "tamayuz-2026",
     "category": "program",
     "year": 2026,
-    "sort": "2026-10",
+    "sort": "2026-05",
     "title": "Mawhiba Program for Elite Universities (Preparation for Tamayuz)",
     "detail": "56 hours, 2026",
     "issuer": "Mawhiba",
