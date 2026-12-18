@@ -267,6 +267,16 @@ const samples = [
       if (seq !== loadSeq) return; // a newer photo was picked while this one loaded
       const warn = $<HTMLElement>('[data-warn]');
       if (!result) {
+        // Nothing of the previous photo stays: its picture, numbers and verdict would read as if
+        // they were about this file.
+        fundus = null;
+        ctx?.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+        $<HTMLElement>('[data-rows]').replaceChildren();
+        $<HTMLElement>('[data-hash]').textContent = '·';
+        $<HTMLElement>('[data-dup]').textContent = '';
+        $<HTMLElement>('[data-verdict]').textContent = '';
+        for (const b of sourceButtons) b.setAttribute('aria-pressed', 'false');
+        uploadLabel.toggleAttribute('data-active', pressed === uploadLabel);
         warn.textContent = G.unreadable;
         warn.hidden = false;
         return;
