@@ -444,7 +444,8 @@ export function mount(canvas: HTMLCanvasElement): void {
     (e) => {
       if (e.button !== 0) return;
       if (!isNarrow()) click = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
-      if (e.pointerType !== 'mouse' && isNarrow()) {
+      // Narrow windows use the phone layout, so a mouse click works there like a tap.
+      if (isNarrow()) {
         if (e.target instanceof Element && e.target.closest(INTERACTIVE)) return;
         tap = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
         const b = touchHit(e.clientX, e.clientY);
