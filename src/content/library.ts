@@ -446,7 +446,7 @@ export const library: readonly LibraryEntry[] = [
     "year": 2026,
     "sort": "2026-08",
     "title": "Elite Camp 2026",
-    "detail": "International Olympiads bootcamp in Informatics, 74 hours",
+    "detail": "First Elite Camp after the NSMO finals; International Olympiads bootcamp in Informatics, 74 hours",
     "issuer": "Mawhiba",
     "files": [
       {

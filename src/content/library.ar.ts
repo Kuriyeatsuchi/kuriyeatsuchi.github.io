@@ -102,7 +102,7 @@ export const libraryAr: Readonly<Record<string, { title: string; detail: string;
   },
   'elite-camp-2026': {
     title: 'ملتقى النخبة 2026',
-    detail: 'ملتقى مؤهل للأولمبيادات الدولية في المعلوماتية، 74 ساعة',
+    detail: 'ملتقى النخبة الأول بعد نهائيات نسمو؛ ملتقى مؤهل للأولمبيادات الدولية في المعلوماتية، 74 ساعة',
     issuer: 'موهبة',
   },
   'athka-training-2024': {
