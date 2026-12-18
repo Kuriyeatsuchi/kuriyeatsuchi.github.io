@@ -499,6 +499,18 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     color: var(--text);
   }
 
+  /* The Board fills in after the page loads. Its space is reserved from the start, so the footer
+     doesn't jump down (loaded, the Board is always taller than this, so nothing changes then), and
+     the gaps between its still-empty sections stay inside it instead of pushing it down. */
+  [data-layout='board'] {
+    display: flow-root;
+    min-height: 100svh;
+  }
+
+  [data-layout='board'][hidden] {
+    display: none;
+  }
+
   .st-solved-label {
     margin-top: var(--space-4);
   }
