@@ -542,6 +542,13 @@ const samples = [
     text-underline-offset: 0.2em;
   }
 
+  /* Looks like a link, so it reacts like one (only where there is a mouse, so it can't stick after a tap). */
+  @media (hover: hover) {
+    .gate__reset:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
   .gate__table {
     width: 100%;
     border-collapse: collapse;
