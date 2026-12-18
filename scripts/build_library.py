@@ -30,7 +30,7 @@ E = [
   ('spring-camp-2025', 'award', 2025, '2025-04', 'Mawhiba Informatics Spring Training Camp 2025: Bronze Medal',
    'International Olympiads bootcamp in Informatics (computer science), 54 hours',
    'Mawhiba', ['Awards/Spring Camp 2025 Bronze.pdf']),
-  ('wro-2020', 'award', 2020, '2020-01', 'World Robot Olympiad 2020: 5th place in Saudi Arabia',
+  ('wro-2020', 'award', 2020, '2020-01', 'World Robot Olympiad 2020: 5th Place in Saudi Arabia',
    'Regular category, team Robo Fakieh (elementary school)',
    'Makkah Region Education; Abdulrahman Fakieh Model Schools',
    ['Awards/WRO 2020 5th Place.jpg', 'School/WRO 2020 School Thanks.jpg']),
@@ -39,7 +39,7 @@ E = [
    'Team project (Mizan), 14–15 November 2026', 'NASA Space Apps Challenge', ['Competitions/NASA Space Apps 2026.pdf']),
   ('nsmo-2026', 'competition', 2026, '2026-06', 'National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics',
    'Passed the Cities and Governorates, Education Departments and National Teams rounds; finals, Informatics 2; '
-   'qualified for the first NSMO finals elite camp',
+   'qualified for Mawhiba\'s First Elite Camp',
    'Mawhiba; Makkah Region Education',
    ['Competitions/NSMO 2026/NSMO Finalist.jpeg', 'Competitions/NSMO 2026/Round 1.pdf',
     'Competitions/NSMO 2026/Round 2.pdf', 'Competitions/NSMO 2026/Round 3.pdf',

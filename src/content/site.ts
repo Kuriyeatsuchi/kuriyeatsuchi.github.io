@@ -196,7 +196,7 @@ export const hcgcc: Hcgcc = {
   competitionShort: 'HCGCC 2026',
   // LinkedIn (Yousef, 2026-12-14): top 10 of one of five regions, i.e. one of the 50 regional finalists.
   // Certificate wording (2026-12-14): Regional Qualifier, Top 10, Middle East, Africa & Russia.
-  result: 'Regional Qualifier, top\u00a010 in the Middle East, Africa & Russia', // no-break space keeps "top 10" together
+  result: 'Regional Qualifier, Top\u00a010 in the Middle East, Africa & Russia', // no-break space keeps "Top 10" together
   teamCredit:
     'Team Fortune: Abdulaziz Alsaghyir, Yousef Alsharif, Abdullah Alruwais, Ahmad Alhussain',
   theCase: "Duolingo's daily users grew 23% but bookings grew only 8%.",

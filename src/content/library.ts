@@ -118,7 +118,7 @@ export const library: readonly LibraryEntry[] = [
     "category": "award",
     "year": 2020,
     "sort": "2020-01",
-    "title": "World Robot Olympiad 2020: 5th place in Saudi Arabia",
+    "title": "World Robot Olympiad 2020: 5th Place in Saudi Arabia",
     "detail": "Regular category, team Robo Fakieh (elementary school)",
     "issuer": "Makkah Region Education; Abdulrahman Fakieh Model Schools",
     "files": [
@@ -159,7 +159,7 @@ export const library: readonly LibraryEntry[] = [
     "year": 2026,
     "sort": "2026-06",
     "title": "National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics",
-    "detail": "Passed the Cities and Governorates, Education Departments and National Teams rounds; finals, Informatics 2; qualified for the first NSMO finals elite camp",
+    "detail": "Passed the Cities and Governorates, Education Departments and National Teams rounds; finals, Informatics 2; qualified for Mawhiba's First Elite Camp",
     "issuer": "Mawhiba; Makkah Region Education",
     "files": [
       {

@@ -50,7 +50,7 @@ def section(label):
 
 
 def entry(left, right="", bullets=()):
-    dw = stringWidth(right, "Times-Roman", 10) + 8  # the date column is just as wide as the date
+    dw = stringWidth(right, "Times-Roman", 10) + 4  # the date column is just as wide as the date
     row = Table([[Paragraph(left, title), Paragraph(right, date)]], colWidths=[WIDTH - dw, dw])
     row.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                              ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5),
@@ -89,7 +89,7 @@ story = [
     *entry("<b>National Math and Science Olympiad (NSMO)</b>: Finalist, Informatics", "Jun 2026", [
         "One of 108 Informatics 2 finalists from 85,000+ students; qualified for Mawhiba's First Elite Camp",
     ]),
-    *entry("<b>Harvard Crimson Global Case Competition 2026</b>: Regional Qualifier, top 10 (Middle East, Africa, Russia)",
+    *entry("<b>Harvard Crimson Global Case Competition 2026</b>: Regional Qualifier, Top 10 (Middle East, Africa, Russia)",
            "Nov 2026"),
     *entry("<b>Mawhiba Informatics Spring Training Camp 2025</b>: Bronze Medal, internal contest", "Apr 2025"),
     *entry("<b>Bebras Informatics Challenge 2025</b>: Bronze Medal (national, 61,000+ participants)", "Jan 2026"),
