@@ -215,7 +215,8 @@ export function startStatus(): void {
   /* --------------------------------- Board --------------------------------- */
 
   const boardOverview = (g: Loaded<GithubData> | null, c: Loaded<CodeforcesData> | null, p: Loaded<Presence> | null): Node => {
-    const lastG = g?.data.lastActive ?? null;
+    // Without the activity events, the newest PR date is not the last activity: leave it out.
+    const lastG = g && !g.partial ? g.data.lastActive : null;
     const lastC = c?.data.times[0] ?? null;
     // Online / Away / Offline comes from the laptop's check-ins (GitHub and Codeforces can't say).
     const fresh = p !== null && Date.now() - p.data.seen < ONLINE_WITHIN;
@@ -244,7 +245,8 @@ export function startStatus(): void {
         { class: 'st-activity' },
         h('p', { class: 'small dim st-activity-title' }, fill(S.activity, { n: DAYS })),
         h('span', { class: 'st-row-label small' }, S.github),
-        g ? strip(g.data.times, g.data.coveredFrom, S.github) : h('span', { class: 'dim small' }, '—'),
+        // Without the activity events, empty days are unknown, not quiet.
+        g ? strip(g.data.times, g.partial ? Infinity : g.data.coveredFrom, S.github) : h('span', { class: 'dim small' }, '—'),
         h('span', { class: 'st-row-label small' }, S.codeforces),
         c ? strip(c.data.times, null, S.codeforces) : h('span', { class: 'dim small' }, '—'),
         h('span', {}),
@@ -408,7 +410,8 @@ export function startStatus(): void {
         return;
       }
       const oldest = Math.min(...got.map((x) => x.at));
-      updatedLine.textContent = fill(got.some((x) => x.stale) ? S.stale : S.updated, { t: ago(oldest) });
+      const label = got.some((x) => x.stale) ? S.stale : g?.partial ? S.partial : S.updated;
+      updatedLine.textContent = fill(label, { t: ago(oldest) });
     });
   }
 

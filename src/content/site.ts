@@ -657,6 +657,8 @@ export const ui = {
     loading: 'Live stats (loading…)',
     updated: 'Live stats (updated {t})', // Yousef's wording, 2026-12-04
     stale: 'Live stats (saved copy from {t})',
+    // PROPOSED (2026-12-18): when GitHub sends the PRs but not the recent activity.
+    partial: "Live stats (updated {t}; GitHub's recent activity didn't load)",
     failed: "Couldn't reach {site} just now.",
     retry: 'Try again',
     refresh: 'Refresh',

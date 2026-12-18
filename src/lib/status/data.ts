@@ -82,6 +82,8 @@ export interface Loaded<T> {
   at: number;
   /** True when the fetch failed and this is the saved copy. */
   stale: boolean;
+  /** True when only part of it loaded (GitHub: the activity events failed; PRs and repos are live). */
+  partial?: boolean;
 }
 
 const MAX_AGE = 5 * 60 * 1000;
@@ -133,7 +135,7 @@ async function cached<T>(key: string, force: boolean, load: () => Promise<T>, ma
     return { data, at, stale: false };
   } catch (err) {
     if (saved) return { data: saved.data, at: saved.at, stale: true };
-    return err instanceof PartialData ? { data: err.data as T, at: Date.now(), stale: false } : null;
+    return err instanceof PartialData ? { data: err.data as T, at: Date.now(), stale: false, partial: true } : null;
   }
 }
 
