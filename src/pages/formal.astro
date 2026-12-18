@@ -409,6 +409,13 @@ const figureAlt: Record<string, string> = {
     gap: var(--space-4);
   }
 
+  /* Same gap as the projects above, so all text starts on one line and long dates get room. */
+  @media (min-width: 560px) {
+    .formal__dated > li {
+      gap: var(--space-6);
+    }
+  }
+
   .formal__dated > li + li {
     margin-top: var(--space-4);
   }
