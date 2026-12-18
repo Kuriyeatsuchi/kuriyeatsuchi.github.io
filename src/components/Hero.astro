@@ -149,6 +149,14 @@ const { identity, proofChips, ui } = content(lang);
     aspect-ratio: 1;
   }
 
+  /* No WebGL in this browser: no shapes, so no empty space and no hints about them. The example
+     photos stay, as links to the quality gate on /retina. */
+  :global(html[data-no3d]) .hero__slots,
+  :global(html[data-no3d]) .hero__drop,
+  :global(html[data-no3d]) .hero__shapes-hint {
+    display: none;
+  }
+
   .slot--retina {
     left: 50%;
     top: 50%;

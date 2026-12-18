@@ -137,7 +137,9 @@ export function mount(canvas: HTMLCanvasElement): void {
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   } catch {
-    return; // No WebGL: the slots simply stay empty.
+    // No WebGL: the hero hides its empty shape area and the hints about the eye and the shapes.
+    document.documentElement.dataset.no3d = '';
+    return;
   }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);

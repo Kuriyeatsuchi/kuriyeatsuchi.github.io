@@ -85,6 +85,11 @@ const { projectPages, ui } = content(lang);
     }
   }
 
+  /* No WebGL: no shape will arrive, so no empty box above or beside the text. */
+  :global(html[data-no3d]) .project-row__slot {
+    display: none !important;
+  }
+
   @media (min-width: 960px) {
     .project-row {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 180px;
