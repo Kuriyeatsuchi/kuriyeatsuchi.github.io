@@ -523,6 +523,12 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     text-decoration: none;
   }
 
+  @media (hover: hover) {
+    .st-solved a:hover {
+      border-color: var(--accent);
+    }
+  }
+
   .st-failed {
     display: flex;
     align-items: center;
