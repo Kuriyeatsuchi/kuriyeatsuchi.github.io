@@ -350,7 +350,7 @@ export const achievements: readonly Achievement[] = [
       'One of 20 bronze medalists among the 35 intermediate-division medalists (70 nationwide), from 260,000+ registrants; reached the 298-student final in Riyadh.',
   },
   {
-    date: '2020',
+    date: 'Jan 2020',
     title: 'World Robot Olympiad 2020: 5th Place in Saudi Arabia (Regular Category)',
     detail: 'With team Robo Fakieh.',
   },
