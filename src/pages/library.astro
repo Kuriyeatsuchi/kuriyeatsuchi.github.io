@@ -300,8 +300,10 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
       if (ev.target === dialog) close();
     });
     dialog.addEventListener('keydown', (ev) => {
-      if (ev.key === 'ArrowRight') step(1);
-      if (ev.key === 'ArrowLeft') step(-1);
+      // Arabic mirrors the Previous/Next buttons, so the arrow keys follow them.
+      const rtl = document.documentElement.dir === 'rtl';
+      if (ev.key === 'ArrowRight') step(rtl ? -1 : 1);
+      if (ev.key === 'ArrowLeft') step(rtl ? 1 : -1);
     });
 
     // Phones: swipe the certificate sideways to move between certificates. A swipe toward the
