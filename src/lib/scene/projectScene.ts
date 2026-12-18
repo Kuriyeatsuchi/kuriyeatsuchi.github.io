@@ -227,6 +227,11 @@ export function mount(canvas: HTMLCanvasElement): void {
   let banded = false;
   let bandTop = 0; // in page pixels
   let bandH = 0;
+  // Many phone GPUs can't draw a buffer taller than 4096 pixels (they shrink it and the shapes
+  // drift), so the band never asks for more than the GPU's limit.
+  const gl = renderer.getContext();
+  const maxDims = gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array | null;
+  const maxPx = Math.min(maxDims?.[1] || 4096, (gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number) || 4096, 4096);
   function fitCanvas(force: boolean): void {
     const z = h / 2 / Math.tan((FOV * Math.PI) / 360);
     const useBand = touchScreen && w < 768;
@@ -249,7 +254,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     const mr = main.getBoundingClientRect();
     const mainTop = mr.top + sy;
     const mainBottom = mr.bottom + sy;
-    const ch = Math.max(1, Math.round(Math.min(h * 3, mainBottom - mainTop)));
+    const ch = Math.max(1, Math.round(Math.min(h * 3, Math.floor(maxPx / dpr), mainBottom - mainTop)));
     const lo = mainTop;
     const hi = mainBottom - ch;
     // Move the band only when the screen comes within half a screen of an edge it can still pass.
