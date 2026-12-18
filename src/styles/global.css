@@ -399,6 +399,7 @@ strong {
     display: block;
     position: sticky;
     top: 96px;
+    justify-self: end; /* against the page edge, level with the header's last link */
   }
 
   .case-head__fig a {
