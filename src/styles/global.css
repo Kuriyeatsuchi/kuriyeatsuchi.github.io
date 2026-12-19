@@ -558,4 +558,14 @@ main,
     position: absolute;
     inset: -12px -4px;
   }
+
+  /* These links wrap onto close lines: the tap areas go behind the links' own text, so the one
+     below never takes a tap meant for the link above it. */
+  .formal__links {
+    isolation: isolate;
+  }
+
+  .formal__links a::before {
+    z-index: -1;
+  }
 }
