@@ -22,7 +22,7 @@ const prSearch = `https://github.com/search?q=${encodeURIComponent(`is:pr author
 </section>
 
 <script>
-  import { loadGithub } from '../lib/status/data';
+  import { loadGithubPrs } from '../lib/status/data';
   import { content, pageLang } from '../content/i18n';
   import { counted } from '../lib/plural';
 
@@ -33,7 +33,7 @@ const prSearch = `https://github.com/search?q=${encodeURIComponent(`is:pr author
   const count = box?.querySelector<HTMLElement>('[data-oss-count]');
   if (box && status && list && count && box.dataset.github) {
     const fmt = new Intl.DateTimeFormat(box.dataset.lang === 'ar' ? 'ar' : 'en', { month: 'short', year: 'numeric' });
-    void loadGithub(box.dataset.github).then((got) => {
+    void loadGithubPrs(box.dataset.github).then((got) => {
       const merged = got?.data.merged ?? [];
       if (!merged.length) {
         status.textContent = F.failed;

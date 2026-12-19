@@ -118,14 +118,21 @@ function save<T>(key: string, data: T, at: number): void {
   }
 }
 
-/** A fetch that only partly worked: shown only when there is no saved copy, and never saved. */
+/** A fetch that only partly worked: never saved, and shown only when there is no saved copy (or when
+ *  the caller needs only the part that did load: `partialOk`). */
 class PartialData<T> extends Error {
   constructor(readonly data: T) {
     super('partial data');
   }
 }
 
-async function cached<T>(key: string, force: boolean, load: () => Promise<T>, maxAge = MAX_AGE): Promise<Loaded<T> | null> {
+async function cached<T>(
+  key: string,
+  force: boolean,
+  load: () => Promise<T>,
+  maxAge = MAX_AGE,
+  partialOk = false,
+): Promise<Loaded<T> | null> {
   const saved = readSaved<T>(key);
   if (!force && saved && Date.now() - saved.at < maxAge) return { data: saved.data, at: saved.at, stale: false };
   try {
@@ -134,8 +141,9 @@ async function cached<T>(key: string, force: boolean, load: () => Promise<T>, ma
     save(key, data, at);
     return { data, at, stale: false };
   } catch (err) {
-    if (saved) return { data: saved.data, at: saved.at, stale: true };
-    return err instanceof PartialData ? { data: err.data as T, at: Date.now(), stale: false, partial: true } : null;
+    const partial = err instanceof PartialData ? { data: err.data as T, at: Date.now(), stale: false, partial: true } : null;
+    if (saved && !(partial && partialOk)) return { data: saved.data, at: saved.at, stale: true };
+    return partial;
   }
 }
 
@@ -214,6 +222,12 @@ async function loadGithubFresh(user: string): Promise<GithubData> {
 
 export function loadGithub(user: string, force = false): Promise<Loaded<GithubData> | null> {
   return cached(`status-v1-github-${user}`, force, () => loadGithubFresh(user));
+}
+
+/** For the pages that list only the pull requests (home, /formal): fresh ones are shown even when
+ *  the activity events fail, instead of an older saved copy. */
+export function loadGithubPrs(user: string): Promise<Loaded<GithubData> | null> {
+  return cached(`status-v1-github-${user}`, false, () => loadGithubFresh(user), MAX_AGE, true);
 }
 
 /* -------------------------------- Codeforces -------------------------------- */

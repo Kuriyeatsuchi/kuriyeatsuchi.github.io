@@ -126,7 +126,7 @@ const figureAlt: Record<string, string> = {
 </Base>
 
 <script>
-  import { loadGithub } from '../lib/status/data';
+  import { loadGithubPrs } from '../lib/status/data';
   import { content, pageLang } from '../content/i18n';
 
   const F = content(pageLang()).ui.formal;
@@ -163,7 +163,7 @@ const figureAlt: Record<string, string> = {
   const more = oss?.querySelector<HTMLElement>('[data-oss-more]');
   if (oss && status && list && more && oss.dataset.github) {
     const fmt = new Intl.DateTimeFormat(oss.dataset.lang === 'ar' ? 'ar' : 'en', { month: 'short', year: 'numeric' });
-    void loadGithub(oss.dataset.github).then((got) => {
+    void loadGithubPrs(oss.dataset.github).then((got) => {
       const merged = got?.data.merged ?? [];
       if (!merged.length) {
         status.textContent = F.failed;
