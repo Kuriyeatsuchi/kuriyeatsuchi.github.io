@@ -427,13 +427,21 @@ export function mount(canvas: HTMLCanvasElement): void {
   doneBtn?.addEventListener('click', exitFocus);
   // Phones: the tap that leaves focus mode must not also press the link that the faded page
   // shows under the finger (the browser sends its click after focus mode has ended).
+  // Only that tap: if it became a scroll no click follows, so the next touch ends the wait.
   const eatNextClick = (): void => {
     const stop = (ev: Event): void => {
       ev.preventDefault();
       ev.stopPropagation();
+      done();
     };
-    window.addEventListener('click', stop, { capture: true, once: true });
-    window.setTimeout(() => window.removeEventListener('click', stop, true), 1000);
+    const done = (): void => {
+      window.removeEventListener('click', stop, true);
+      window.removeEventListener('pointerdown', done, true);
+      window.clearTimeout(timer);
+    };
+    const timer = window.setTimeout(done, 1000);
+    window.addEventListener('click', stop, true);
+    window.addEventListener('pointerdown', done, true);
   };
 
   let tap: { x: number; y: number; t: number; id: number } | null = null;
