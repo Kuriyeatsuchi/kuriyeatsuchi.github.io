@@ -324,9 +324,11 @@ const themes = [
     });
     let openTimer = 0;
     let closeTimer = 0;
+    let byHover = false; // opened by hovering, not yet by a click
     const isOpen = (): boolean => themeMenu.hasAttribute('data-open');
     const set = (open: boolean): void => {
       if (open === isOpen()) return;
+      byHover = false;
       themeMenu.toggleAttribute('data-open', open);
       // Shut means out of the Tab order at once, not only after the fade-out.
       themeMenu.querySelector('[data-theme-panel]')?.toggleAttribute('inert', !open);
@@ -342,7 +344,12 @@ const themes = [
     themeMenu.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || !canHover.matches) return;
       clearTimeout(closeTimer);
-      openTimer = window.setTimeout(() => set(true), 250); // a pause, so passing over doesn't open it
+      // A pause, so passing over doesn't open it.
+      openTimer = window.setTimeout(() => {
+        if (isOpen()) return;
+        set(true);
+        byHover = true;
+      }, 250);
     });
     themeMenu.addEventListener('pointerleave', (e) => {
       if (e.pointerType !== 'mouse') return;
@@ -369,8 +376,13 @@ const themes = [
     });
     // Clicking or tapping the arrow opens or closes the list. On touch screens a tap anywhere outside
     // closes it. Tapping a colour applies it and shows its backgrounds.
-    themeTrigger.addEventListener('click', () => {
+    themeTrigger.addEventListener('click', (e) => {
       clearTimeout(openTimer);
+      // The mouse's own hover had just opened the list: that click means "open", so keep it open.
+      if (byHover && e.detail > 0) {
+        byHover = false;
+        return;
+      }
       set(!isOpen());
     });
     document.addEventListener('pointerdown', (e) => {
