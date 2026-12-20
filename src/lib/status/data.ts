@@ -4,7 +4,8 @@
  *
  * - GitHub: one search for Yousef's pull requests to other people's repos (his own repos are left
  *   out, so this is open-source work only), and up to 3 pages of his public events (GitHub keeps
- *   the last 90 days, at most 300 events) for "last active" and the activity strip.
+ *   the last 90 days, at most 300 events) for "last active" and the activity strip. That feed can
+ *   run days late, so one search for his latest commits fills in whatever is newer than its last event.
  * - Codeforces: user.info (rating), user.rating (contest history) and user.status (latest
  *   submissions), one after another so Codeforces' call limit is never hit. If the last contest is
  *   older than the submissions fetched, one more call (contest.status) finds what he solved in it.
@@ -164,7 +165,27 @@ interface RawEvent {
   created_at: string;
 }
 
+interface RawCommit {
+  commit: { author: { date: string } };
+}
+
+/** When the user's latest commits were written, in any public repo. Only commits he authored: a repo's
+ *  "last push" time would also count the bot that updates his profile. Empty if the search fails. */
+async function commitTimes(user: string): Promise<number[]> {
+  try {
+    const q = encodeURIComponent(`author:${user}`);
+    const found = (await getJson(
+      `https://api.github.com/search/commits?q=${q}&sort=author-date&order=desc&per_page=100`,
+      6000,
+    )) as { items?: RawCommit[] };
+    return (found.items ?? []).map((i) => Date.parse(i.commit.author.date)).filter((t) => t <= Date.now());
+  } catch {
+    return [];
+  }
+}
+
 async function loadGithubFresh(user: string): Promise<GithubData> {
+  const commits = commitTimes(user); // runs alongside the other requests
   const q = encodeURIComponent(`author:${user} type:pr -user:${user}`);
   const search = (await getJson(
     `https://api.github.com/search/issues?q=${q}&sort=created&order=desc&per_page=100`,
@@ -197,6 +218,11 @@ async function loadGithubFresh(user: string): Promise<GithubData> {
     eventsFailed = true; // PRs alone still give a picture, but the saved copy is better
   }
 
+  const coveredFrom = full && events.length ? Math.min(...events) : null;
+  // Only commits newer than the feed's last event: the older ones are already in it as pushes.
+  const lastEvent = Math.max(0, ...events);
+  if (!eventsFailed) events.push(...(await commits).filter((t) => t > lastEvent));
+
   const open = prs.filter((p) => p.open).sort((a, b) => b.created - a.created);
   const merged = prs.filter((p) => p.merged !== null).sort((a, b) => (b.merged as number) - (a.merged as number));
   const byRepo = new Map<string, RepoCount>();
@@ -214,7 +240,7 @@ async function loadGithubFresh(user: string): Promise<GithubData> {
     repos: [...byRepo.values()].sort((a, b) => b.last - a.last),
     lastActive: times[0] ?? null,
     times,
-    coveredFrom: full && events.length ? Math.min(...events) : null,
+    coveredFrom,
   };
   if (eventsFailed) throw new PartialData(data);
   return data;
