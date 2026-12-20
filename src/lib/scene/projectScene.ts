@@ -835,7 +835,6 @@ export function mount(canvas: HTMLCanvasElement): void {
         const lx = pointerX < 0 ? 0 : soft(Math.atan2(pointerX - x, depth), 0.85);
         const ly = pointerY < 0 ? 0 : soft(Math.atan2(pointerY - y, depth), 0.6);
         eye.look(lx, ly);
-        placePanel(x, y, b.radius);
       }
 
     }
@@ -847,7 +846,13 @@ export function mount(canvas: HTMLCanvasElement): void {
       doneBtn.style.top = `${Math.min(window.innerHeight - 64, mainPlace.bottom + 36)}px`; // the visible height, not the canvas
     }
     // The result panel is fixed on screen: once the eye scrolls away, don't leave it over the text.
-    if (panel && !panel.hidden && !eyeBody.onScreen) panel.hidden = true;
+    // (On phones the example photos sit above the eye, so a result can arrive before the eye has
+    // been on screen; it stays until the eye has come and gone.)
+    if (panel && !panel.hidden) {
+      if (eyeBody.onScreen) panelSawEye = true;
+      if (panelSawEye && !eyeBody.onScreen) panel.hidden = true;
+      else placePanel(eyeBody.x, eyeBody.y, eyeBody.radius);
+    }
     if (returning && !busy) returning = false;
     return anyVisible && (busy || !reduced);
   };
@@ -896,6 +901,7 @@ export function mount(canvas: HTMLCanvasElement): void {
   /* ---------- drop a retina photo on the eye ---------- */
   const G = ui.retinaGate;
   const panel = document.querySelector<HTMLElement>('[data-eye-result]');
+  const siteHeader = document.querySelector<HTMLElement>('.site-header');
   const eyeBody = bodies.find((b) => b.key === 'retina') as Body;
   const overEye = (x: number, y: number): boolean => eyeBody.onScreen && Math.hypot(x - eyeBody.x, y - eyeBody.y) < eyeBody.radius * 1.25;
   const SAMPLE = 'text/x-eye-sample';
@@ -908,9 +914,14 @@ export function mount(canvas: HTMLCanvasElement): void {
     const ph = panel.offsetHeight;
     if (isNarrow()) {
       // Phones: no room beside the eye, so the panel sits under it and moves with the page,
-      // keeping the eye's reaction (and the small shapes) in view.
+      // keeping the eye's reaction (and the small shapes) in view. While the eye is still too low
+      // for that, the panel waits at the top of the screen (below the menu, which is drawn over it),
+      // as long as it doesn't touch the eye.
+      const under = y + r + 8;
+      const top = Math.max(12, Math.round(siteHeader?.getBoundingClientRect().bottom ?? 0) + 4);
+      const waits = under + ph > window.innerHeight - 12 && y - r > top + ph + 8;
       panel.style.left = `${Math.round((w - pw) / 2)}px`;
-      panel.style.top = `${Math.round(y + r + 8)}px`;
+      panel.style.top = `${waits ? top : Math.round(under)}px`;
       return;
     }
     const left = x + r + 20 + pw < w - 12 ? x + r + 20 : Math.max(12, x - r - 20 - pw);
@@ -919,6 +930,7 @@ export function mount(canvas: HTMLCanvasElement): void {
   }
 
   let resultSeq = 0;
+  let panelSawEye = false; // the eye has been on screen since this result arrived
   const showResult = async (source: Promise<RealFundus | null>): Promise<void> => {
     if (!panel) return;
     const q = <T extends Element>(s: string): T => panel.querySelector<T>(s) as T;
@@ -929,11 +941,13 @@ export function mount(canvas: HTMLCanvasElement): void {
     const result = await source.catch(() => null);
     if (seq !== resultSeq) return; // a newer photo was picked while this one loaded
     panel.hidden = false;
+    panelSawEye = false;
     if (!result) {
       verdict.textContent = G.unreadable;
       rows.replaceChildren();
       warn.hidden = true;
       eye.pupilFor(0.75, 1.5);
+      wake();
       return;
     }
     const f = result.fundus;
