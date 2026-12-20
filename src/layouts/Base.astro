@@ -291,8 +291,9 @@ const themes = [
       for (const c of choices) c.setAttribute('aria-pressed', c.dataset.themeChoice === current() ? 'true' : 'false');
       for (const a of arts) {
         const theme = a.dataset.artTheme ?? 'default';
-        const first = themeMenu.querySelector<HTMLButtonElement>(`[data-art-theme="${theme}"]`)?.dataset.artChoice;
-        const picked = savedArt(theme) ?? first;
+        const offered = arts.filter((b) => (b.dataset.artTheme ?? 'default') === theme).map((b) => b.dataset.artChoice);
+        const saved = savedArt(theme);
+        const picked = saved !== null && offered.includes(saved) ? saved : offered[0]; // a saved one may since be removed
         a.setAttribute('aria-pressed', theme === current() && a.dataset.artChoice === picked ? 'true' : 'false');
       }
     };

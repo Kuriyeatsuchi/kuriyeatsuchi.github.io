@@ -32,7 +32,6 @@ export const backdrops: Record<ThemeKey, readonly Backdrop[]> = {
   ],
   ember: [
     { slug: 'petra-rose-treasury', name: 'Rose Cliff Treasury' },
-    { slug: 'mars-colony', name: 'Mars Colony' },
     { slug: 'grand-canyon-rim', name: 'Grand Canyon Rim' },
   ],
 };
