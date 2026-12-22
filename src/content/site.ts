@@ -616,6 +616,8 @@ export const ui = {
     // PROPOSED (phones: the shapes under the hero buttons)
     shapesHint: 'Tap a small shape to bring it to the middle. Tap the big one to interact with it.', // PROPOSED wording (4 shapes, 2026-12-04)
     done: 'Done',
+    shortOk: 'Gradeable', // phones: the result under the eye
+    shortBad: 'Ungradeable',
     more: 'Open the full quality gate',
   },
   library: {

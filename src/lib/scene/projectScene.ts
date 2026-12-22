@@ -39,7 +39,9 @@
  *   chart, the eye's pupil widens). Three ways out: tap anywhere else, press "Done", or start
  *   scrolling anywhere off the shape (which scrolls in the same motion). The eye is different:
  *   in its focus mode a finger anywhere off it is something to look at, not a way out, so the
- *   eye leaves only with "Done" (or Esc). Each shape sits in one slot at a time and scrolls
+ *   eye leaves only with "Done" (or Esc). Entering focus mode, swapping a shape in or giving the
+ *   eye a photo first scrolls the page so the shapes are in view. A photo's result shows only
+ *   while the eye is in the middle. Each shape sits in one slot at a time and scrolls
  *   exactly with the page: once its hero spot is off screen and its project row is on screen it
  *   grows in beside the row (and back the other way); phones skip follow mode. Reduced motion: no drifting, turning or glitching;
  *   objects still follow scrolling and can be dragged. Drawing stops when the tab is hidden.
@@ -385,8 +387,74 @@ export function mount(canvas: HTMLCanvasElement): void {
     const old = bodies.find((b) => b.key === was) as Body;
     old.rot.x = 0;
     old.rot.y = 0;
+    // The photo result belongs to the eye: it goes away with it and comes back with it.
+    if (was === 'retina') {
+      resultSeq++; // a photo still being checked must not show up over another shape
+      if (panel && !panel.hidden) {
+        panel.hidden = true;
+        parked = true;
+      }
+    } else if (key === 'retina' && parked && panel) {
+      parked = false;
+      panel.hidden = false;
+      panelSawEye = false;
+    }
     wake();
   };
+
+  /* Phones: scroll the page so the shapes (and the result and Done under them) are in view.
+     This scroll is ours, so it must not count as the visitor scrolling out of focus mode. */
+  let framing: { to: number; done: () => void } | null = null;
+  let framingTimer = 0; // ends it if the scroll stops short of its target
+  const watchFraming = (): void => {
+    window.clearTimeout(framingTimer);
+    framingTimer = window.setTimeout(endFraming, 600);
+  };
+  let framedY = -1; // where our last scroll ended; late scroll events there are ours too
+  const endFraming = (): void => {
+    const f = framing;
+    framing = null;
+    window.clearTimeout(framingTimer);
+    f?.done();
+  };
+  const frameShapes = (centre: boolean): Promise<void> => {
+    const area = shapeArea?.getBoundingClientRect();
+    const place0 = mslot('main')?.getBoundingClientRect();
+    if (!isNarrow() || !area || !place0 || place0.width === 0) return Promise.resolve();
+    endFraming();
+    const vh = window.innerHeight;
+    const gap = 12;
+    const bottom = Math.max(focus ? doneTop(place0) + 48 : place0.bottom, panel && !panel.hidden ? panelTop(place0) + panel.offsetHeight : 0);
+    const spare = vh - (bottom - area.top) - 2 * gap;
+    let by = 0;
+    // Too tall for the screen: the bottom wins, so the big shape and Done are never cut off.
+    if (spare < 0) by = bottom + gap - vh;
+    else if (centre) by = area.top - gap - spare / 2;
+    else if (bottom + gap > vh) by = bottom + gap - vh;
+    else if (area.top < gap) by = area.top - gap;
+    const max = document.documentElement.scrollHeight - vh;
+    const to = Math.round(clamp(window.scrollY + by, 0, Math.max(0, max)));
+    framedY = to;
+    if (Math.abs(to - window.scrollY) < 4) return Promise.resolve();
+    return new Promise((resolve) => {
+      framing = { to, done: resolve };
+      watchFraming();
+      window.scrollTo({ top: to, behavior: reduced ? 'instant' : 'smooth' });
+    });
+  };
+  // The visitor takes over the scroll: stop treating it as ours.
+  const takeOver = (): void => {
+    framedY = -1;
+    endFraming();
+  };
+  window.addEventListener('wheel', takeOver, { passive: true });
+  window.addEventListener(
+    'touchmove',
+    () => {
+      if (!focus) takeOver(); // in focus mode a finger on a shape never scrolls the page
+    },
+    { passive: true },
+  );
   /** Focus mode on the eye (phones): the finger is something to watch, so touching off it doesn't leave. */
   const eyeFocus = (): boolean => focus && isNarrow() && mainKey() === 'retina';
   /** The object in focus mode: the middle shape on phones, the clicked one on computers. */
@@ -398,6 +466,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     focusKey = key;
     document.documentElement.dataset.sceneFocus = '';
     if (doneBtn && isNarrow()) doneBtn.hidden = false;
+    void frameShapes(true);
     wake();
   };
   const exitFocus = (): void => {
@@ -505,9 +574,14 @@ export function mount(canvas: HTMLCanvasElement): void {
         }
         return;
       }
-      if (role[b.key] !== 'main') swapIn(b.key);
-      else if (!focus) enterFocus();
-      else play(b);
+      if (role[b.key] !== 'main') {
+        swapIn(b.key);
+        void frameShapes(focus);
+      } else if (!focus) {
+        // Done can appear right under this finger (a shape low on the screen): the same tap must not press it.
+        eatNextClick();
+        enterFocus();
+      } else play(b);
     },
     { capture: true },
   );
@@ -606,7 +680,13 @@ export function mount(canvas: HTMLCanvasElement): void {
     'scroll',
     () => {
       lastInput = clock;
-      if (focus && !drag) exitFocus();
+      if (framing) {
+        if (Math.abs(window.scrollY - framing.to) < 2) endFraming();
+        else watchFraming();
+        wake();
+        return;
+      }
+      if (focus && !drag && !(isNarrow() && framedY >= 0 && Math.abs(window.scrollY - framedY) < 4)) exitFocus();
       if (!drag) {
         returning = true;
         // Unwind idle turning so objects take the short way home.
@@ -843,14 +923,14 @@ export function mount(canvas: HTMLCanvasElement): void {
     const mainPlace = focus && doneBtn ? mslot('main')?.getBoundingClientRect() : undefined;
     if (mainPlace && doneBtn && mainPlace.width > 0) {
       doneBtn.style.left = `${mainPlace.left + mainPlace.width / 2}px`;
-      doneBtn.style.top = `${Math.min(window.innerHeight - 64, mainPlace.bottom + 36)}px`; // the visible height, not the canvas
+      doneBtn.style.top = `${Math.min(window.innerHeight - 64, doneTop(mainPlace))}px`; // the visible height, not the canvas
     }
     // The result panel is fixed on screen: once the eye scrolls away, don't leave it over the text.
-    // (On phones the example photos sit above the eye, so a result can arrive before the eye has
-    // been on screen; it stays until the eye has come and gone.)
+    // (A result can arrive just before the eye is on screen; it stays until the eye has come and gone.)
     if (panel && !panel.hidden) {
       if (eyeBody.onScreen) panelSawEye = true;
-      if (panelSawEye && !eyeBody.onScreen) panel.hidden = true;
+      // Phones: only while the eye is in the middle of the hero, not beside its project row.
+      if ((panelSawEye && !eyeBody.onScreen) || (narrow && eyeBody.anchor === 'row')) panel.hidden = true;
       else placePanel(eyeBody.x, eyeBody.y, eyeBody.radius);
     }
     if (returning && !busy) returning = false;
@@ -901,27 +981,30 @@ export function mount(canvas: HTMLCanvasElement): void {
   /* ---------- drop a retina photo on the eye ---------- */
   const G = ui.retinaGate;
   const panel = document.querySelector<HTMLElement>('[data-eye-result]');
-  const siteHeader = document.querySelector<HTMLElement>('.site-header');
   const eyeBody = bodies.find((b) => b.key === 'retina') as Body;
   const overEye = (x: number, y: number): boolean => eyeBody.onScreen && Math.hypot(x - eyeBody.x, y - eyeBody.y) < eyeBody.radius * 1.25;
   const SAMPLE = 'text/x-eye-sample';
   const hasPayload = (e: DragEvent): boolean =>
     !!e.dataTransfer && Array.from(e.dataTransfer.types).some((t) => t === 'Files' || t === SAMPLE);
 
+  // Phones: the result sits right under the middle shape, and Done under both.
+  function panelTop(place0: DOMRect): number {
+    return Math.round(place0.top + place0.height / 2 + (place0.height / 2) * 0.82 + 14);
+  }
+  function doneTop(place0: DOMRect): number {
+    const under = place0.bottom + 36;
+    return panel && !panel.hidden ? Math.max(under, panelTop(place0) + panel.offsetHeight + 12) : under;
+  }
+
   function placePanel(x: number, y: number, r: number): void {
     if (!panel || panel.hidden) return;
     const pw = panel.offsetWidth;
     const ph = panel.offsetHeight;
     if (isNarrow()) {
-      // Phones: no room beside the eye, so the panel sits under it and moves with the page,
-      // keeping the eye's reaction (and the small shapes) in view. While the eye is still too low
-      // for that, the panel waits at the top of the screen (below the menu, which is drawn over it),
-      // as long as it doesn't touch the eye.
-      const under = y + r + 8;
-      const top = Math.max(12, Math.round(siteHeader?.getBoundingClientRect().bottom ?? 0) + 4);
-      const waits = under + ph > window.innerHeight - 12 && y - r > top + ph + 8;
+      // Phones: no room beside the eye, so the panel sits under it and moves with the page.
+      const place0 = mslot('main')?.getBoundingClientRect();
       panel.style.left = `${Math.round((w - pw) / 2)}px`;
-      panel.style.top = `${waits ? top : Math.round(under)}px`;
+      panel.style.top = `${place0 && place0.width > 0 ? panelTop(place0) : Math.round(y + r + 8)}px`;
       return;
     }
     const left = x + r + 20 + pw < w - 12 ? x + r + 20 : Math.max(12, x - r - 20 - pw);
@@ -931,6 +1014,7 @@ export function mount(canvas: HTMLCanvasElement): void {
 
   let resultSeq = 0;
   let panelSawEye = false; // the eye has been on screen since this result arrived
+  let parked = false; // phones: a result waiting for the eye to come back to the middle
   const showResult = async (source: Promise<RealFundus | null>): Promise<void> => {
     if (!panel) return;
     const q = <T extends Element>(s: string): T => panel.querySelector<T>(s) as T;
@@ -942,11 +1026,13 @@ export function mount(canvas: HTMLCanvasElement): void {
     if (seq !== resultSeq) return; // a newer photo was picked while this one loaded
     panel.hidden = false;
     panelSawEye = false;
+    parked = false;
     if (!result) {
       verdict.textContent = G.unreadable;
       rows.replaceChildren();
       warn.hidden = true;
       eye.pupilFor(0.75, 1.5);
+      void frameShapes(false);
       wake();
       return;
     }
@@ -960,7 +1046,9 @@ export function mount(canvas: HTMLCanvasElement): void {
     }
     const m = measure(px, f);
     const problems = judge(m, REAL_LIMITS);
-    verdict.textContent = problems.length ? `${G.verdictBad}: ${problems.map((p) => G.reasons[p]).join(comma(pageLang()))}` : G.verdictOk;
+    // Phones: a shorter verdict, without the folder it was moved to.
+    const [okText, badText] = isNarrow() ? [ui.eyeGate.shortOk, ui.eyeGate.shortBad] : [G.verdictOk, G.verdictBad];
+    verdict.textContent = problems.length ? `${badText}: ${problems.map((p) => G.reasons[p]).join(comma(pageLang()))}` : okText;
     const L = REAL_LIMITS;
     rows.replaceChildren(
       ...[
@@ -969,12 +1057,18 @@ export function mount(canvas: HTMLCanvasElement): void {
         [G.sharpness, m.sharpness.toFixed(2), m.sharpness >= L.sharpness],
       ].map(([name, value, ok]) => {
         const li = document.createElement('li');
-        li.textContent = `${name} ${value} · ${ok ? G.pass : G.fail}`;
+        // Two parts, so phones can stack them; on computers they read as one line.
+        const label = document.createElement('span');
+        const reading = document.createElement('span');
+        label.textContent = String(name);
+        reading.textContent = `${value} · ${ok ? G.pass : G.fail}`;
+        li.append(label, ' ', reading);
         if (!ok) li.className = 'fail';
         return li;
       }),
     );
     warn.hidden = result.looksLikeFundus;
+    void frameShapes(false);
     if (problems.length) {
       eye.pupilFor(0.72, 1.6);
     } else {
@@ -1007,15 +1101,25 @@ export function mount(canvas: HTMLCanvasElement): void {
   // Tap (or click) an example photo: it flies into the eye, then gets checked.
   window.addEventListener('eye:check', (e) => {
     const { url, from } = (e as CustomEvent<{ url: string; from?: HTMLImageElement }>).detail;
-    const check = (): void => void showResult(fundusFromUrl(url));
-    // Phones: if the eye is in a corner, bring it to the middle first, then send the photo.
-    if (isNarrow() && mainKey() !== 'retina') {
+    // Phones: bring the eye to the middle and into view first, then send the photo.
+    if (isNarrow()) {
+      const ticket = ++resultSeq; // a newer photo, or another shape swapped in, cancels this one
+      parked = false;
+      const wait = mainKey() === 'retina' || reduced ? 0 : 450;
       swapIn('retina');
-      if (from && !reduced) {
-        window.setTimeout(() => window.dispatchEvent(new CustomEvent('eye:check', { detail: { url, from } })), 450);
-        return;
-      }
+      if (panel) panel.hidden = true; // the last photo's result
+      void Promise.all([frameShapes(false), new Promise((r) => window.setTimeout(r, wait))]).then(() => {
+        if (ticket === resultSeq) sendPhoto(url, from);
+      });
+      return;
     }
+    sendPhoto(url, from);
+  });
+  function sendPhoto(url: string, from?: HTMLImageElement): void {
+    const sent = resultSeq;
+    const check = (): void => {
+      if (!isNarrow() || sent === resultSeq) void showResult(fundusFromUrl(url));
+    };
     if (!from || reduced || !eyeBody.onScreen) return check();
     const a = from.getBoundingClientRect();
     const ghost = from.cloneNode() as HTMLImageElement;
@@ -1037,7 +1141,7 @@ export function mount(canvas: HTMLCanvasElement): void {
         ghost.remove();
         check();
       });
-  });
+  }
   document.documentElement.dataset.eyeReady = '';
   panel?.querySelector('[data-eye-close]')?.addEventListener('click', () => {
     if (panel) panel.hidden = true;

@@ -411,6 +411,8 @@ export const ui: Ui = {
     panelLabel: 'فحص الجودة',
     shapesHint: 'المس شكلًا صغيرًا لتنقله إلى المنتصف، والمس الشكل الكبير لتتفاعل معه.',
     done: 'تم',
+    shortOk: 'قابلة للتقييم', // phones: the result under the eye
+    shortBad: 'غير قابلة للتقييم',
     more: 'افتح بوابة الجودة كاملة',
   },
   library: {

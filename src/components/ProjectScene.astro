@@ -55,6 +55,8 @@ const { ui } = content(lang);
     z-index: 3;
     min-width: 140px;
     min-height: 48px;
+    justify-content: center;
+    text-align: center;
     background: var(--bg);
     border-color: var(--text);
     color: var(--text);
@@ -114,13 +116,6 @@ const { ui } = content(lang);
     background: #000;
   }
 
-  /* Phones: the eye itself shows the photo's effect, so the panel skips its copy of the photo. */
-  @media (max-width: 767px) {
-    .eye-result canvas {
-      display: none;
-    }
-  }
-
   .eye-result__verdict {
     margin-top: var(--space-3);
     font-family: var(--font-heading);
@@ -171,5 +166,49 @@ const { ui } = content(lang);
 
   .eye-result__close:hover {
     color: var(--text);
+  }
+
+  /* Phones: a small card under the eye. The eye itself shows the photo's effect, so the card
+     skips its copy of the photo, and the three checks sit side by side. */
+  @media (max-width: 767px) {
+    .eye-result {
+      width: min(300px, calc(100vw - 32px));
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .eye-result canvas,
+    .eye-result__private {
+      display: none;
+    }
+
+    .eye-result__verdict {
+      margin-top: 0;
+      padding-inline-end: var(--space-6);
+      font-size: var(--step-0);
+    }
+
+    .eye-result__rows {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+
+    .eye-result__rows :global(span) {
+      display: block;
+    }
+
+    .eye-result__more {
+      margin-top: var(--space-2);
+    }
+
+    .eye-result__close {
+      top: 0;
+      inset-inline-end: 0;
+      width: 44px;
+      height: 44px;
+    }
   }
 </style>
