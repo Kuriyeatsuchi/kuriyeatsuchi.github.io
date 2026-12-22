@@ -59,7 +59,7 @@ export const aboutBio: string | null =
   'High school student in Jeddah focused on machine learning for medical imaging and competitive programming.';
 
 /** Research interests (Yousef, 2026-12-12). */
-export const researchInterests: string | null = 'Medical imaging';
+export const researchInterests: string | null = 'Medical imaging, trustworthy AI, image quality assessment, time-series analysis, algorithms';
 
 /* ------------------------------------------------------------------ */
 /* Hero proof chips                                                    */
