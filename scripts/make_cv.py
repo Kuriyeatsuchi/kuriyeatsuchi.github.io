@@ -141,11 +141,11 @@ story = [
     ]),
 
     *section("CERTIFICATIONS"),
-    Paragraph("KAUST AI Summer Program, 60 hours (2026); NVIDIA Deep Learning Institute: Fundamentals of Deep Learning "
-              "(2024)", plain),
+    Paragraph("KAUST AI Summer Program, 60 hours (2026); NVIDIA DLI: Fundamentals of Deep Learning (2024)", plain),
 
     *section("SKILLS AND LANGUAGES"),
-    Paragraph("<b>Programming:</b> C++, Python | <b>Libraries:</b> PyTorch, scikit-learn, NumPy, pandas, OpenCV, SciPy, Streamlit, Plotly", plain),
+    Paragraph("<b>Programming:</b> Python, C++, TypeScript, JavaScript, Go, PHP, HTML, CSS | <b>Tools:</b> Git, Astro", plain),
+    Paragraph("<b>Libraries:</b> PyTorch, scikit-learn, NumPy, pandas, OpenCV, SciPy, Streamlit, Plotly", plain),
     Paragraph("<b>Languages:</b> Arabic (native), English (fluent), French (elementary)", plain),
 ]
 
