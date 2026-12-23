@@ -83,8 +83,8 @@ story = [
     *entry("<b>WAICY 2026</b>: Global Silver Award, High School AI Showcase Track (project: VeriSight AI)", "Dec 2026", [
         "With Hassan Sultan; the only Saudi team to medal in the High School AI Showcase Track",
     ]),
-    *entry("<b>ATHKA, National Olympiad for Programming and AI</b>: Bronze Medal, intermediate division", "Apr 2024", [
-        "One of 20 bronze medalists (35 in the division, 70 nationally) from 260,000+ registrants; final of 298 in Riyadh",
+    *entry("<b>ATHKA 2024 Bronze</b>, National Olympiad for Programming &amp; AI", "Apr 2024", [
+        "1 of 35 intermediate medalists, from 260,000+ registrants; reached the 298-student national final in Riyadh",
     ]),
     *entry("<b>National Math and Science Olympiad (NSMO)</b>: Finalist, Informatics", "Jun 2026", [
         "One of 108 Informatics 2 finalists from 85,000+ students; qualified for Mawhiba's First Elite Camp",
@@ -97,7 +97,7 @@ story = [
     *section("RESEARCH AND PROJECTS"),
     *entry("<b>VeriSight AI</b>, WAICY 2026 team project, Global Silver Award ("
            + link("code", VERISIGHT_CODE) + ", " + link("live app", VERISIGHT_APP) + ")", "Nov 2026", [
-        "My part: the code; built the live demo and the repository, and helped build the model",
+        "My part: research and engineering; co-built the model, ran the experiments on 8,260 X-rays, built the live demo",
         "Framework (CEVR-Net) that checks the evidence behind a chest X-ray prediction (Predict, Challenge, Correct): "
         "feature interventions form a reliability signature, and a cost-sensitive policy reassesses only when it pays off",
         "Team-reported test on 1,764 held-out TBX11K X-rays: 99.26% accuracy, 96.95% sensitivity, AUROC 98.90%; "

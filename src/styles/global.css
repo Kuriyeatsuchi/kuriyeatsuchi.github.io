@@ -81,6 +81,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  touch-action: manipulation; /* phones: a double tap doesn't zoom (scrolling and pinching still work) */
 }
 
 /* Nothing may make the page wider than the screen (a phone would zoom the whole page out). */

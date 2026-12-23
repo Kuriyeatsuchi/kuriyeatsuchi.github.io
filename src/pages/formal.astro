@@ -147,9 +147,10 @@ const figureAlt: Record<string, string> = {
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (minis.length && canHover && !still) {
-    window.addEventListener('pointermove', () => {
+    window.addEventListener('pointermove', (e) => {
+      const at = { x: e.clientX, y: e.clientY }; // the eye looks there even if the mouse then stops
       void import('../lib/scene/miniViewer').then((m) => {
-        m.mountMini(minis);
+        m.mountMini(minis, at);
         document.documentElement.classList.add('formal-live');
       });
     }, { once: true, passive: true });

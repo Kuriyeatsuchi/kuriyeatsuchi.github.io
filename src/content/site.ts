@@ -263,7 +263,7 @@ export const verisight: Verisight = {
   ],
   teamCredit: 'Team: Hassan Sultan, Yousef Alsharif',
   // Yousef (2026-12-14): he did everything code-related. Wording PROPOSED.
-  myRole: 'My part: the code. I built the live demo and the GitHub repository, and helped build the model.',
+  myRole: 'My part: research and engineering. I studied the prior work, co-built the model with Hassan, and ran the experiments on 8,260 chest X-rays. Then I built the live demo that lets anyone see how it works.',
   // From the WAICY project description Yousef sent (2026-12-07); worded as the team's reported evaluation. PROPOSED.
   results:
     "In the team's reported evaluation on 1,764 held-out chest X-rays, VeriSight reached 99.26% accuracy, 96.95% sensitivity and 98.90% AUROC. Adaptive recovery halved missed tuberculosis cases at an unchanged 99.50% specificity and cut overall errors by 27.78%.",
@@ -344,10 +344,10 @@ export const achievements: readonly Achievement[] = [
     date: 'Apr 2024',
     title:
       // Trailing period dropped on the site (Yousef's review, 2026-11-23).
-      'ATHKA 2024 (National Olympiad for Programming & AI): Bronze Medal, Intermediate Division',
+      'ATHKA 2024 Bronze, National Olympiad for Programming & AI',
     // Medal counts from LinkedIn (2026-12-14).
     detail:
-      'One of 20 bronze medalists among the 35 intermediate-division medalists (70 nationwide), from 260,000+ registrants; reached the 298-student final in Riyadh.',
+      '1 of 35 intermediate medalists, from 260,000+ registrants; reached the 298-student national final in Riyadh.',
   },
   {
     date: 'Jan 2020',

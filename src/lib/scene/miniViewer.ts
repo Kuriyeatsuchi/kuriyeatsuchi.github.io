@@ -31,7 +31,8 @@ interface Viewer {
   size: number;
 }
 
-export function mountMini(canvases: HTMLCanvasElement[]): void {
+/** `at`: where the mouse already is, when a mouse move is what started this. */
+export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: number } | null = null): void {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const viewers: Viewer[] = [];
@@ -84,7 +85,7 @@ export function mountMini(canvases: HTMLCanvasElement[]): void {
   });
   viewers.forEach((v) => io.observe(v.canvas));
 
-  let pointer: { x: number; y: number } | null = null;
+  let pointer = at;
   window.addEventListener('pointermove', (e) => {
     pointer = { x: e.clientX, y: e.clientY };
     wake();
@@ -114,9 +115,14 @@ export function mountMini(canvases: HTMLCanvasElement[]): void {
       if (!reduced && !('look' in v.obj)) v.obj.group.rotation.y += dt * 0.25;
       if ('look' in v.obj && pointer) {
         const r = v.canvas.getBoundingClientRect();
-        const dx = (pointer.x - (r.left + r.width / 2)) / window.innerWidth;
-        const dy = (pointer.y - (r.top + r.height / 2)) / window.innerHeight;
-        (v.obj as EyeObject).look(dx * 1.2, dy * 0.8);
+        // Measured from the eye itself, as on the home page (projectScene.ts): the pointer counts as
+        // a point just in front of the eye, so a corner of the box already turns it clearly, and
+        // far-away pointers ease toward the limit.
+        const depth = r.width * 0.4 * 1.4; // the eye's radius on screen x 1.4
+        const soft = (angle: number, max: number): number => max * Math.tanh(angle / max);
+        const lx = soft(Math.atan2(pointer.x - (r.left + r.width / 2), depth), 0.85);
+        const ly = soft(Math.atan2(pointer.y - (r.top + r.height / 2), depth), 0.6);
+        (v.obj as EyeObject).look(lx, ly);
       }
       v.obj.update(reduced ? 1 : dt, time, v.hovered); // reduced motion: changes happen at once
       v.renderer.render(v.scene, v.camera);
