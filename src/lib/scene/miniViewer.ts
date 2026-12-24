@@ -6,7 +6,7 @@
  * turned slowly about its vertical axis; with reduced motion it stays still. Hovering or focusing
  * the project's row passes `hovered` to the shape, which plays its own hover effect (the
  * trend lines straighten, the pupil widens, the bars rise, the ribcage breathes). The eye looks
- * toward the pointer. A box only draws while it is on screen and the tab is visible.
+ * toward the mouse; on touch screens it faces forward and glances around slowly. A box only draws while it is on screen and the tab is visible.
  */
 import { PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { makeBars, makeEye, makeTrend, makeXray, setSceneTheme, type EyeObject, type SceneObject } from './objects';
@@ -34,7 +34,10 @@ interface Viewer {
 /** `at`: where the mouse already is, when a mouse move is what started this. */
 export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: number } | null = null): void {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  // Phones: small boxes on very sharp screens, so they are drawn at the screen's full sharpness.
+  const phone = window.matchMedia('(max-width: 767px)').matches;
+  const touch = window.matchMedia('(hover: none)').matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, phone ? 3 : 1.5);
   const viewers: Viewer[] = [];
   for (const canvas of canvases) {
     const make = makers[canvas.dataset.mini ?? ''];
@@ -48,7 +51,10 @@ export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: num
     renderer.setPixelRatio(dpr);
     const scene = new Scene();
     const camera = new PerspectiveCamera(FOV, 1, 1, 10000);
-    const obj = make(2.2 * dpr);
+    // Phones: dots shrink with the shape (about the home page's proportions), or they merge into
+    // a solid block. 112px is the big shape's radius on a phone's home page.
+    const dot = phone ? Math.min(2.2, Math.max(1.1, (2.2 * canvas.clientWidth * 0.4) / 112)) : 2.2;
+    const obj = make(dot * dpr);
     scene.add(obj.group);
     const v: Viewer = { canvas, renderer, scene, camera, obj, row: canvas.closest<HTMLElement>('[data-mini-row]'), visible: false, hovered: false, size: 0 };
     // wake(): with reduced motion nothing loops, so draw once for each change.
@@ -87,6 +93,7 @@ export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: num
 
   let pointer = at;
   window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return; // a finger is scrolling, not pointing at something
     pointer = { x: e.clientX, y: e.clientY };
     wake();
   }, { passive: true });
@@ -123,6 +130,9 @@ export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: num
         const lx = soft(Math.atan2(pointer.x - (r.left + r.width / 2), depth), 0.85);
         const ly = soft(Math.atan2(pointer.y - (r.top + r.height / 2), depth), 0.6);
         (v.obj as EyeObject).look(lx, ly);
+      }
+      if ('look' in v.obj && !pointer && touch && !reduced) {
+        (v.obj as EyeObject).look(0.3 * Math.sin(time * 0.6), 0.12 * Math.sin(time * 0.37));
       }
       v.obj.update(reduced ? 1 : dt, time, v.hovered); // reduced motion: changes happen at once
       v.renderer.render(v.scene, v.camera);

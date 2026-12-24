@@ -104,7 +104,7 @@ const description = `${c.identity.name}: ${projectPages.map((p) => p.title).join
     }
   }
 
-  /* Phones: the shape sits small above its text, so the text gets the full width. */
+  /* Phones: the shape sits above its text, so the text gets the full width. */
   @media (max-width: 559px) {
     .all-projects__item {
       grid-template-columns: minmax(0, 1fr);
@@ -113,7 +113,7 @@ const description = `${c.identity.name}: ${projectPages.map((p) => p.title).join
     }
 
     .all-projects__item .all-projects__shape {
-      width: 88px;
+      width: 120px;
     }
   }
 

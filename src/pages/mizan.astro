@@ -170,8 +170,11 @@ const lab = ui.mizanLab;
       c.lineWidth = 1;
     };
 
+    // Phones: "fooled" alone, so the result always stays on one line. A second line would move the
+    // slider under the visitor's finger.
+    const phone = window.matchMedia('(max-width: 767px)');
     const verdict = (trend: boolean, p: number): string =>
-      trend ? `${L.trendFound}${comma(lang)}p = ${fmtP(p)} · ${L.fooled}` : `${L.noTrend}${comma(lang)}p = ${fmtP(p)}`;
+      trend && phone.matches ? `${L.fooled}${comma(lang)}p = ${fmtP(p)}` : trend ? `${L.trendFound}${comma(lang)}p = ${fmtP(p)} · ${L.fooled}` : `${L.noTrend}${comma(lang)}p = ${fmtP(p)}`;
 
     const example = (): void => {
       series = ar1Series(N, phi, rng);
