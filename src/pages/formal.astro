@@ -5,6 +5,7 @@
 // X-ray with its evidence map, a Mizan noise series with its fooled trend line, the clear retina example
 // photo, slide 2 of the HCGCC deck; hovering swaps in the live 3D shape), achievements and training, and open source, which is loaded live
 // from GitHub (the same cached loader as /status). Every fact comes from the main site's content.
+import { keepTogether } from '../lib/keepTogether';
 import Base from '../layouts/Base.astro';
 import { content, langOf, localize } from '../content/i18n';
 import { projectLinks } from '../content/projectLinks';
@@ -65,8 +66,8 @@ const figureAlt: Record<string, string> = {
             <div>
               <h3 class="formal__title"><a href={L(`/${p.slug}`)}>{p.title}</a></h3>
               <p class="formal__meta">{p.meta}</p>
-              <p>{p.line}</p>
-              {p.result && <p class="formal__strong">{p.result}</p>}
+              <p>{keepTogether(p.line)}</p>
+              {p.result && <p class="formal__strong">{keepTogether(p.result)}</p>}
               {(links[p.slug] ?? []).length > 0 && (
                 <p class="formal__links">
                   {(links[p.slug] ?? []).map((l) => <a href={L(l.href)}>{l.label}</a>)}

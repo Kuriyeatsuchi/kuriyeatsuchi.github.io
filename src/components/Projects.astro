@@ -1,4 +1,5 @@
 ---
+import { keepTogether } from '../lib/keepTogether';
 import { content, langOf, localize } from '../content/i18n';
 
 const lang = langOf(Astro.url);
@@ -16,7 +17,7 @@ const { projectPages, ui } = content(lang);
               <span class="project-row__title">{p.title}</span>
               <span class="project-row__meta dim">{p.meta}</span>
               <span class="project-row__body">
-                <span class="project-row__line">{p.line}</span>
+                <span class="project-row__line">{keepTogether(p.line)}</span>
                 {p.result && <span class="project-row__result">{p.result}</span>}
               </span>
               <span class="project-row__slot" data-slot={`row-${p.slug}`} aria-hidden="true"></span>

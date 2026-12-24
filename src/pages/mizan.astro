@@ -123,7 +123,9 @@ const lab = ui.mizanLab;
     let series: number[] = [];
     const css = getComputedStyle(document.documentElement);
     const color = (name: string): string => css.getPropertyValue(name).trim();
-    const fmtP = (p: number): string => (p < 0.001 ? '< 0.001' : p.toFixed(3));
+    // "p < 0.001" or "p = 0.027"; just under the 5% limit it gets a fourth digit, so a found trend never reads 0.050.
+    const fmtP = (p: number): string =>
+      p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(p < 0.05 && p >= 0.0495 ? 4 : 3)}`;
 
     const drawChart = (): void => {
       const box = chart.getBoundingClientRect();
@@ -174,7 +176,7 @@ const lab = ui.mizanLab;
     // slider under the visitor's finger.
     const phone = window.matchMedia('(max-width: 767px)');
     const verdict = (trend: boolean, p: number): string =>
-      trend && phone.matches ? `${L.fooled}${comma(lang)}p = ${fmtP(p)}` : trend ? `${L.trendFound}${comma(lang)}p = ${fmtP(p)} · ${L.fooled}` : `${L.noTrend}${comma(lang)}p = ${fmtP(p)}`;
+      trend && phone.matches ? `${L.fooled}${comma(lang)}${fmtP(p)}` : trend ? `${L.trendFound}${comma(lang)}${fmtP(p)} · ${L.fooled}` : `${L.noTrend}${comma(lang)}${fmtP(p)}`;
 
     const example = (): void => {
       series = ar1Series(N, phi, rng);

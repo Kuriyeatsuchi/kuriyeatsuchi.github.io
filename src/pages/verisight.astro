@@ -1,6 +1,7 @@
 ---
 // VeriSight AI (WAICY 2026). All text comes from content(lang): CONTENT.md "Project 4" (PROPOSED).
 // The demo (src/lib/verisight/demo.ts) draws the stages on a code-made X-ray; it shows no results.
+import { keepTogether } from '../lib/keepTogether';
 import Base from '../layouts/Base.astro';
 import ProjectNav from '../components/ProjectNav.astro';
 import { content, langOf, localize } from '../content/i18n';
@@ -22,7 +23,7 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
             <h1 class="page-title">{verisight.title}</h1>
             <p class="meta">{ui.verisight.meta}</p>
             <p class="team dim">{verisight.teamCredit}</p>
-            {verisight.myRole && <p class="role">{verisight.myRole}</p>}
+            {verisight.myRole && <p class="role">{keepTogether(verisight.myRole)}</p>}
             {/* The links sit under the title lines on every screen (phones too, since 2026-12-16). */}
             {
               (verisight.liveAppUrl || verisight.codeUrl) && (
@@ -32,10 +33,10 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
                 </ul>
               )
             }
-            <p class="lede">{verisight.oneLine}</p>
+            <p class="lede">{keepTogether(verisight.oneLine)}</p>
             {verisight.results && <p class="block">{verisight.results}</p>}
             <ul class="bullets page-bullets">
-              {verisight.bullets.map((b) => <li>{b}</li>)}
+              {verisight.bullets.map((b) => <li>{keepTogether(b)}</li>)}
             </ul>
             {
               verisight.stack.length > 0 && (
@@ -62,7 +63,7 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
     <section class="section" aria-labelledby="demo-title">
       <div class="container">
         <h2 id="demo-title" class="section-title">{D.heading}</h2>
-        <p class="intro">{D.intro}</p>
+        <p class="intro">{keepTogether(D.intro)}</p>
 
         <div class="demo wide" data-vs-demo>
           <canvas class="demo__image" width="256" height="256" data-vs-image role="img" aria-label={D.imageLabel}></canvas>

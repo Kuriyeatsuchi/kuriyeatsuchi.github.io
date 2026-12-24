@@ -1,6 +1,7 @@
 ---
 // All projects on one page: each project's title, meta, line and own links, with its 3D shape
 // turning beside it (src/lib/scene/miniViewer.ts). Text comes from projectPages and projectLinks.
+import { keepTogether } from '../lib/keepTogether';
 import Base from '../layouts/Base.astro';
 import { content, langOf, localize } from '../content/i18n';
 import { projectLinks } from '../content/projectLinks';
@@ -25,7 +26,7 @@ const description = `${c.identity.name}: ${projectPages.map((p) => p.title).join
               <div class="all-projects__text">
                 <h2 class="all-projects__title"><a href={L(`/${p.slug}`)}>{p.title}</a></h2>
                 <p class="dim">{p.meta}</p>
-                <p class="all-projects__line">{p.line}</p>
+                <p class="all-projects__line">{keepTogether(p.line)}</p>
                 {(links[p.slug] ?? []).length > 0 && (
                   <ul class="links">
                     {(links[p.slug] ?? []).map((l) => <li><a href={L(l.href)}>{l.label}</a></li>)}
