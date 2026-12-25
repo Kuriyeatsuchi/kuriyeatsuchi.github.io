@@ -115,7 +115,7 @@ story = [
            "2024 to present", [
         "Sorts retinal fundus photos into gradeable and ungradeable using brightness, contrast, resolution and sharpness inside "
         "the retina, and flags duplicate files",
-        "Built on 1,450 clinician-graded photos from a private clinical dataset; the quality limits pass 98.5% of them and "
+        "Built on 1,450 clinician-graded photos from the public APTOS 2019 dataset; the quality limits pass 98.5% of them and "
         "reject 97% of the same photos blurred by 2 px",
         "Grades diabetic retinopathy with pretrained ResNet18 features and logistic regression: AUC 0.997 (any retinopathy) "
         "and 0.942 (referable) on a 279-photo held-out split",

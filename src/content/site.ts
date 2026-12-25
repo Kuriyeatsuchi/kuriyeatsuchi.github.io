@@ -119,7 +119,7 @@ export interface Retina {
   origin: string;
   stage1: string;
   stage2: string;
-  /** Dataset statement. Hidden until permission to describe it publicly is confirmed. */
+  /** Dataset statement. */
   data: string | null;
   /** One short result line for the project lists (the CV's wording). */
   resultLine: string | null;
@@ -143,8 +143,8 @@ export const retina: Retina = {
   stage1:
     'Brightness, contrast, resolution and sharpness measured inside the retina; exact duplicate files flagged.',
   stage2: 'Pretrained ResNet18 as a feature extractor, plus logistic regression.',
-  // Counts and permission from CONTENT.md (Data); wording PROPOSED (2026-12-12). Patient split still TODO.
-  data: 'Private clinical dataset: 1,450 photos (train 1,051 · validation 120 · held-out test 279).',
+  // Source confirmed 2026-12-26: a subset of the public APTOS 2019 set (see the project repo's README, "Data").
+  data: '1,450 photos from APTOS 2019, a public Kaggle dataset by Aravind Eye Hospital (train 1,051 · validation 120 · held-out test 279).',
   resultLine: 'AUC 0.997 (any retinopathy) and 0.942 (referable) on a 279-photo held-out test set.',
   results: {
     anyRetinopathyAuc: 0.997,
@@ -604,7 +604,7 @@ export const ui = {
     duplicate: 'exact duplicate of the original',
     notDuplicate: 'not a duplicate',
     note: 'Exact duplicates share a fingerprint, so changing any setting changes it.',
-    credit: "Example photos from the project's dataset.",
+    credit: 'Example photos: APTOS 2019 Blindness Detection dataset (Kaggle), Aravind Eye Hospital.',
     noscript: 'Turn on JavaScript to try the quality gate.',
   },
   eyeGate: {
