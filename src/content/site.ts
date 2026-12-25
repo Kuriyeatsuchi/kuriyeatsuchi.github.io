@@ -328,7 +328,7 @@ export const achievements: readonly Achievement[] = [
   {
     date: 'Jun 2026', // LinkedIn date (Yousef, 2026-12-14),
     title: 'National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics',
-    detail: "One of 108 finalists in the Informatics 2 track, selected from 85,000+ students; reached the final in Riyadh and qualified for Mawhiba's First Elite Camp.",
+    detail: "One of 108 finalists in the Informatics 2 track, selected from 85,000+ students; reached the final in Riyadh, then was one of 55–57 students to qualify for Mawhiba's First Elite Camp.",
   },
   {
     date: 'Jan 2026',

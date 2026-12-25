@@ -1015,10 +1015,12 @@ export function mount(canvas: HTMLCanvasElement): void {
   let resultSeq = 0;
   let panelSawEye = false; // the eye has been on screen since this result arrived
   let parked = false; // phones: a result waiting for the eye to come back to the middle
-  const showResult = async (source: Promise<RealFundus | null>): Promise<void> => {
+  /** `own`: the visitor's photo, not one of the examples; only then does the privacy line matter. */
+  const showResult = async (source: Promise<RealFundus | null>, own = false): Promise<void> => {
     if (!panel) return;
     const q = <T extends Element>(s: string): T => panel.querySelector<T>(s) as T;
     const verdict = q<HTMLElement>('[data-eye-verdict]');
+    const sub = q<HTMLElement>('[data-eye-sub]');
     const warn = q<HTMLElement>('[data-eye-warn]');
     const rows = q<HTMLElement>('[data-eye-rows]');
     const seq = ++resultSeq;
@@ -1027,8 +1029,13 @@ export function mount(canvas: HTMLCanvasElement): void {
     panel.hidden = false;
     panelSawEye = false;
     parked = false;
+    q<HTMLElement>('[data-eye-private]').hidden = !own;
+    sub.hidden = true;
     if (!result) {
+      const old = q<HTMLCanvasElement>('[data-eye-canvas]');
+      old.getContext('2d')?.clearRect(0, 0, old.width, old.height); // not the last photo
       verdict.textContent = G.unreadable;
+      verdict.classList.add('is-long');
       rows.replaceChildren();
       warn.hidden = true;
       eye.pupilFor(0.75, 1.5);
@@ -1046,9 +1053,17 @@ export function mount(canvas: HTMLCanvasElement): void {
     }
     const m = measure(px, f);
     const problems = judge(m, REAL_LIMITS);
-    // Phones: a shorter verdict, without the folder it was moved to.
-    const [okText, badText] = isNarrow() ? [ui.eyeGate.shortOk, ui.eyeGate.shortBad] : [G.verdictOk, G.verdictBad];
-    verdict.textContent = problems.length ? `${badText}: ${problems.map((p) => G.reasons[p]).join(comma(pageLang()))}` : okText;
+    // Computers: what is wrong as the title, "Ungradeable" under it. Phones: both on one line.
+    const { shortOk, shortBad } = ui.eyeGate;
+    const why = problems.map((p) => G.reasons[p]).join(comma(pageLang()));
+    if (!why) verdict.textContent = shortOk;
+    else if (isNarrow()) verdict.textContent = `${shortBad}: ${why}`;
+    else {
+      verdict.textContent = why.charAt(0).toUpperCase() + why.slice(1);
+      sub.textContent = shortBad;
+      sub.hidden = false;
+    }
+    verdict.classList.toggle('is-long', problems.length > 1);
     const L = REAL_LIMITS;
     rows.replaceChildren(
       ...[
@@ -1095,7 +1110,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     const sample = e.dataTransfer?.getData(SAMPLE);
     const file = e.dataTransfer?.files[0];
     if (sample) void showResult(fundusFromUrl(sample));
-    else if (file) void showResult(fundusFromFile(file));
+    else if (file) void showResult(fundusFromFile(file), true);
   });
 
   // Tap (or click) an example photo: it flies into the eye, then gets checked.

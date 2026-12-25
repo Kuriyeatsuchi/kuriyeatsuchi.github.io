@@ -87,7 +87,7 @@ story = [
         "1 of 35 intermediate medalists, from 260,000+ registrants; reached the 298-student national final in Riyadh",
     ]),
     *entry("<b>National Math and Science Olympiad (NSMO)</b>: Finalist, Informatics", "Jun 2026", [
-        "One of 108 Informatics 2 finalists from 85,000+ students; qualified for Mawhiba's First Elite Camp",
+        "One of 108 Informatics 2 finalists from 85,000+ students; one of 55–57 to qualify for Mawhiba's First Elite Camp",
     ]),
     *entry("<b>Harvard Crimson Global Case Competition 2026</b>: Regional Qualifier, Top 10 (Middle East, Africa, Russia)",
            "Nov 2026"),

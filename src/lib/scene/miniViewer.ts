@@ -29,6 +29,7 @@ interface Viewer {
   visible: boolean;
   hovered: boolean;
   size: number;
+  spinning: number | null; // the mouse button that is turning it (pointer id)
 }
 
 /** `at`: where the mouse already is, when a mouse move is what started this. */
@@ -39,6 +40,30 @@ export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: num
   const touch = window.matchMedia('(hover: none)').matches;
   const dpr = Math.min(window.devicePixelRatio || 1, phone ? 3 : 1.5);
   const viewers: Viewer[] = [];
+  // /projects: drag a shape with the mouse to turn it, with the same feel as on the home page
+  // (projectScene.ts). Only its angle changes, so it can't leave its spot. Touch keeps scrolling.
+  const makeSpinnable = (v: Viewer): void => {
+    v.canvas.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      e.preventDefault(); // no text selection while turning
+      v.spinning = e.pointerId;
+      v.canvas.setPointerCapture(e.pointerId); // keeps turning if the mouse leaves the box
+      wake();
+    });
+    v.canvas.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== v.spinning) return;
+      v.obj.group.rotation.y += e.movementX * 0.012;
+      v.obj.group.rotation.x += e.movementY * 0.012;
+      wake();
+    });
+    const stop = (e: PointerEvent): void => {
+      if (e.pointerId === v.spinning) v.spinning = null;
+      wake();
+    };
+    v.canvas.addEventListener('pointerup', stop);
+    v.canvas.addEventListener('pointercancel', stop);
+    v.canvas.addEventListener('lostpointercapture', stop);
+  };
   for (const canvas of canvases) {
     const make = makers[canvas.dataset.mini ?? ''];
     if (!make) continue;
@@ -56,7 +81,7 @@ export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: num
     const dot = phone ? Math.min(2.2, Math.max(1.1, (2.2 * canvas.clientWidth * 0.4) / 112)) : 2.2;
     const obj = make(dot * dpr);
     scene.add(obj.group);
-    const v: Viewer = { canvas, renderer, scene, camera, obj, row: canvas.closest<HTMLElement>('[data-mini-row]'), visible: false, hovered: false, size: 0 };
+    const v: Viewer = { canvas, renderer, scene, camera, obj, row: canvas.closest<HTMLElement>('[data-mini-row]'), visible: false, hovered: false, size: 0, spinning: null };
     // wake(): with reduced motion nothing loops, so draw once for each change.
     const hover = (on: boolean) => (): void => {
       v.hovered = on;
@@ -66,6 +91,7 @@ export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: num
     v.row?.addEventListener('pointerleave', hover(false));
     v.row?.addEventListener('focusin', hover(true));
     v.row?.addEventListener('focusout', hover(false));
+    if (canvas.dataset.spin === 'true') makeSpinnable(v);
     viewers.push(v);
   }
   if (!viewers.length) return;
@@ -79,7 +105,8 @@ export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: num
     v.camera.position.set(0, 0, s / 2 / Math.tan((FOV * Math.PI) / 360));
     v.camera.far = v.camera.position.z * 4;
     v.camera.updateProjectionMatrix();
-    v.obj.group.scale.setScalar(s * 0.4);
+    const over = parseFloat(getComputedStyle(v.canvas).getPropertyValue('--over')) || 1;
+    v.obj.group.scale.setScalar((s * 0.4) / over);
   };
 
   const io = new IntersectionObserver((entries) => {
@@ -119,7 +146,15 @@ export function mountMini(canvases: HTMLCanvasElement[], at: { x: number; y: num
       any = true;
       fit(v);
       // The eye never spins (as on the home page); it only looks toward the pointer.
-      if (!reduced && !('look' in v.obj)) v.obj.group.rotation.y += dt * 0.25;
+      if (!('look' in v.obj) && v.spinning === null) {
+        const turn = v.obj.group.rotation;
+        if (!reduced) turn.y += dt * 0.25;
+        // Once the mouse leaves, a tilted shape stands up again, the short way round.
+        if (!v.hovered && turn.x) {
+          turn.x = Math.atan2(Math.sin(turn.x), Math.cos(turn.x));
+          turn.x = reduced || Math.abs(turn.x) < 0.002 ? 0 : turn.x * Math.exp(-3 * dt);
+        }
+      }
       if ('look' in v.obj && pointer) {
         const r = v.canvas.getBoundingClientRect();
         // Measured from the eye itself, as on the home page (projectScene.ts): the pointer counts as
