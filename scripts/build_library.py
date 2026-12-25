@@ -4,7 +4,7 @@
 Run on the device:  python3 build_library.py <Certificates dir> <repo dir>
 - Every page becomes a WebP (max 1600px wide) plus a small thumbnail.
 - Metadata (EXIF, GPS) is dropped: images are re-encoded from pixels only.
-- The KAUST AI certificate's ID number is covered before anything is saved.
+- ID numbers (KAUST AI, NVIDIA) are covered before anything is saved.
 """
 import json, os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageOps
@@ -15,6 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 
 # slug, category, year, sort key, title, detail, issuer, files
 E = [
+  # Left out on purpose (Yousef, 2026-12-26): KMC 2025 Junior, Rank 6 2024. Never add Documents/, the transcript or the SAT.
   # ---------------- Awards ----------------
   ('hcgcc-2026', 'award', 2026, '2026-11', 'HCGCC 2026: Regional Qualifier, Top 10 (Middle East, Africa & Russia)',
    'Harvard Crimson Global Case Competition; Beyond the Streak, team Fortune', 'The Harvard Crimson and Crimson Education',
@@ -34,6 +35,18 @@ E = [
    'Regular category, team Robo Fakieh (elementary school)',
    'Makkah Region Education; Abdulrahman Fakieh Model Schools',
    ['Awards/WRO 2020 5th Place.jpg', 'School/WRO 2020 School Thanks.jpg']),
+  ('school-rank-2023', 'award', 2023, '2023-12', 'Certificate of Excellence 2023–24: Rank 3',
+   'School rank in the first trimester (middle school)', 'Abdulrahman Fakieh Model Schools',
+   ['School/Rank 3 2023.jpg']),
+  ('school-excellence-2022', 'award', 2022, '2022-11', 'Certificate of Excellence 2022–23',
+   'High marks in all subjects, first term (middle school)', 'Abdulrahman Fakieh Model Schools',
+   ['School/Excellence 2022.jpg']),
+  ('school-excellence-2020', 'award', 2020, '2020-00', 'Certificate of Excellence 2020',
+   'High marks in all subjects (elementary school)', 'Abdulrahman Fakieh Model Schools',
+   ['School/Excellence 2020.jpg']),
+  ('elementary-excellence', 'award', None, '0000', 'Elementary school excellence certificate',
+   'For excellence and active participation in the first semester', 'Abdulrahman Fakieh Model Schools',
+   ['School/Elementary Thanks.jpg']),
   # ---------------- Competitions ----------------
   ('nasa-space-apps-2026', 'competition', 2026, '2026-11', 'NASA Space Apps Challenge 2026: Galactic Problem Solver',
    'Team project (Mizan), 14–15 November 2026', 'NASA Space Apps Challenge', ['Competitions/NASA Space Apps 2026.pdf']),
@@ -111,7 +124,9 @@ E = [
 ]
 
 # The 10-digit number under the name on the KAUST AI certificate (fractions of width/height).
-REDACT = {'Programs/KAUST AI 2026.jpeg': [(0.44, 0.43, 0.64, 0.52)]}
+# NVIDIA: the certification ID and the page link that contains it.
+REDACT = {'Programs/KAUST AI 2026.jpeg': [(0.44, 0.43, 0.64, 0.52)],
+          'Courses/NVIDIA Deep Learning 2024.pdf': [(0.672, 0.75, 0.886, 0.77), (0.024, 0.936, 0.448, 0.953)]}
 
 
 def load(path):

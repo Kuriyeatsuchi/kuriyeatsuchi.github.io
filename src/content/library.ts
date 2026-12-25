@@ -137,6 +137,74 @@ export const library: readonly LibraryEntry[] = [
     ]
   },
   {
+    "slug": "school-rank-2023",
+    "category": "award",
+    "year": 2023,
+    "sort": "2023-12",
+    "title": "Certificate of Excellence 2023–24: Rank 3",
+    "detail": "School rank in the first trimester (middle school)",
+    "issuer": "Abdulrahman Fakieh Model Schools",
+    "files": [
+      {
+        "src": "/library/school-rank-2023-1.webp",
+        "thumb": "/library/school-rank-2023-1-thumb.webp",
+        "width": 1196,
+        "height": 824
+      }
+    ]
+  },
+  {
+    "slug": "school-excellence-2022",
+    "category": "award",
+    "year": 2022,
+    "sort": "2022-11",
+    "title": "Certificate of Excellence 2022–23",
+    "detail": "High marks in all subjects, first term (middle school)",
+    "issuer": "Abdulrahman Fakieh Model Schools",
+    "files": [
+      {
+        "src": "/library/school-excellence-2022-1.webp",
+        "thumb": "/library/school-excellence-2022-1-thumb.webp",
+        "width": 1328,
+        "height": 928
+      }
+    ]
+  },
+  {
+    "slug": "school-excellence-2020",
+    "category": "award",
+    "year": 2020,
+    "sort": "2020-00",
+    "title": "Certificate of Excellence 2020",
+    "detail": "High marks in all subjects (elementary school)",
+    "issuer": "Abdulrahman Fakieh Model Schools",
+    "files": [
+      {
+        "src": "/library/school-excellence-2020-1.webp",
+        "thumb": "/library/school-excellence-2020-1-thumb.webp",
+        "width": 1500,
+        "height": 1048
+      }
+    ]
+  },
+  {
+    "slug": "elementary-excellence",
+    "category": "award",
+    "year": null,
+    "sort": "0000",
+    "title": "Elementary school excellence certificate",
+    "detail": "For excellence and active participation in the first semester",
+    "issuer": "Abdulrahman Fakieh Model Schools",
+    "files": [
+      {
+        "src": "/library/elementary-excellence-1.webp",
+        "thumb": "/library/elementary-excellence-1-thumb.webp",
+        "width": 1132,
+        "height": 812
+      }
+    ]
+  },
+  {
     "slug": "nasa-space-apps-2026",
     "category": "competition",
     "year": 2026,
