@@ -101,7 +101,7 @@ story = [
         "Framework (CEVR-Net) that checks the evidence behind a chest X-ray prediction (Predict, Challenge, Correct): "
         "feature interventions form a reliability signature, and a cost-sensitive policy reassesses only when it pays off",
         "Team-reported test on 1,764 held-out TBX11K X-rays: 99.26% accuracy, 96.95% sensitivity, AUROC 98.90%; "
-        "recovery halved missed TB cases at unchanged 99.50% specificity and cut errors by 27.78%",
+        "recovery cut missed TB cases from 10 to 5 of 164 and total errors from 18 to 13",
     ]),
     *entry("<b>Mizan: Is the Trend Real?</b> NASA Space Apps team project ("
            + link("code", MIZAN_CODE) + ", " + link("live app", MIZAN_APP) + ")", "Nov 2026", [
@@ -115,10 +115,10 @@ story = [
            "2024 to present", [
         "Sorts retinal fundus photos into gradeable and ungradeable using brightness, contrast, resolution and sharpness inside "
         "the retina, and flags duplicate files",
-        "Built on 1,450 clinician-graded photos from the public APTOS 2019 dataset; the quality limits pass 98.5% of them and "
+        "Quality limits set on 1,450 clinician-graded APTOS 2019 photos (public) pass 98.5% of them and "
         "reject 97% of the same photos blurred by 2 px",
-        "Grades diabetic retinopathy with pretrained ResNet18 features and logistic regression: AUC 0.997 (any retinopathy) "
-        "and 0.942 (referable) on a 279-photo held-out split",
+        "Grades retinopathy with ResNet18 features and logistic regression: AUC 0.997 (any) "
+        "and 0.978 (referable) on 366 held-out photos; caught only 14% of referable cases at another hospital",
     ]),
     *entry("<b>Beyond the Streak</b>, Harvard Crimson Global Case Competition 2026, team Fortune", "Nov 2026", [
         "Led the strategy deck, the financial model and the slide design",

@@ -144,16 +144,19 @@ export const retina: Retina = {
     'Brightness, contrast, resolution and sharpness measured inside the retina; exact duplicate files flagged.',
   stage2: 'Pretrained ResNet18 as a feature extractor, plus logistic regression.',
   // Source confirmed 2026-12-26: a subset of the public APTOS 2019 set (see the project repo's README, "Data").
-  data: '1,450 photos from APTOS 2019, a public Kaggle dataset by Aravind Eye Hospital (train 1,051 · validation 120 · held-out test 279).',
-  resultLine: 'AUC 0.997 (any retinopathy) and 0.942 (referable) on a 279-photo held-out test set.',
+  data: '3,662 photos from APTOS 2019, a public Kaggle dataset by Aravind Eye Hospital (train 2,930 · validation 366 · held-out test 366).',
+  resultLine: 'AUC 0.997 (any retinopathy) and 0.978 (referable) on 366 held-out photos, but it caught only 14% of referable cases at another hospital.',
   results: {
     anyRetinopathyAuc: 0.997,
-    anyRetinopathyCi: null, // TODO(content): 95% CI
-    referableAuc: 0.942,
-    referableCi: null, // TODO(content): 95% CI
+    // Source: results/grader/metrics.json in the project repo.
+    anyRetinopathyCi: '0.994–0.999',
+    referableAuc: 0.978,
+    referableCi: '0.964–0.989',
     cvRange: null, // TODO(content): repeated cross-validation range
   },
-  limitations: null, // TODO(content): limitations
+  // Source: README and results/external_validation.txt in the project repo.
+  limitations:
+    "On 400 photos from another hospital's dataset (DeepDRiD), the grader trained only on APTOS caught 25 of 180 referable cases (14%). One reason: in APTOS, the camera gives much of the answer away. Image size and retina diameter alone reach an AUC of 0.966 for any retinopathy. Trained instead on photos of 300 other DeepDRiD patients, the same method caught 136 of 180 (76%). It needs training photos from the cameras it will be used on.",
   // TODO(content): confirm PyTorch before adding it to the stack
   stack: ['Python', 'OpenCV', 'NumPy', 'scikit-learn'],
   repoUrl: 'https://github.com/Kuriyeatsuchi/retinal-image-quality-sorter',
@@ -266,7 +269,7 @@ export const verisight: Verisight = {
   myRole: 'My part: research and engineering. I studied the prior work, co-built the model with Hassan, and ran the experiments on 8,260 chest X-rays. Then I built the live demo that lets anyone see how it works.',
   // From the WAICY project description Yousef sent (2026-12-07); worded as the team's reported evaluation. PROPOSED.
   results:
-    "In the team's reported evaluation on 1,764 held-out chest X-rays, VeriSight reached 99.26% accuracy, 96.95% sensitivity and 98.90% AUROC. Adaptive recovery halved missed tuberculosis cases at an unchanged 99.50% specificity and cut overall errors by 27.78%.",
+    "In the team's reported evaluation on 1,764 held-out chest X-rays, VeriSight reached 99.26% accuracy, 96.95% sensitivity and 98.90% AUROC. Adaptive recovery cut missed tuberculosis cases from 10 to 5 of 164, at an unchanged 99.50% specificity. Total errors fell from 18 to 13: it fixed 10 and introduced 5. That is a small difference on one test set, and the trained weights and prediction logs aren't published, so the results can't be checked independently.",
   resultLine: '99.26% accuracy and 96.95% sensitivity on 1,764 held-out chest X-rays (team-reported).',
   workstationNote:
     'The live Reliability Workstation uses untrained weights: it shows how the system works, not its test results.',
@@ -457,7 +460,8 @@ export const ui = {
     referable: 'Referable retinopathy',
     crossValidation: 'Repeated cross-validation: results vary by split',
     // Counts from CONTENT.md (Data); wording PROPOSED.
-    testSet: 'Held-out test set: 279 photos, 106 with retinopathy (84 referable).',
+    testSet: 'Held-out test set: 366 photos, 167 with retinopathy (137 referable).',
+    limitations: 'What broke',
     stage1: 'Stage 1, quality',
     stage2: 'Stage 2, grading',
     data: 'Data', // PROPOSED (2026-12-12)

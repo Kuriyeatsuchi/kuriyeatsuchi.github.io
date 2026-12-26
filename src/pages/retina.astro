@@ -63,14 +63,14 @@ const samples = [
                       <span class="figures__value mono">AUC {retina.results.anyRetinopathyAuc}</span>
                       <span class="figures__label">
                         {ui.retina.anyRetinopathy}
-                        {retina.results.anyRetinopathyCi && `, 95% CI ${retina.results.anyRetinopathyCi}`}
+                        {retina.results.anyRetinopathyCi && <span dir="ltr" class="figures__ci">95% CI {retina.results.anyRetinopathyCi}</span>}
                       </span>
                     </li>
                     <li>
                       <span class="figures__value mono">AUC {retina.results.referableAuc}</span>
                       <span class="figures__label">
                         {ui.retina.referable}
-                        {retina.results.referableCi && `, 95% CI ${retina.results.referableCi}`}
+                        {retina.results.referableCi && <span dir="ltr" class="figures__ci">95% CI {retina.results.referableCi}</span>}
                       </span>
                     </li>
                   </ul>
@@ -78,6 +78,15 @@ const samples = [
                   {retina.results.cvRange && (
                     <p class="block-sm dim">{ui.retina.crossValidation}; range: {retina.results.cvRange}</p>
                   )}
+                </div>
+              )
+            }
+
+            {
+              retina.limitations && (
+                <div class="block">
+                  <h2 class="subhead">{ui.retina.limitations}</h2>
+                  <p class="cap">{retina.limitations}</p>
                 </div>
               )
             }
@@ -329,6 +338,12 @@ const samples = [
 </script>
 
 <style>
+  /* The range on its own line, always left to right (Arabic would swap its parts). */
+  .figures__ci {
+    display: block;
+    width: fit-content;
+  }
+
   .block {
     margin-top: var(--space-6);
   }
