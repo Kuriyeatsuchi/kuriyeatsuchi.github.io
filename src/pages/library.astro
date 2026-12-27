@@ -193,14 +193,32 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
     const visibleEntries = (): typeof library[number][] =>
       rows.filter((r) => !r.hidden).map((r) => library.find((e) => e.slug === r.dataset.entry)).filter((e): e is typeof library[number] => !!e);
 
+    // On a slow connection the last certificate must not stay up beside the next one's text: until the
+    // new picture has loaded, an empty sheet of the same size takes its place.
+    let pictureSeq = 0;
+    const showPicture = (f: typeof library[number]['files'][number]): void => {
+      const seq = ++pictureSeq;
+      const next = new Image();
+      next.src = f.src;
+      img.width = f.width;
+      img.height = f.height;
+      const swap = (): void => {
+        if (seq !== pictureSeq) return; // the visitor has already moved on
+        img.src = f.src;
+        img.classList.remove('is-loading');
+      };
+      if (next.complete) return swap();
+      img.classList.add('is-loading');
+      img.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${f.width}" height="${f.height}"/>`)}`;
+      next.decode().then(swap, swap);
+    };
+
     const render = (): void => {
       const e = visible[entryIndex];
       if (!e) return;
       const f = e.files[page] ?? e.files[0];
       if (!f) return;
-      img.src = f.src;
-      img.width = f.width;
-      img.height = f.height;
+      showPicture(f);
       img.alt = `${e.title}${comma(pageLang())}${L.certificate} ${page + 1} / ${e.files.length}`;
       $<HTMLElement>('[data-viewer-type]').textContent = L.singular[e.category];
       $<HTMLElement>('[data-viewer-title]').textContent = e.title;
@@ -724,6 +742,10 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
     object-fit: contain;
     background: #fff;
     box-shadow: 0 30px 80px var(--shadow);
+  }
+
+  .viewer__stage img:global(.is-loading) {
+    background: var(--surface);
   }
 
   .viewer__side {

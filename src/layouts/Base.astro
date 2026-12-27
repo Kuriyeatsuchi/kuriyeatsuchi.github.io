@@ -263,6 +263,11 @@ const themes = [
 </html>
 
 <script>
+  // iPhones show pressed styles (:active) only when the page listens for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+</script>
+
+<script>
   // The browser bar colour follows the page background (always the dark page).
   const syncMetaColor = (): void => {
     if (document.documentElement.dataset.formal !== undefined) return; // the formal page is white

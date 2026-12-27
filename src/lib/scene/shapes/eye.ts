@@ -134,6 +134,7 @@ export function makeEye(pointSize: number): EyeObject {
   let pitchTarget = 0;
   let holdSize = 1;
   let holdFor = 0;
+  let rest = 1;
   const repaint = (): void => {
     paint((PUPIL * pupil) / IRIS);
     painted = pupil;
@@ -150,9 +151,12 @@ export function makeEye(pointSize: number): EyeObject {
       holdSize = size;
       holdFor = seconds;
     },
+    restAt(size) {
+      rest = size;
+    },
     update(dt, _time, hovered) {
       holdFor -= dt;
-      pupil = approach(pupil, holdFor > 0 ? holdSize : hovered ? 1.2 : 1, dt, 4);
+      pupil = approach(pupil, holdFor > 0 ? holdSize : rest === 1 && hovered ? 1.2 : rest, dt, 4);
       if (Math.abs(pupil - painted) > 0.004) repaint();
       yaw = approach(yaw, yawTarget, dt, 6);
       pitch = approach(pitch, pitchTarget, dt, 6);

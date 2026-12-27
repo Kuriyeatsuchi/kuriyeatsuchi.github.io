@@ -179,6 +179,7 @@ strong {
 .mono {
   font-family: var(--font-mono);
   font-size: 0.94em;
+  font-weight: 400; /* the only weight shipped; bolder would be faked by the browser */
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
@@ -295,6 +296,11 @@ strong {
 
 .links a {
   font-weight: 600;
+}
+
+/* Pressed: links and buttons dim while held down, so a tap or click is always answered. */
+:is(a, button, summary, [role='button']):active {
+  opacity: 0.6;
 }
 
 /* Buttons */

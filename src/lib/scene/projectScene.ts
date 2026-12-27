@@ -30,7 +30,8 @@
  *   browser (src/lib/quality/real.ts); a small panel beside the eye shows the verdict.
  *   Three example photos sit in the hero: drag one onto the eye, or tap it and it flies in.
  *   A visitor's own photo can be dropped on the eye too. Nothing is uploaded.
- *   The pupil widens for a gradeable photo and narrows for a bad one.
+ *   The pupil widens for a gradeable photo and narrows for a bad one, until the result closes.
+ *   The result card goes where it covers no text (see chooseSpot). Dropped on text, the eye glides home.
  * - Phones (below 768px): the eye sits in the middle of the space under the hero buttons and
  *   the other three sit small in a row along the top. Tapping a small shape swaps it into
  *   the middle. Tapping the middle shape enters focus mode: the rest of the page fades back,
@@ -105,6 +106,8 @@ interface Body {
   zoom: number;
   /** Turn back to face the visitor (after leaving focus mode on a computer). */
   unspin: boolean;
+  /** Glide back to its place (the eye, after being dropped on text, where it would fade away). */
+  goHome: boolean;
 }
 
 /** True for an element that directly holds visible text (or is a control or image). */
@@ -190,7 +193,7 @@ export function mount(canvas: HTMLCanvasElement): void {
       pop: 1,
       pressed: false,
       zoom: 1,
-      unspin: false,
+      unspin: false, goHome: false,
     };
   });
   const shapeArea = document.querySelector<HTMLElement>('.hero__slots');
@@ -357,6 +360,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     const spin = focus || (h1.body.key !== 'retina' && h1.d >= h1.body.radius * 0.6);
     drag = { body: h1.body, mode: spin ? 'rotate' : 'move', x, y, id };
     returning = false;
+    h1.body.goHome = false;
     lastInput = clock;
     document.documentElement.style.cursor = drag.mode === 'move' ? 'move' : 'grabbing';
     wake();
@@ -669,6 +673,8 @@ export function mount(canvas: HTMLCanvasElement): void {
   );
   const endDrag = (): void => {
     if (!drag) return;
+    const { body, mode } = drag;
+    if (body.key === 'retina' && mode === 'move' && textAt(body.x, body.y, body.radius, 0.6)) body.goHome = true;
     drag = null;
     document.documentElement.style.cursor = '';
     wake();
@@ -823,10 +829,11 @@ export function mount(canvas: HTMLCanvasElement): void {
 
       // Scrolling sends dragged objects home. Leaving focus mode on a computer only turns the
       // focused object back to face the visitor.
-      if (returning && drag?.body !== b) {
+      if ((returning || b.goHome) && drag?.body !== b) {
         b.off.x = approach(b.off.x, 0, dt, 5);
         b.off.y = approach(b.off.y, 0, dt, 5);
         if (Math.abs(b.off.x) + Math.abs(b.off.y) > 0.5) busy = true;
+        else b.goHome = false;
       }
       if ((returning || b.unspin) && drag?.body !== b && (narrow || b !== inFocus)) {
         if (b.unspin) b.rot.y = Math.atan2(Math.sin(b.rot.y), Math.cos(b.rot.y)); // the short way round
@@ -877,7 +884,9 @@ export function mount(canvas: HTMLCanvasElement): void {
 
       // Fade over text (checked every few frames; it reads the page layout).
       if (frameNo % 5 === 0) b.overText = textAt(x, y, b.radius, 0.6);
-      const op = focus ? (b === inFocus ? 1 : FADED) : b.overText ? FADED : 1;
+      // (The eye stays solid while it is in the visitor's hand.)
+      const held = b.key === 'retina' && drag?.body === b;
+      const op = focus ? (b === inFocus ? 1 : FADED) : b.overText && !held ? FADED : 1;
       if (Math.abs(b.opacity - op) > 0.01) {
         b.opacity = reduced ? op : approach(b.opacity, op, dt, 6);
         busy = true;
@@ -933,6 +942,8 @@ export function mount(canvas: HTMLCanvasElement): void {
       if ((panelSawEye && !eyeBody.onScreen) || (narrow && eyeBody.anchor === 'row')) panel.hidden = true;
       else placePanel(eyeBody.x, eyeBody.y, eyeBody.radius);
     }
+    // The pupil keeps the answer for as long as the result is on screen.
+    eye.restAt(panel && !panel.hidden ? verdictPupil : 1);
     if (returning && !busy) returning = false;
     return anyVisible && (busy || !reduced);
   };
@@ -1007,9 +1018,80 @@ export function mount(canvas: HTMLCanvasElement): void {
       panel.style.top = `${place0 && place0.width > 0 ? panelTop(place0) : Math.round(y + r + 8)}px`;
       return;
     }
-    const left = x + r + 20 + pw < w - 12 ? x + r + 20 : Math.max(12, x - r - 20 - pw);
-    panel.style.left = `${left}px`;
-    panel.style.top = `${clamp(y - ph / 2, 72, Math.max(72, window.innerHeight - ph - 12))}px`;
+    // Pick a side once the eye is at rest, not while it moves, so the card doesn't jump about.
+    const still = Math.hypot(x - lastEye.x, y - lastEye.y) < 1;
+    lastEye = { x, y };
+    if (!spot || (still && !drag && Math.hypot(x - spot.x, y - spot.y) > 48)) chooseSpot(x, y, r);
+    const at = panelAt(spot?.side ?? 'right', x, y, r);
+    panel.style.left = `${at.left}px`;
+    panel.style.top = `${at.top}px`;
+  }
+
+  /* Computers: the full card goes beside the eye, on the side where it covers no text. When neither
+     side has room, a small card (the phones' one) goes under or over the eye instead. */
+  type Side = 'right' | 'left' | 'below' | 'above';
+  const CARD = 320;
+  const CARD_MIN = 264;
+  let spot: { side: Side; x: number; y: number } | null = null;
+  let lastEye = { x: 0, y: 0 };
+  let verdictPupil = 1; // the pupil's size while a result shows
+  let setVerdict: (compact: boolean) => void = () => {};
+  const roomBeside = (side: Side, x: number, r: number): number => (side === 'right' ? w - x : x) - r - 32;
+  function shapePanel(side: Side | null, room = CARD): void {
+    if (!panel) return;
+    const compact = side === null || side === 'below' || side === 'above';
+    panel.classList.toggle('is-compact', compact);
+    panel.style.width = compact ? '' : `${Math.min(CARD, Math.floor(room))}px`;
+    setVerdict(compact);
+  }
+  function panelAt(side: Side, x: number, y: number, r: number): { left: number; top: number } {
+    const pw = panel?.offsetWidth ?? 0;
+    const ph = panel?.offsetHeight ?? 0;
+    const beside = side === 'right' || side === 'left';
+    const left = side === 'right' ? x + r + 20 : side === 'left' ? x - r - 20 - pw : x - pw / 2;
+    const top = beside ? y - ph / 2 : side === 'below' ? y + r + 14 : y - r - 14 - ph;
+    return {
+      left: Math.round(clamp(left, 12, Math.max(12, w - pw - 12))),
+      top: Math.round(clamp(top, 72, Math.max(72, window.innerHeight - ph - 12))),
+    };
+  }
+  /** Boxes on screen the card should not cover: lines of text, buttons and the example photos. */
+  function textBoxes(): DOMRect[] {
+    const main = document.querySelector('main');
+    if (!main) return [];
+    const boxes = Array.from(main.querySelectorAll('button, .btn, [data-eye-sample]'))
+      .filter((el) => !panel?.contains(el))
+      .map((el) => el.getBoundingClientRect());
+    const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.textContent?.trim() || panel?.contains(n)) continue;
+      range.selectNodeContents(n);
+      boxes.push(...Array.from(range.getClientRects()));
+    }
+    return boxes.filter((b) => b.width > 1 && b.bottom > 0 && b.top < window.innerHeight);
+  }
+  function chooseSpot(x: number, y: number, r: number): void {
+    if (!panel) return;
+    const boxes = textBoxes();
+    let best: Side = 'below';
+    let least = Infinity;
+    for (const side of ['right', 'left', 'below', 'above'] as const) {
+      const beside = side === 'right' || side === 'left';
+      if (beside && roomBeside(side, x, r) < CARD_MIN) continue;
+      shapePanel(side, roomBeside(side, x, r));
+      const { left, top } = panelAt(side, x, y, r);
+      const right = left + panel.offsetWidth;
+      const bottom = top + panel.offsetHeight;
+      let covered = 0;
+      for (const b of boxes)
+        covered += Math.max(0, Math.min(right, b.right) - Math.max(left, b.left)) * Math.max(0, Math.min(bottom, b.bottom) - Math.max(top, b.top));
+      // The small card must not slide up over the eye when there is no space under it.
+      if (!beside) covered += 100 * Math.max(0, side === 'below' ? y + r - top : bottom - (y - r));
+      if (covered < least) [best, least] = [side, covered];
+    }
+    shapePanel(best, roomBeside(best, x, r));
+    spot = { side: best, x, y };
   }
 
   let resultSeq = 0;
@@ -1031,6 +1113,10 @@ export function mount(canvas: HTMLCanvasElement): void {
     parked = false;
     q<HTMLElement>('[data-eye-private]').hidden = !own;
     sub.hidden = true;
+    spot = null; // choose the card's place again for this result
+    verdictPupil = 1;
+    setVerdict = () => {};
+    if (isNarrow()) shapePanel(null);
     if (!result) {
       const old = q<HTMLCanvasElement>('[data-eye-canvas]');
       old.getContext('2d')?.clearRect(0, 0, old.width, old.height); // not the last photo
@@ -1053,16 +1139,16 @@ export function mount(canvas: HTMLCanvasElement): void {
     }
     const m = measure(px, f);
     const problems = judge(m, REAL_LIMITS);
-    // Computers: what is wrong as the title, "Ungradeable" under it. Phones: both on one line.
+    // Full card: what is wrong as the title, "Ungradeable" under it. Small card: both on one line.
     const { shortOk, shortBad } = ui.eyeGate;
     const why = problems.map((p) => G.reasons[p]).join(comma(pageLang()));
-    if (!why) verdict.textContent = shortOk;
-    else if (isNarrow()) verdict.textContent = `${shortBad}: ${why}`;
-    else {
-      verdict.textContent = why.charAt(0).toUpperCase() + why.slice(1);
+    setVerdict = (compact) => {
+      const text = !why ? shortOk : compact ? `${shortBad}: ${why}` : why.charAt(0).toUpperCase() + why.slice(1);
+      if (verdict.textContent !== text) verdict.textContent = text;
       sub.textContent = shortBad;
-      sub.hidden = false;
-    }
+      sub.hidden = !why || compact;
+    };
+    setVerdict(isNarrow());
     verdict.classList.toggle('is-long', problems.length > 1);
     const L = REAL_LIMITS;
     rows.replaceChildren(
@@ -1084,11 +1170,7 @@ export function mount(canvas: HTMLCanvasElement): void {
     );
     warn.hidden = result.looksLikeFundus;
     void frameShapes(false);
-    if (problems.length) {
-      eye.pupilFor(0.72, 1.6);
-    } else {
-      eye.pupilFor(1.3, 1.4);
-    }
+    verdictPupil = problems.length ? 0.72 : 1.3;
     wake();
   };
 
@@ -1160,15 +1242,19 @@ export function mount(canvas: HTMLCanvasElement): void {
   document.documentElement.dataset.eyeReady = '';
   panel?.querySelector('[data-eye-close]')?.addEventListener('click', () => {
     if (panel) panel.hidden = true;
+    wake();
   });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && panel && !panel.hidden) panel.hidden = true;
     if (e.key === 'Escape') exitFocus();
+    wake();
   });
 
   window.addEventListener('resize', () => {
     const wasNarrow = isNarrow();
     resize();
+    spot = null;
+    if (isNarrow()) shapePanel(null);
     if (focus && wasNarrow !== isNarrow()) exitFocus(); // phone and computer focus modes differ
     if (freeMode) pickFreeSpots();
     wake();

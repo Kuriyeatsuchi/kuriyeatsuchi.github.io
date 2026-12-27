@@ -26,6 +26,8 @@ export interface EyeObject extends SceneObject {
   look(yaw: number, pitch: number): void;
   /** Hold the pupil at `size` (1 = normal) for `seconds`. */
   pupilFor(size: number, seconds: number): void;
+  /** The size the pupil goes back to when nothing holds it (1 = normal). */
+  restAt(size: number): void;
 }
 
 /* ---------- theme ---------- */

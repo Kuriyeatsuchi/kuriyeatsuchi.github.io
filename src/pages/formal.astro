@@ -390,13 +390,7 @@ const figureAlt: Record<string, string> = {
   }
 
   .formal__meta {
-    color: var(--text-dim);
-    font-style: italic;
-  }
-
-  /* Arabic has no italics: the browser would only slant the letters. */
-  :lang(ar) .formal__meta {
-    font-style: normal;
+    color: var(--text-dim); /* no italic: the site ships none, so the browser would only slant the letters */
   }
 
   .formal__strong {
