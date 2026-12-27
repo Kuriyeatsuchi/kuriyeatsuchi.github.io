@@ -78,10 +78,12 @@ export function plainTrend(x: readonly number[]): PlainTrendResult {
 
 /** Median of pairwise slopes (Theil-Sen). */
 export function theilSen(x: readonly number[]): number {
-  const slopes: number[] = [];
+  // A typed array sorts by number on its own, several times faster than sorting with a compare function.
+  const slopes = new Float64Array((x.length * (x.length - 1)) / 2);
+  let k = 0;
   for (let i = 0; i < x.length - 1; i++)
-    for (let j = i + 1; j < x.length; j++) slopes.push(((x[j] as number) - (x[i] as number)) / (j - i));
-  slopes.sort((a, b) => a - b);
+    for (let j = i + 1; j < x.length; j++) slopes[k++] = ((x[j] as number) - (x[i] as number)) / (j - i);
+  slopes.sort();
   const m = slopes.length;
   return m % 2 ? (slopes[(m - 1) / 2] as number) : ((slopes[m / 2 - 1] as number) + (slopes[m / 2] as number)) / 2;
 }

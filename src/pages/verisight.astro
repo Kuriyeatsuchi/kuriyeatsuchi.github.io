@@ -60,7 +60,7 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
       </div>
     </header>
 
-    <section class="section" aria-labelledby="demo-title">
+    <section class="section section--plain" aria-labelledby="demo-title">
       <div class="container">
         <h2 id="demo-title" class="section-title">{D.heading}</h2>
         <p class="intro">{keepTogether(D.intro)}</p>
@@ -83,6 +83,7 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
               </div>
               <p class="demo__name">{D.signature}</p>
               <canvas class="demo__signature" data-vs-signature aria-hidden="true"></canvas>
+              <p class="demo__note small dim">{D.signatureNote}</p>
             </div>
             <div data-vs-panel="correct" hidden>
               <p class="demo__text">{D.correctText}</p>
@@ -224,6 +225,11 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
     max-width: 520px;
     height: auto;
     aspect-ratio: 52 / 10;
+    margin-top: var(--space-3);
+  }
+
+  .demo__note {
+    max-width: 520px;
     margin-top: var(--space-3);
   }
 

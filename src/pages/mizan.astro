@@ -42,12 +42,12 @@ const lab = ui.mizanLab;
       </div>
     </header>
 
-    <section class="section" aria-labelledby="lab-title">
+    <section class="section section--plain" aria-labelledby="lab-title">
       <div class="container">
         <h2 id="lab-title" class="section-title">{lab.heading}</h2>
         <p class="intro">{lab.intro}</p>
 
-        <div class="lab wide" data-lab data-idle>
+        <div class="lab wide" data-lab>
           <div class="lab__main">
             <canvas class="lab__chart" data-chart role="img" aria-label={lab.chartLabel}></canvas>
             <dl class="lab__verdicts">
@@ -65,11 +65,9 @@ const lab = ui.mizanLab;
             </div>
           </div>
 
-          <div class="lab__side" aria-live="polite">
-            {/* The real calibration, so the point lands before anyone presses Run (CONTENT.md bullet 3). */}
+          <div class="lab__side">
+            {/* The real calibration, so the point lands first (CONTENT.md bullet 3). */}
             {mizan.bullets[2] && <p class="lab__calibration">{mizan.bullets[2]}</p>}
-            {/* Tablets and computers, before the first run: this one line instead of two empty grids. */}
-            <p class="dim small lab__idle">{lab.notRun}</p>
             <div class="lab__grids">
               <div>
                 <p class="lab__name">{lab.plain}</p>
@@ -115,6 +113,7 @@ const lab = ui.mizanLab;
     const phiOut = q<HTMLOutputElement>('[data-phi-out]');
     const runBtn = q<HTMLButtonElement>('[data-run]');
     const rng = mulberry32(12345);
+    let runSeed = 12345; // the 400 series keep one seed, so moving the slider changes only the memory
     const N = 45;
     const RUNS = 400;
     // The slider's own value: browsers can keep a moved slider across a reload.
@@ -208,7 +207,6 @@ const lab = ui.mizanLab;
     const show = (plain: boolean[], corr: boolean[]): void => {
       lastRun = [plain, corr];
       const n = plain.length;
-      root.toggleAttribute('data-idle', n === 0);
       const a = plain.filter(Boolean).length;
       const b = corr.filter(Boolean).length;
       q<HTMLElement>('[data-rate-plain]').textContent = n ? `${Math.round((a / n) * 100)}%` : '·';
@@ -219,16 +217,35 @@ const lab = ui.mizanLab;
       drawGrid(q<HTMLCanvasElement>('[data-grid-corr]'), corr);
     };
 
-    runBtn.addEventListener('click', () => {
+    // The 400 series run as the page opens and again whenever the slider moves, a few milliseconds
+    // per frame so the slider never stutters. The last result stays up until the new one is ready.
+    let runFrame = 0;
+    const run = (): void => {
+      cancelAnimationFrame(runFrame);
+      const noise = mulberry32(runSeed);
+      const memory = phi;
       const plain: boolean[] = [];
       const corr: boolean[] = [];
-      for (let i = 0; i < RUNS; i++) {
-        const x = ar1Series(N, phi, rng);
-        plain.push(plainTrend(x).trend);
-        corr.push(correctedMannKendall(x).trend);
-      }
-      show(plain, corr);
+      const step = (): void => {
+        const until = performance.now() + 8;
+        do {
+          const x = ar1Series(N, memory, noise);
+          plain.push(plainTrend(x).trend);
+          corr.push(correctedMannKendall(x).trend);
+        } while (plain.length < RUNS && performance.now() < until);
+        if (plain.length < RUNS) runFrame = requestAnimationFrame(step);
+        else show(plain, corr);
+      };
+      runFrame = requestAnimationFrame(step);
+    };
+    runBtn.addEventListener('click', () => {
+      runSeed += 1;
+      run();
     });
+    // Screen readers hear new counts once the visitor starts using the lab, not as the page opens.
+    root.addEventListener('focusin', () => {
+      for (const s of ['[data-count-plain]', '[data-count-corr]']) q<HTMLElement>(s).setAttribute('aria-live', 'polite');
+    }, { once: true });
     q<HTMLButtonElement>('[data-new]').addEventListener('click', example);
     // Light/dark switch: redraw with the new colours.
     document.addEventListener('themechange', () => {
@@ -239,13 +256,14 @@ const lab = ui.mizanLab;
     phiInput.addEventListener('input', () => {
       phi = parseFloat(phiInput.value);
       phiOut.textContent = phi.toFixed(2);
-      show([], []);
       example();
+      run();
     });
     new ResizeObserver(drawChart).observe(chart);
     phiOut.textContent = phi.toFixed(2);
     show([], []);
     example();
+    run();
   }
 </script>
 
@@ -336,21 +354,6 @@ const lab = ui.mizanLab;
 
   .swatch--on {
     background: var(--text);
-  }
-
-  .lab__idle {
-    display: none;
-  }
-
-  @media (min-width: 768px) {
-    .lab[data-idle] .lab__grids,
-    .lab[data-idle] .legend {
-      display: none;
-    }
-
-    .lab[data-idle] .lab__idle {
-      display: block;
-    }
   }
 
   .lab__calibration {

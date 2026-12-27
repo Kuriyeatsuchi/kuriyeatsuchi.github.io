@@ -43,7 +43,7 @@ export const identity: Identity = {
   name: 'Yousef Alsharif',
   location: 'Jeddah, Saudi Arabia',
   school: 'Abdulrahman Fakieh Model Schools, Grade 11, Class of 2028',
-  tagline: 'High school student in computer science and machine learning.',
+  tagline: 'High school student focused on machine learning for medical imaging.',
   githubUrl: 'https://github.com/Kuriyeatsuchi',
   linkedinUrl: 'https://www.linkedin.com/in/ykuri',
   emailReversed: { user: 'keyfirahsla', domain: 'moc.liamg' },
@@ -414,7 +414,7 @@ export const ui = {
     ogImageAlt: 'Illustration of a star with a long, thin ring of dust crossing it and two comets, on a field of stars', // PROPOSED
     // PROPOSED (2026-12-12): the tagline plus the school, so search results say what he does (under 160 characters).
     description:
-      'Yousef Alsharif, high school student in computer science and machine learning at Abdulrahman Fakieh Model Schools, Jeddah, Saudi Arabia.',
+      'Yousef Alsharif, high school student at Abdulrahman Fakieh Model Schools in Jeddah, Saudi Arabia, focused on machine learning for medical imaging.',
   },
   /** Two lines, rendered one per line. */
   heroSubline: ['Jeddah, Saudi Arabia', 'Abdulrahman Fakieh Model Schools · Class of 2028'],
@@ -527,6 +527,7 @@ export const ui = {
     interventions: { context: 'Suppress context', evidence: 'Suppress evidence', control: 'Shifted control' },
     interventionsLabel: 'Intervention',
     signature: 'Reliability signature, 520 values',
+    signatureNote: 'One signature combines all three interventions, so it stays the same whichever one you view. This picture is an illustration, not model output.',
     correctText:
       'A 520–64–32–10 recovery network estimates whether a reassessment would fix or introduce an error. A cost-sensitive policy reassesses only when the expected benefit passes a calibrated threshold.',
     network: 'Recovery network, 520–64–32–10',
@@ -559,13 +560,13 @@ export const ui = {
     chartLabel: 'One 45-year series of pure noise, 1981 to 2025, with a straight trend line fitted through it',
     slider: 'Memory between years',
     sliderHelp: '0 means each year is independent; 0.9 means each year mostly repeats the last.',
-    run: 'Run 400 noise series',
+    run: 'Run 400 new series',
     newExample: 'New example',
     plain: 'Plain trend line',
     corrected: 'Corrected test',
     falseAlarms: 'false alarms' as Counted,
     of: 'of',
-    notRun: 'Not run yet',
+    notRun: 'Running',
     trendFound: 'trend found',
     noTrend: 'no trend',
     fooled: 'fooled',

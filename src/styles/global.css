@@ -216,6 +216,12 @@ strong {
   scroll-margin-top: var(--space-4);
 }
 
+/* Behind a demo: the plain page colour instead of the background art, which read as part of the
+   charts. The edges fade inside the section's own padding. */
+.section--plain {
+  background: linear-gradient(transparent, var(--bg) 40px, var(--bg) calc(100% - 40px), transparent);
+}
+
 /* Context line under a title (event, dates). Never above the headline. */
 .meta {
   color: var(--text-dim);
