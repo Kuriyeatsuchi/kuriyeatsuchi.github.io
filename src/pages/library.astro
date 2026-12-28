@@ -892,6 +892,18 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
     }
   }
 
+  /* Short screens: a lower picture, so the pinned buttons don't cover the caption. */
+  @media (max-width: 959px) and (max-height: 740px) {
+    .viewer__stage img {
+      max-height: 32dvh;
+    }
+
+    .viewer__side {
+      gap: var(--space-1);
+      margin-top: var(--space-3);
+    }
+  }
+
   :global(html.viewer-open) {
     overflow: hidden;
   }

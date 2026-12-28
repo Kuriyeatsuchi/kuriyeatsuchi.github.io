@@ -438,6 +438,11 @@ const sk = (rows: Row[]) => rows.map(([w, hgt]) => ({ style: `--w:${w}%;--h:${hg
     color: var(--text);
   }
 
+  /* English titles stay at the right edge with the rest of their row. */
+  :lang(ar) .st-title {
+    text-align: right;
+  }
+
   .st-ok {
     color: var(--text);
   }

@@ -66,7 +66,9 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
         <p class="intro">{keepTogether(D.intro)}</p>
 
         <div class="demo wide" data-vs-demo>
-          <canvas class="demo__image" width="256" height="256" data-vs-image role="img" aria-label={D.imageLabel}></canvas>
+          <div class="demo__pin">
+            <canvas class="demo__image" width="256" height="256" data-vs-image role="img" aria-label={D.imageLabel}></canvas>
+          </div>
 
           <div class="demo__side">
             <div class="row-buttons stage-buttons" role="group" aria-label={D.stagesLabel}>
@@ -208,6 +210,33 @@ const interventionKeys = ['context', 'evidence', 'control'] as const;
     aspect-ratio: 1;
     image-rendering: auto;
     border: 1px solid var(--border);
+  }
+
+  /* Phones: the X-ray stays in view while its buttons are used. */
+  @media (max-width: 767px) {
+    .demo__pin {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding-block: var(--space-3);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo__image {
+      width: min(36svh, 260px);
+      margin-inline: auto;
+      display: block;
+    }
+
+    /* Not a grid here: in a grid the picture could only stick within its own row. */
+    .demo {
+      display: block;
+    }
+
+    .demo__side {
+      margin-top: var(--space-5);
+    }
   }
 
   .demo__text {
