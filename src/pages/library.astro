@@ -3,11 +3,20 @@ import Base from '../layouts/Base.astro';
 import { type LibraryCategory, type LibraryEntry } from '../content/library';
 import { content, langOf } from '../content/i18n';
 import { counted } from '../lib/plural';
+import { searchText } from '../lib/searchText';
 
 const lang = langOf(Astro.url);
 const { ui, library } = content(lang);
 
 const L = ui.library;
+// Both languages are searchable on both pages: "kaust" and "كاوست" find the same entries.
+const other = content(lang === 'ar' ? 'en' : 'ar');
+const searchable = (e: LibraryEntry): string => {
+  const o = other.library.find((x) => x.slug === e.slug);
+  return searchText(
+    [e.title, e.detail, e.issuer, e.year ?? '', L.singular[e.category], o?.title, o?.detail, o?.issuer, other.ui.library.singular[e.category]].join(' '),
+  );
+};
 const order: LibraryCategory[] = ['award', 'competition', 'program', 'course'];
 const counts = Object.fromEntries(order.map((c) => [c, library.filter((e) => e.category === c).length])) as Record<
   LibraryCategory,
@@ -74,7 +83,7 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
                     id={e.slug}
                     data-entry={e.slug}
                     data-category={e.category}
-                    data-search={`${e.title} ${e.detail} ${e.issuer} ${e.year ?? ''} ${L.singular[e.category]}`.toLowerCase()}
+                    data-search={searchable(e)}
                   >
                     <a class="lib-row__link" href={e.files[0]?.src} data-open={e.slug}>
                       <span class="lib-row__thumb" aria-hidden="true">
@@ -130,6 +139,7 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
 </Base>
 
 <script>
+  import { searchText } from '../lib/searchText';
   import { comma, content, pageLang } from '../content/i18n';
   const { ui, library } = content(pageLang());
 
@@ -146,8 +156,8 @@ const viewLabel = (n: number): string => (n === 1 ? L.viewOne : counted(L.viewMa
 
   /* ---------- filter + search ---------- */
   const apply = (): void => {
-    const q = (search?.value ?? '').trim().toLowerCase();
-    const words = q.split(/\s+/).filter(Boolean);
+    const q = (search?.value ?? '').trim();
+    const words = searchText(q).split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const r of rows) {
       const ok =
