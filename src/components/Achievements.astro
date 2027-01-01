@@ -1,5 +1,6 @@
 ---
 import { content, langOf, localize } from '../content/i18n';
+import { sourceGroups } from '../content/sources';
 
 const lang = langOf(Astro.url);
 const L = (path: string): string => localize(path, lang);
@@ -33,6 +34,20 @@ function toDatetime(date: string): string | undefined {
             <p class="timeline__title">{a.title}</p>
             {a.detail && (
               <p class="timeline__detail dim">{a.detail}</p>
+            )}
+            {a.sources && (
+              <ul class="sources">
+                {sourceGroups(a.sources, lang).map((g) => (
+                  <li>
+                    <span class="dim">{ui.achievements.sources[g.kind]}{':'}</span>
+                    {g.links.map((s) => (
+                      <a class="sources__link" href={s.href} target="_blank" rel="noopener" hreflang={s.lang}>
+                        {s.name[lang]}{s.lang !== lang && ` ${ui.achievements.sourceOtherLang}`}<span aria-hidden="true">{' ↗'}</span>
+                      </a>
+                    ))}
+                  </li>
+                ))}
+              </ul>
             )}
           </li>
         ))
@@ -104,6 +119,33 @@ function toDatetime(date: string): string | undefined {
 
   .timeline__detail {
     margin-top: var(--space-1);
+  }
+
+  .sources {
+    list-style: none;
+    margin-top: var(--space-2);
+    font-size: var(--step--1);
+  }
+
+  .sources li {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-3);
+  }
+
+  .sources li + li {
+    margin-top: var(--space-1);
+  }
+
+  /* Touch screens: taller rows, so neighbouring links are easy to hit. */
+  @media (pointer: coarse) {
+    .sources__link {
+      padding-block: var(--space-2);
+    }
+
+    .sources li {
+      align-items: center;
+    }
   }
 
   .training {

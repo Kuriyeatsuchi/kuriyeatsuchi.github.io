@@ -10,6 +10,7 @@
  */
 
 import type { Counted } from '../lib/plural';
+import type { SourceKey } from './sources';
 
 export interface Link {
   label: string;
@@ -311,6 +312,8 @@ export interface Achievement {
   date: string | null;
   title: string;
   detail: string | null;
+  /** Results pages and news that back it up (sources.ts). */
+  sources?: SourceKey;
 }
 
 /** Newest first. ONLY the items in CONTENT.md. */
@@ -318,6 +321,7 @@ export const achievements: readonly Achievement[] = [
   // Results page screenshot (Yousef, 2026-12-07); month is when the results came out.
   {
     date: 'Dec 2026',
+    sources: 'waicy-2026',
     title: 'WAICY 2026: Global Silver Award, High School AI Showcase Track (VeriSight AI)',
     // LinkedIn (2026-12-14).
     detail:
@@ -325,11 +329,13 @@ export const achievements: readonly Achievement[] = [
   },
   {
     date: 'Nov 2026',
+    sources: 'hcgcc-2026',
     title: 'Harvard Crimson Global Case Competition (HCGCC) 2026: Regional Qualifier, Top 10 in the Middle East, Africa & Russia',
     detail: 'Top 10 of one of five global regions; I led the strategy deck, financial model and slide design.',
   },
   {
     date: 'Jun 2026', // LinkedIn date (Yousef, 2026-12-14),
+    sources: 'nsmo-2026',
     title: 'National Math & Science Olympiad (NSMO) 2026: Finalist, Informatics',
     detail: "One of 108 finalists in the Informatics 2 track, selected from 85,000+ students; reached the final in Riyadh, then was one of 48 students to qualify for Mawhiba's First Elite Camp.",
   },
@@ -340,11 +346,13 @@ export const achievements: readonly Achievement[] = [
   },
   {
     date: 'Apr 2025',
+    sources: 'spring-camp-2025',
     title: 'Mawhiba Informatics Spring Training Camp 2025: Bronze Medal',
     detail: 'Internal contest of the IOI-track camp.',
   },
   {
     date: 'Apr 2024',
+    sources: 'athka-2024',
     title:
       // Trailing period dropped on the site (Yousef's review, 2026-11-23).
       'ATHKA 2024 Bronze, National Olympiad for Programming & AI',
@@ -488,6 +496,9 @@ export const ui = {
   achievements: {
     heading: 'Achievements',
     training: 'Training',
+    sources: { official: 'Official results', results: 'Results', background: 'Background' },
+    /** Shown after a link whose page is in the other language. */
+    sourceOtherLang: '(Arabic)',
   },
   contact: {
     heading: 'Contact',
