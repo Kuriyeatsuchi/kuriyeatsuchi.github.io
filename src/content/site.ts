@@ -362,7 +362,7 @@ export const achievements: readonly Achievement[] = [
   },
   {
     date: 'Jan 2020',
-    title: 'World Robot Olympiad 2020: 5th Place in Saudi Arabia (Regular Category)',
+    title: 'World Robot Olympiad 2020: 5th Place in the Makkah Region (Regular Category)',
     detail: 'With team Robo Fakieh.',
   },
   // TODO(content): Tamayuz "since" date (month/year)
